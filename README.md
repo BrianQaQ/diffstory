@@ -3,6 +3,7 @@
 # DiffStory
 
 [![CI](https://github.com/BrianQaQ/diffstory/actions/workflows/ci.yml/badge.svg)](https://github.com/BrianQaQ/diffstory/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/diffstory-cli.svg)](https://pypi.org/project/diffstory-cli/)
 [![Live Demo](https://img.shields.io/badge/demo-Try%20Interactive%20Report-30a46c.svg)](https://brianqaq.github.io/diffstory/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-green.svg)](./LICENSE)
@@ -53,13 +54,17 @@ Supported languages out of the box: **Python, Java, TypeScript, JavaScript, C++,
 ## Quick Start
 
 ```bash
-# Zero-install instant launch via uvx (once published to PyPI) or install via pip
-pip install diffstory
-# Or install directly from GitHub
-pip install "git+https://github.com/BrianQaQ/diffstory.git"
+# Install from PyPI (provides `diffstory`, `diffstory-ui`, and `diffstory-mcp` commands)
+pip install diffstory-cli
+
+# Or launch with zero install via uvx
+uvx --from diffstory-cli diffstory ui
 
 # Optional: enable native tree-sitter grammars
-pip install "diffstory[treesitter]"
+pip install "diffstory-cli[treesitter]"
+
+# Or install latest main directly from GitHub
+pip install "git+https://github.com/BrianQaQ/diffstory.git"
 ```
 
 Run in any Git repository:

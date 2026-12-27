@@ -3,6 +3,7 @@
 # DiffStory
 
 [![CI](https://github.com/BrianQaQ/diffstory/actions/workflows/ci.yml/badge.svg)](https://github.com/BrianQaQ/diffstory/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/diffstory-cli.svg)](https://pypi.org/project/diffstory-cli/)
 [![Live Demo](https://img.shields.io/badge/demo-在线交互体验-30a46c.svg)](https://brianqaq.github.io/diffstory/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-green.svg)](./LICENSE)
@@ -39,13 +40,17 @@ DiffStory 将任意 Git Diff 或 Pull Request 转化为**零幻觉的交互式�
 ## 快速开始
 
 ```bash
-# 从 PyPI 安装（零编译依赖）
-pip install diffstory
-# 或从 GitHub 最新版安装
-pip install "git+https://github.com/BrianQaQ/diffstory.git"
+# 从 PyPI 安装（安装后直接使用 `diffstory` / `diffstory-ui` / `diffstory-mcp` 命令）
+pip install diffstory-cli
+
+# 或用 uvx 零安装直接打开本地 GUI
+uvx --from diffstory-cli diffstory ui
 
 # 可选：启用原生 tree-sitter 语法包
-pip install "diffstory[treesitter]"
+pip install "diffstory-cli[treesitter]"
+
+# 或从 GitHub 最新版安装
+pip install "git+https://github.com/BrianQaQ/diffstory.git"
 ```
 
 在任意 Git 仓库中运行：

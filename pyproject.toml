@@ -3,8 +3,8 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "diffstory"
-version = "0.3.0"
+name = "diffstory-cli"
+version = "0.3.1"
 description = "Turn any Git diff or PR into a zero-hallucination interactive impact map and step-by-step review story."
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -20,6 +20,7 @@ keywords = [
     "tree-sitter",
     "developer-tools",
     "ai-coding",
+    "mcp",
     "visualization",
 ]
 classifiers = [
@@ -62,6 +63,7 @@ diffstory-mcp = "diffstory.cli:main_mcp"
 
 [project.urls]
 Homepage = "https://github.com/BrianQaQ/diffstory"
+"Live Demo" = "https://brianqaq.github.io/diffstory/"
 Repository = "https://github.com/BrianQaQ/diffstory"
 Issues = "https://github.com/BrianQaQ/diffstory/issues"
 
