@@ -1,0 +1,24 @@
+# Example DiffStory configuration (.diffstory.yml)
+# All fields are optional — DiffStory works out-of-the-box with zero configuration.
+
+lang: en                         # Narrative language: en | zh
+base_branch: main                # Default base branch when no diff spec is provided
+ignore_patterns:                 # Extra glob patterns collapsed as low-signal noise
+  - "**/*.lock"
+  - "**/package-lock.json"
+  - "**/dist/**"
+  - "**/*.min.js"
+
+risk_rules:
+  warn_untested_public_api: true
+  high_blast_radius_threshold: 4
+  large_change_lines_threshold: 300
+  warn_sensitive_patterns: true
+
+llm:
+  enabled: false                 # Set true (or pass --llm) to enable AI narrative enhancement
+  provider: openai               # openai | anthropic | ollama | none
+  model: gpt-4o-mini
+  base_url: ""                   # Optional custom OpenAI-compatible or Ollama endpoint
+  max_diff_chars: 60000          # Context budget for large PRs
+  timeout_seconds: 45

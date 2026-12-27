@@ -1,0 +1,4962 @@
+<!DOCTYPE html>
+<html lang="__DIFFSTORY_LANG__" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>__DIFFSTORY_TITLE__</title>
+  <style>
+    /* =========================================================================
+       DiffStory Workbench v3.1 — Monochrome Hairline Design System
+       Restraint of Linear & Vercel Geist · Ergonomics of Graphite & Zed
+       Zero gradients · Zero external CDNs · 100% offline · Strict DOM textContent
+       ========================================================================= */
+    :root {
+      --bg: #0a0a0b;
+      --bg-panel: #0f0f12;
+      --bg-elevated: #151519;
+      --bg-hover: #1b1b21;
+      --bg-active: #22222a;
+      --bg-code: #0c0c0e;
+      --bg-overlay: rgba(10, 10, 11, 0.72);
+
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --line-focus: rgba(255, 255, 255, 0.34);
+
+      --fg: #ededef;
+      --fg-secondary: #a0a0ab;
+      --fg-muted: #6e6e7a;
+      --fg-invert: #0a0a0b;
+
+      --accent: #ededef;
+      --accent-muted: rgba(255, 255, 255, 0.09);
+
+      --danger: #f2555a;
+      --danger-soft: rgba(242, 85, 90, 0.11);
+      --danger-line: rgba(242, 85, 90, 0.32);
+
+      --warn: #e5a00d;
+      --warn-soft: rgba(229, 160, 13, 0.11);
+      --warn-line: rgba(229, 160, 13, 0.3);
+
+      --ok: #30a46c;
+      --ok-soft: rgba(48, 164, 108, 0.11);
+      --ok-line: rgba(48, 164, 108, 0.3);
+
+      --ext: #a78bfa;
+      --ext-soft: rgba(167, 139, 250, 0.11);
+      --ext-line: rgba(167, 139, 250, 0.35);
+
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.11);
+      --info-line: rgba(96, 165, 250, 0.32);
+
+      /* Diff palette (GitHub / Zed restrained) */
+      --diff-add-bg: rgba(46, 160, 67, 0.11);
+      --diff-add-word: rgba(46, 160, 67, 0.34);
+      --diff-add-gutter: rgba(46, 160, 67, 0.18);
+      --diff-add-fg: #57d188;
+
+      --diff-del-bg: rgba(248, 81, 73, 0.11);
+      --diff-del-word: rgba(248, 81, 73, 0.34);
+      --diff-del-gutter: rgba(248, 81, 73, 0.18);
+      --diff-del-fg: #ff7b72;
+
+      --diff-hunk-bg: rgba(255, 255, 255, 0.035);
+      --diff-hunk-fg: #8c8c9a;
+
+      --syn-kw: #d2a8ff;
+      --syn-str: #a5d6ff;
+      --syn-num: #f2cc60;
+      --syn-com: #636370;
+      --syn-type: #ffa657;
+      --syn-ann: #7ee787;
+
+      --canvas-dot: rgba(255, 255, 255, 0.055);
+      --modal-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.1);
+
+      --mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #fafafa;
+      --bg-panel: #ffffff;
+      --bg-elevated: #f4f4f5;
+      --bg-hover: #eeeeef;
+      --bg-active: #e4e4e7;
+      --bg-code: #ffffff;
+      --bg-overlay: rgba(24, 24, 27, 0.32);
+
+      --line: rgba(9, 9, 11, 0.085);
+      --line-strong: rgba(9, 9, 11, 0.16);
+      --line-focus: rgba(9, 9, 11, 0.42);
+
+      --fg: #111113;
+      --fg-secondary: #52525b;
+      --fg-muted: #71717a;
+      --fg-invert: #ffffff;
+
+      --accent: #111113;
+      --accent-muted: rgba(9, 9, 11, 0.06);
+
+      --danger: #d92d20;
+      --danger-soft: #fef3f2;
+      --danger-line: #fecdca;
+
+      --warn: #b54708;
+      --warn-soft: #fffaeb;
+      --warn-line: #fedf89;
+
+      --ok: #067647;
+      --ok-soft: #ecfdf3;
+      --ok-line: #abefc6;
+
+      --ext: #6941c6;
+      --ext-soft: #f9f5ff;
+      --ext-line: #d6bbfb;
+
+      --info: #1d4ed8;
+      --info-soft: #eff6ff;
+      --info-line: #bfdbfe;
+
+      --diff-add-bg: #ecfdf3;
+      --diff-add-word: #abefc6;
+      --diff-add-gutter: #d1fadf;
+      --diff-add-fg: #067647;
+
+      --diff-del-bg: #fef3f2;
+      --diff-del-word: #fecdca;
+      --diff-del-gutter: #fee4e2;
+      --diff-del-fg: #b42318;
+
+      --diff-hunk-bg: #f4f4f5;
+      --diff-hunk-fg: #71717a;
+
+      --syn-kw: #6941c6;
+      --syn-str: #0a3069;
+      --syn-num: #9a3412;
+      --syn-com: #94a3b8;
+      --syn-type: #953800;
+      --syn-ann: #067647;
+
+      --canvas-dot: rgba(9, 9, 11, 0.085);
+      --modal-shadow: 0 24px 60px rgba(9, 9, 11, 0.14), 0 0 0 1px rgba(9, 9, 11, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+    button, input, textarea, select { font-family: inherit; }
+    :is(button, a, [tabindex]):focus-visible {
+      outline: 2px solid var(--line-focus);
+      outline-offset: 1px;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--mono); }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--fg-muted); }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ==================== 1. Top Navigation Chrome (44px) ==================== */
+    .topbar {
+      height: 44px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 14px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--line);
+      z-index: 30;
+    }
+
+    .top-left, .top-center, .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 650;
+      font-size: 13.5px;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+      flex-shrink: 0;
+    }
+    .brand-glyph {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      background: var(--fg);
+      color: var(--fg-invert);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sep { color: var(--fg-muted); opacity: 0.45; }
+
+    .repo-crumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--fg);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ref-tag {
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: var(--bg-elevated);
+      color: var(--fg-secondary);
+      font-size: 11px;
+    }
+    .mode-tag {
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      color: var(--fg-muted);
+      font-size: 11px;
+      font-family: var(--mono);
+      white-space: nowrap;
+    }
+
+    .meta-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      color: var(--fg-secondary);
+      white-space: nowrap;
+    }
+    .meta-item { display: inline-flex; align-items: center; gap: 4px; }
+    .meta-item .add { color: var(--ok); font-family: var(--mono); font-weight: 600; }
+    .meta-item .del { color: var(--danger); font-family: var(--mono); font-weight: 600; }
+    .meta-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); }
+    .meta-risk-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--danger-line);
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .meta-risk-btn.warn { border-color: var(--warn-line); background: var(--warn-soft); color: var(--warn); }
+    .meta-risk-btn.clean { border-color: var(--ok-line); background: var(--ok-soft); color: var(--ok); }
+
+    .seg-group {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+    }
+    .seg-item {
+      border: none;
+      background: transparent;
+      color: var(--fg-muted);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 3px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.12s, background 0.12s;
+      white-space: nowrap;
+    }
+    .seg-item:hover { color: var(--fg); }
+    .seg-item.active {
+      background: var(--bg-panel);
+      color: var(--fg);
+      font-weight: 600;
+      box-shadow: 0 0 0 1px var(--line);
+    }
+
+    .btn-ghost {
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--fg-secondary);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+      white-space: nowrap;
+    }
+    .btn-ghost:hover { background: var(--bg-hover); color: var(--fg); border-color: var(--line-strong); }
+    .btn-ghost.active { background: var(--accent-muted); color: var(--fg); border-color: var(--line-strong); }
+    .btn-ghost.icon-only { width: 26px; padding: 0; justify-content: center; }
+
+    kbd {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 0 4px;
+      height: 16px;
+      line-height: 15px;
+      border-radius: 3px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-elevated);
+      color: var(--fg-muted);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* ==================== 2. Summary, High-Risk Strip & Risk Drawer ==================== */
+    .summary-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 6px 14px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--fg-secondary);
+    }
+    .summary-text {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .summary-text strong { color: var(--fg); font-weight: 600; margin-right: 6px; }
+    .summary-right { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .progress-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      color: var(--fg-muted);
+      font-family: var(--mono);
+    }
+    .progress-bar-sm {
+      width: 64px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--bg-active);
+      overflow: hidden;
+    }
+    .progress-bar-sm > span { display: block; height: 100%; background: var(--ok); transition: width 0.2s ease; }
+
+    /* First-5-Seconds High-Risk Focus Strip (only shown when HIGH alerts exist) */
+    .high-risk-strip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 14px;
+      background: var(--danger-soft);
+      border-bottom: 1px solid var(--danger-line);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .high-risk-strip.visible { display: flex; }
+    .high-risk-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .hr-chip {
+      border: 1px solid var(--danger-line);
+      background: var(--bg-panel);
+      color: var(--fg);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 380px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .hr-chip:hover { border-color: var(--danger); }
+    .hr-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--danger); flex-shrink: 0; }
+
+    .risk-drawer {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--line);
+      max-height: 220px;
+      overflow-y: auto;
+      display: none;
+      flex-shrink: 0;
+    }
+    .risk-drawer.open { display: block; }
+    .risk-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .risk-table tr { border-bottom: 1px solid var(--line); cursor: pointer; }
+    .risk-table tr:last-child { border-bottom: none; }
+    .risk-table tr:hover { background: var(--bg-hover); }
+    .risk-table td { padding: 7px 14px; vertical-align: middle; }
+    .risk-sev {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 3px;
+      display: inline-block;
+      text-transform: uppercase;
+    }
+    .risk-sev.high { color: var(--danger); background: var(--danger-soft); border: 1px solid var(--danger-line); }
+    .risk-sev.medium { color: var(--warn); background: var(--warn-soft); border: 1px solid var(--warn-line); }
+    .risk-sev.low { color: var(--fg-secondary); background: var(--bg-elevated); border: 1px solid var(--line); }
+
+    /* ==================== 3. Three-Pane Resizable Workbench ==================== */
+    .workbench {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Left Outline Rail */
+    .outline-rail {
+      width: 244px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--line);
+      min-height: 0;
+      overflow: hidden;
+    }
+    .outline-rail.hidden { display: none; }
+
+    .rail-head {
+      height: 36px;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--fg-muted);
+      flex-shrink: 0;
+    }
+    .rail-filter-bar {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-shrink: 0;
+    }
+    .rail-filter-bar .seg-group { width: 100%; }
+    .rail-filter-bar .seg-item { flex: 1; justify-content: center; font-size: 11px; padding: 2px 4px; }
+
+    .rail-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 6px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rail-step-group { display: flex; flex-direction: column; gap: 1px; }
+    .rail-step-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--fg-secondary);
+      padding: 5px 7px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .rail-step-btn:hover { background: var(--bg-hover); color: var(--fg); }
+    .rail-step-btn.active { background: var(--bg-active); color: var(--fg); }
+    .rail-step-left { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+    .rail-step-num {
+      width: 17px;
+      height: 17px;
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--fg-secondary);
+    }
+    .rail-step-btn.active .rail-step-num { background: var(--fg); color: var(--fg-invert); border-color: var(--fg); }
+    .rail-step-btn.done .rail-step-num { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-line); }
+    .rail-step-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .rail-file-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--fg-secondary);
+      padding: 4px 7px 4px 26px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .rail-file-btn:hover { background: var(--bg-hover); color: var(--fg); }
+    .rail-file-btn.selected { background: var(--bg-active); color: var(--fg); font-weight: 600; }
+    .rail-file-btn.reading { box-shadow: inset 2px 0 0 var(--fg-secondary); color: var(--fg); }
+    .rail-file-btn.viewed { opacity: 0.52; }
+    .rail-file-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+    }
+    .rail-file-name > span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: var(--fg-muted); }
+    .status-dot.high { background: var(--danger); }
+    .status-dot.medium { background: var(--warn); }
+    .status-dot.test { background: var(--ok); }
+    .status-dot.ext { background: var(--ext); }
+
+    .rail-noise {
+      margin-top: auto;
+      border-top: 1px solid var(--line);
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: var(--fg-muted);
+    }
+    .rail-noise summary { cursor: pointer; user-select: none; }
+    .rail-noise ul { margin: 6px 0 0; padding-left: 14px; font-family: var(--mono); font-size: 11px; }
+
+    /* Center-Left: Architecture Graph Canvas */
+    .pane-map {
+      width: 44%;
+      min-width: 260px;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      min-height: 0;
+      position: relative;
+    }
+    .pane-map.hidden { display: none; }
+    .pane-map.full { width: 100% !important; flex: 1; }
+
+    .pane-toolbar {
+      height: 36px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .pane-heading {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--fg-secondary);
+    }
+    .pane-actions { display: inline-flex; align-items: center; gap: 4px; }
+
+    .graph-stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      container-type: inline-size;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 1px 1px, var(--canvas-dot) 1px, transparent 0);
+      background-size: 18px 18px;
+    }
+    @container (max-width: 480px) {
+      .canvas-legend { display: none; }
+    }
+    .graph-stage.dragging { cursor: grabbing; }
+    svg#impact-svg { display: block; width: 100%; height: 100%; }
+
+    .canvas-dock {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+      padding: 3px;
+      border-radius: 7px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line-strong);
+      z-index: 10;
+    }
+    .dock-btn {
+      height: 24px;
+      min-width: 24px;
+      padding: 0 6px;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--fg-secondary);
+      font-size: 11.5px;
+      font-family: var(--mono);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .dock-btn:hover { background: var(--bg-hover); color: var(--fg); }
+    .dock-sep { width: 1px; height: 14px; background: var(--line); margin: 0 2px; }
+
+    .canvas-legend {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      font-size: 11px;
+      color: var(--fg-muted);
+      z-index: 10;
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+
+    .minimap-box {
+      position: absolute;
+      bottom: 46px;
+      right: 12px;
+      width: 148px;
+      height: 88px;
+      border-radius: 7px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line-strong);
+      overflow: hidden;
+      z-index: 10;
+      cursor: pointer;
+      display: none;
+    }
+    .minimap-box.visible { display: block; }
+
+    /* Node Inspector Drawer (docked inside Map pane when a node is selected) */
+    .node-inspector {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--bg-panel);
+      border-top: 1px solid var(--line-strong);
+      max-height: 220px;
+      overflow-y: auto;
+      flex-shrink: 0;
+      z-index: 12;
+    }
+    .node-inspector.open { display: flex; }
+    .insp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .insp-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fg);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .insp-sigs { display: flex; flex-direction: column; gap: 5px; }
+    .sig-row {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 8px;
+      border-radius: 5px;
+      background: var(--bg-code);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sig-old { color: var(--diff-del-fg); }
+    .sig-new { color: var(--diff-add-fg); }
+    .insp-callers {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--fg-muted);
+    }
+    .caller-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: var(--bg-elevated);
+      color: var(--fg-secondary);
+      cursor: pointer;
+    }
+    .caller-chip.ext { border-color: var(--ext-line); background: var(--ext-soft); color: var(--ext); }
+    .caller-chip.updated { border-color: var(--ok-line); background: var(--ok-soft); color: var(--ok); }
+
+    /* Draggable vertical split resizer */
+    .resizer {
+      width: 5px;
+      flex-shrink: 0;
+      background: transparent;
+      border-left: 1px solid var(--line);
+      cursor: col-resize;
+      position: relative;
+      z-index: 20;
+      transition: background 0.12s;
+    }
+    .resizer:hover, .resizer.active { background: var(--line-strong); }
+    .resizer.hidden { display: none; }
+
+    .svg-node { cursor: pointer; }
+    .svg-node.dimmed { opacity: 0.2; transition: opacity 0.15s; }
+    .svg-node.reading rect:first-of-type { stroke: var(--fg); stroke-width: 1.5; }
+    .svg-edge { transition: opacity 0.15s; }
+    .svg-edge.dimmed { opacity: 0.1; }
+    .svg-edge-label { pointer-events: none; transition: opacity 0.15s; }
+    .svg-edge-label.dimmed { opacity: 0; }
+
+    /* ==================== 4. Right Pane: Flat Hairline Code Review ==================== */
+    .pane-code {
+      flex: 1;
+      min-width: 320px;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-code);
+      min-height: 0;
+      overflow: hidden;
+      container-type: inline-size;
+    }
+    @container (max-width: 680px) {
+      .pane-code .pane-heading span { display: none; }
+      .pane-code .diff-search-input { width: 76px; }
+    }
+    .pane-code.hidden { display: none; }
+    .code-scroll { flex: 1; overflow-y: auto; padding: 0 0 64px; }
+
+    .step-section { border-bottom: 1px solid var(--line-strong); }
+    .step-banner {
+      padding: 15px 20px 12px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .step-banner-left { min-width: 0; }
+    .step-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--fg-muted);
+      margin-bottom: 4px;
+    }
+    .step-cat-pill {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 0 6px;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+      text-transform: uppercase;
+      color: var(--fg-secondary);
+    }
+    .step-cat-pill.breaking { color: var(--danger); border-color: var(--danger-line); background: var(--danger-soft); }
+    .step-cat-pill.core { color: var(--fg); border-color: var(--line-strong); background: var(--accent-muted); }
+    .step-cat-pill.caller { color: var(--info); border-color: var(--info-line); background: var(--info-soft); }
+    .step-cat-pill.test { color: var(--ok); border-color: var(--ok-line); background: var(--ok-soft); }
+    .step-cat-pill.config { color: var(--fg-muted); border-color: var(--line); background: var(--bg-elevated); }
+
+    /* Restrained Semantic Rich-Text Typography (Monochrome Weight + 4 Functional Accents) */
+    .rt-code {
+      font-family: var(--mono);
+      font-size: 0.91em;
+      font-weight: 600;
+      color: var(--fg);
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 0 4px;
+    }
+    .rt-num { font-weight: 650; color: var(--fg); font-variant-numeric: tabular-nums; }
+    .rt-add { font-family: var(--mono); font-weight: 650; color: var(--ok); font-variant-numeric: tabular-nums; }
+    .rt-del { font-family: var(--mono); font-weight: 650; color: var(--danger); font-variant-numeric: tabular-nums; }
+    .rt-danger { font-weight: 650; color: var(--danger); }
+    .rt-warn { font-weight: 650; color: var(--warn); }
+    .rt-ext {
+      font-family: var(--mono);
+      font-size: 0.91em;
+      font-weight: 600;
+      color: var(--ext);
+      background: var(--ext-soft);
+      border: 1px solid var(--ext-line);
+      border-radius: 4px;
+      padding: 0 4px;
+    }
+    .rt-arrow { font-family: var(--mono); color: var(--fg-muted); }
+    .rail-delta { display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; flex-shrink: 0; }
+    .rail-delta .add { color: var(--ok); font-weight: 600; }
+    .rail-delta .del { color: var(--danger); font-weight: 600; }
+
+    .step-heading { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: -0.02em; color: var(--fg); }
+    .step-desc { margin: 4px 0 0; font-size: 12.5px; color: var(--fg-secondary); }
+
+    .step-notes {
+      padding: 9px 20px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--fg-secondary);
+    }
+    .step-syms-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .step-checks-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .check-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--fg-secondary); line-height: 1.45; }
+    .check-inline > svg { flex-shrink: 0; color: var(--fg-muted); }
+    .sym-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      color: var(--fg-secondary);
+    }
+
+    .file-block { border-bottom: 1px solid var(--line); background: var(--bg-code); }
+    .file-block.focused { box-shadow: inset 2px 0 0 var(--fg); }
+    .file-bar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 16px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--line);
+    }
+    .file-bar-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .file-path-txt {
+      display: inline-flex;
+      align-items: baseline;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      color: var(--fg);
+      font-weight: 600;
+    }
+    .file-dir {
+      color: var(--fg-muted);
+      font-weight: 400;
+      flex-shrink: 0;
+    }
+    @container (max-width: 680px) {
+      .file-dir { display: none; }
+    }
+    .file-base { color: var(--fg); font-weight: 600; flex-shrink: 0; }
+    .file-range { font-size: 11px; color: var(--fg-muted); white-space: nowrap; flex-shrink: 0; }
+    .step-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 20px;
+      background: var(--bg-panel);
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--fg-muted);
+    }
+    .rail-backdrop {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: var(--bg-overlay);
+      z-index: 22;
+    }
+    .rail-backdrop.open { display: block; }
+
+    .diffstat { display: inline-flex; align-items: center; gap: 2px; margin-left: 4px; }
+    .ds-sq { width: 7px; height: 7px; border-radius: 1.5px; background: var(--bg-active); }
+    .ds-sq.add { background: var(--ok); }
+    .ds-sq.del { background: var(--danger); }
+
+    .file-bar-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .viewed-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--fg-secondary);
+      cursor: pointer;
+      user-select: none;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+      background: var(--bg-panel);
+    }
+    .viewed-label.checked { color: var(--ok); border-color: var(--ok-line); background: var(--ok-soft); }
+    .viewed-label input { margin: 0; accent-color: var(--ok); cursor: pointer; }
+
+    /* Compact inline risk banner directly under risky file header */
+    .file-risk-banner {
+      padding: 5px 16px;
+      background: var(--danger-soft);
+      border-bottom: 1px solid var(--danger-line);
+      font-size: 11.5px;
+      color: var(--fg);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .file-risk-banner.medium { background: var(--warn-soft); border-bottom-color: var(--warn-line); }
+
+    /* Unified & Split Diff Tables (clean horizontal scroll + optional wrap) */
+    .diff-scroll { overflow-x: auto; }
+    .diff-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .diff-table td { padding: 0; vertical-align: top; }
+    .diff-table .ln {
+      width: 44px;
+      min-width: 44px;
+      padding: 0 8px;
+      text-align: right;
+      color: var(--fg-muted);
+      opacity: 0.58;
+      user-select: none;
+      border-right: 1px solid var(--line);
+      font-size: 11px;
+    }
+    .diff-table .sign {
+      width: 18px;
+      min-width: 18px;
+      text-align: center;
+      user-select: none;
+      font-weight: 600;
+    }
+    .diff-table .code {
+      padding: 0 12px 0 4px;
+      white-space: pre;
+      color: var(--fg);
+    }
+    .diff-table.wrap .code {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .diff-table.split.wrap { table-layout: fixed; }
+    .diff-table.split .code { min-width: 240px; width: calc(50% - 62px); }
+    .diff-table.split.wrap .code { min-width: 0; }
+    .diff-table.split .split-mid { border-left: 1px solid var(--line-strong); }
+
+    .d-add { background: var(--diff-add-bg); }
+    .d-add-ln { background: var(--diff-add-gutter); color: var(--diff-add-fg) !important; opacity: 0.9 !important; }
+    .d-add-sign { color: var(--diff-add-fg); }
+
+    .d-del { background: var(--diff-del-bg); }
+    .d-del-ln { background: var(--diff-del-gutter); color: var(--diff-del-fg) !important; opacity: 0.9 !important; }
+    .d-del-sign { color: var(--diff-del-fg); }
+    .d-empty { background: var(--bg-elevated); opacity: 0.45; }
+
+    .d-hunk { background: var(--diff-hunk-bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .d-hunk td { padding: 3px 12px; color: var(--diff-hunk-fg); font-size: 11px; }
+
+    .wd-add { background: var(--diff-add-word); border-radius: 2px; padding: 0 1px; }
+    .wd-del { background: var(--diff-del-word); border-radius: 2px; padding: 0 1px; }
+
+    .expand-diff-btn {
+      width: 100%;
+      border: none;
+      border-top: 1px solid var(--line);
+      background: var(--bg-panel);
+      color: var(--fg-secondary);
+      padding: 7px 14px;
+      font-size: 11.5px;
+      font-family: var(--mono);
+      cursor: pointer;
+      text-align: center;
+    }
+    .expand-diff-btn:hover { background: var(--bg-hover); color: var(--fg); }
+    .diff-budget-note {
+      padding: 7px 14px;
+      border-top: 1px solid var(--line);
+      background: var(--warn-soft);
+      color: var(--warn);
+      font-size: 11.5px;
+      font-family: var(--mono);
+      text-align: center;
+    }
+    .diff-search-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 26px;
+      padding: 0 6px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--bg-elevated);
+      max-width: 256px;
+    }
+    .diff-search-wrap:focus-within { border-color: var(--line-focus); }
+    .diff-search-input {
+      width: 108px;
+      border: none;
+      background: transparent;
+      color: var(--fg);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      outline: none;
+    }
+    .diff-search-input::placeholder { color: var(--fg-muted); }
+    .diff-search-count {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--fg-muted);
+      white-space: nowrap;
+    }
+    .diff-search-nav {
+      border: none;
+      background: transparent;
+      color: var(--fg-muted);
+      cursor: pointer;
+      padding: 0 3px;
+      font-size: 11px;
+      line-height: 1;
+      display: none;
+    }
+    .diff-search-nav.visible { display: inline-flex; }
+    .diff-search-nav:hover { color: var(--fg); }
+    .diff-search-clear {
+      border: none;
+      background: transparent;
+      color: var(--fg-muted);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 12px;
+      line-height: 1;
+      display: none;
+    }
+    .diff-search-clear.visible { display: inline-flex; }
+    .diff-match {
+      background: var(--warn-soft);
+      color: var(--warn);
+      outline: 1px solid var(--warn-line);
+      border-radius: 2px;
+      padding: 0 1px;
+    }
+    .diff-match.current {
+      background: var(--warn);
+      color: var(--fg-invert);
+      outline-color: var(--warn);
+    }
+    tr.search-hit { box-shadow: inset 2px 0 0 var(--warn); }
+
+    .tok-kw { color: var(--syn-kw); }
+    .tok-str { color: var(--syn-str); }
+    .tok-num { color: var(--syn-num); }
+    .tok-com { color: var(--syn-com); font-style: italic; }
+    .tok-type { color: var(--syn-type); }
+    .tok-ann { color: var(--syn-ann); }
+
+    /* ==================== 5. Command Palette (Cmd+K) ==================== */
+    .cmdk-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-overlay);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 12vh;
+    }
+    .cmdk-backdrop.open { display: flex; }
+
+    .cmdk-dialog {
+      width: min(560px, 92vw);
+      background: var(--bg-panel);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      box-shadow: var(--modal-shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .cmdk-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .cmdk-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--fg);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      outline: none;
+    }
+    .cmdk-input::placeholder { color: var(--fg-muted); }
+    .cmdk-list { max-height: 340px; overflow-y: auto; padding: 6px; }
+    .cmdk-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--fg-secondary);
+      padding: 7px 10px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .cmdk-item:hover, .cmdk-item.active { background: var(--bg-active); color: var(--fg); }
+    .cmdk-item-left { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+    .cmdk-item-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cmdk-item-tag { font-family: var(--mono); font-size: 10.5px; color: var(--fg-muted); flex-shrink: 0; }
+    .cmdk-foot {
+      padding: 7px 12px;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--fg-muted);
+    }
+
+    .help-grid {
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 18px;
+    }
+    .help-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--fg-secondary);
+      padding: 3px 0;
+    }
+    .help-keys { display: inline-flex; align-items: center; gap: 4px; }
+
+    .change-badge {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 0 5px;
+      height: 16px;
+      line-height: 15px;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .change-badge.added { color: var(--ok); background: var(--ok-soft); border-color: var(--ok-line); }
+    .change-badge.deleted { color: var(--danger); background: var(--danger-soft); border-color: var(--danger-line); }
+    .change-badge.renamed { color: var(--ext); background: var(--ext-soft); border-color: var(--ext-line); }
+    .rename-from { color: var(--fg-muted); font-weight: 400; }
+    .zero-hunk-banner {
+      padding: 12px 16px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--fg-muted);
+      background: var(--bg-panel);
+    }
+
+    /* Inline Review Notes & Export Modal */
+    .diff-table .ln.clickable { cursor: pointer; }
+    .diff-table .ln.clickable:hover { color: var(--fg); opacity: 1; text-decoration: underline; }
+    .file-note-composer {
+      display: none;
+      gap: 6px;
+      align-items: center;
+      padding: 7px 14px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--line);
+    }
+    .file-note-composer.open { display: flex; }
+    .note-line-input {
+      width: 66px;
+      height: 26px;
+      padding: 0 6px;
+      border-radius: 5px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-code);
+      color: var(--fg);
+      font-family: var(--mono);
+      font-size: 11px;
+      outline: none;
+    }
+    .note-text-input {
+      flex: 1;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 5px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-code);
+      color: var(--fg);
+      font-family: var(--sans);
+      font-size: 12px;
+      outline: none;
+    }
+    .file-notes-list {
+      display: flex;
+      flex-direction: column;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-panel);
+    }
+    .file-notes-list:empty { display: none; }
+    .file-note-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 14px;
+      font-size: 12px;
+      color: var(--fg);
+      border-top: 1px solid var(--line);
+    }
+    .file-note-row:first-child { border-top: none; }
+    .note-loc-pill {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      color: var(--fg-secondary);
+      flex-shrink: 0;
+    }
+    .notes-modal-list { max-height: 320px; overflow-y: auto; padding: 8px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .notes-modal-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 12px;
+    }
+
+    @media (max-width: 1120px) {
+      .outline-rail { display: none; }
+      .outline-rail.drawer-open {
+        display: flex;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 25;
+        box-shadow: var(--modal-shadow);
+      }
+      .meta-strip { display: none; }
+    }
+    @media (max-width: 960px) {
+      .mode-tag { display: none; }
+      .diff-search-input { width: 82px; }
+    }
+    @media (max-width: 820px) {
+      .workbench { flex-direction: column; }
+      .pane-map { width: 100% !important; height: 42vh; border-bottom: 1px solid var(--line); }
+      .resizer { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <script id="diffstory-data" type="application/json">__DIFFSTORY_DATA__</script>
+  <div class="app">
+    <header class="topbar">
+      <div class="top-left">
+        <button id="rail-toggle-btn" class="btn-ghost icon-only" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18"></path></svg>
+        </button>
+        <span class="brand">
+          <span class="brand-glyph" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="2.5"></circle>
+              <circle cx="18" cy="6" r="2.5"></circle>
+              <circle cx="12" cy="18" r="2.5"></circle>
+              <path d="M8 7.5 11 15.5M16 7.5 13 15.5"></path>
+            </svg>
+          </span>
+          DiffStory
+        </span>
+        <span class="sep">/</span>
+        <span id="repo-crumb" class="repo-crumb"></span>
+        <span id="mode-tag" class="mode-tag"></span>
+      </div>
+
+      <div id="meta-strip" class="top-center meta-strip tabular"></div>
+
+      <div class="top-right">
+        <div id="layout-seg" class="seg-group" role="group"></div>
+        <button id="notes-btn" class="btn-ghost" type="button"></button>
+        <button id="copy-md-btn" class="btn-ghost" type="button"></button>
+        <button id="cmdk-btn" class="btn-ghost" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span id="cmdk-btn-lbl"></span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button id="help-btn" class="btn-ghost icon-only" type="button">?</button>
+        <button id="theme-btn" class="btn-ghost icon-only" type="button"></button>
+      </div>
+    </header>
+
+    <div class="summary-strip">
+      <div id="summary-text" class="summary-text"></div>
+      <div class="summary-right">
+        <span id="progress-inline" class="progress-inline tabular"></span>
+        <button id="reset-progress-btn" class="btn-ghost" type="button" style="height:22px;padding:0 6px;font-size:10.5px"></button>
+      </div>
+    </div>
+
+    <div id="high-risk-strip" class="high-risk-strip"></div>
+    <div id="risk-drawer" class="risk-drawer"></div>
+
+    <div id="workbench" class="workbench">
+      <div id="rail-backdrop" class="rail-backdrop"></div>
+      <aside id="outline-rail" class="outline-rail">
+        <div class="rail-head">
+          <span id="rail-title"></span>
+          <span id="rail-count" class="mono tabular"></span>
+        </div>
+        <div class="rail-filter-bar">
+          <div id="rail-filter-seg" class="seg-group"></div>
+        </div>
+        <div id="rail-scroll" class="rail-scroll"></div>
+        <div id="rail-noise-slot"></div>
+      </aside>
+
+      <section id="pane-map" class="pane-map">
+        <div class="pane-toolbar">
+          <span class="pane-heading">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="6" height="6" rx="1"></rect><rect x="15" y="3" width="6" height="6" rx="1"></rect><rect x="9" y="15" width="6" height="6" rx="1"></rect><path d="M6 9v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9M12 13v2"></path></svg>
+            <span id="map-title"></span>
+          </span>
+          <div class="pane-actions">
+            <button id="export-svg-btn" class="btn-ghost" type="button"></button>
+            <button id="export-png-btn" class="btn-ghost" type="button"></button>
+          </div>
+        </div>
+
+        <div id="graph-stage" class="graph-stage">
+          <svg id="impact-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+
+          <div class="canvas-dock">
+            <button id="zoom-out" class="dock-btn" type="button" title="-">-</button>
+            <button id="zoom-pct" class="dock-btn tabular" type="button">100%</button>
+            <button id="zoom-in" class="dock-btn" type="button" title="+">+</button>
+            <span class="dock-sep"></span>
+            <button id="zoom-fit" class="dock-btn" type="button"></button>
+          </div>
+
+          <div id="minimap-box" class="minimap-box">
+            <svg id="minimap-svg" xmlns="http://www.w3.org/2000/svg" width="148" height="88"></svg>
+          </div>
+
+          <div id="canvas-legend" class="canvas-legend"></div>
+        </div>
+
+        <div id="node-inspector" class="node-inspector"></div>
+      </section>
+
+      <div id="split-resizer" class="resizer" title="Drag to resize"></div>
+
+      <section id="pane-code" class="pane-code">
+        <div class="pane-toolbar">
+          <span class="pane-heading">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>
+            <span id="code-title"></span>
+          </span>
+          <div class="pane-actions">
+            <div class="diff-search-wrap">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--fg-muted);flex-shrink:0"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+              <input id="diff-search-input" class="diff-search-input" type="text" autocomplete="off" />
+              <span id="diff-search-count" class="diff-search-count tabular"></span>
+              <button id="diff-search-prev" class="diff-search-nav" type="button" title="Shift+Enter">↑</button>
+              <button id="diff-search-next" class="diff-search-nav" type="button" title="Enter">↓</button>
+              <button id="diff-search-clear" class="diff-search-clear" type="button">×</button>
+            </div>
+            <button id="fold-all-btn" class="btn-ghost" type="button"></button>
+            <button id="wrap-btn" class="btn-ghost" type="button"></button>
+            <div id="scope-seg" class="seg-group"></div>
+            <div id="diffmode-seg" class="seg-group"></div>
+          </div>
+        </div>
+        <div id="code-scroll" class="code-scroll"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Command Palette (Cmd+K / Ctrl+K) -->
+  <div id="cmdk-backdrop" class="cmdk-backdrop" role="dialog" aria-modal="true">
+    <div class="cmdk-dialog">
+      <div class="cmdk-input-row">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--fg-muted)"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input id="cmdk-input" class="cmdk-input" type="text" autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div id="cmdk-list" class="cmdk-list"></div>
+      <div class="cmdk-foot">
+        <span id="cmdk-hint-nav"></span>
+        <span>DiffStory</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Review Notes Export Modal -->
+  <div id="notes-backdrop" class="cmdk-backdrop" role="dialog" aria-modal="true">
+    <div class="cmdk-dialog">
+      <div class="cmdk-input-row">
+        <strong id="notes-modal-title" style="flex:1;font-size:13px"></strong>
+        <button id="clear-notes-btn" class="btn-ghost" type="button"></button>
+        <button id="copy-notes-btn" class="btn-ghost" type="button"></button>
+        <kbd>ESC</kbd>
+      </div>
+      <div id="notes-modal-list" class="notes-modal-list"></div>
+      <div class="cmdk-foot">
+        <span id="notes-modal-foot"></span>
+        <span>DiffStory</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Cheat Sheet (?) -->
+  <div id="help-backdrop" class="cmdk-backdrop" role="dialog" aria-modal="true">
+    <div class="cmdk-dialog">
+      <div class="cmdk-input-row">
+        <strong id="help-title" style="flex:1;font-size:13px"></strong>
+        <kbd>ESC</kbd>
+      </div>
+      <div id="help-grid" class="help-grid"></div>
+      <div class="cmdk-foot">
+        <span id="help-foot-hint"></span>
+        <span>DiffStory</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      const NS = "http://www.w3.org/2000/svg";
+      const story = JSON.parse(document.getElementById("diffstory-data").textContent || "{}");
+      const isZh = (story.lang || "en").toLowerCase().startsWith("zh");
+
+      /* ==================== 100% Complete Bilingual i18n Dictionary ==================== */
+      const I18N = isZh
+        ? {
+            modeStatic: "静态 AST",
+            modeLlm: "LLM 校验",
+            filesUnit: "个文件",
+            breakingUnit: "处破坏性变更",
+            alertsUnit: "项风险",
+            zeroAlerts: "无风险告警",
+            layoutSplit: "分栏",
+            layoutCode: "代码",
+            layoutMap: "图谱",
+            copyPrMd: "复制 PR 摘要",
+            copiedPrMd: "已复制 Markdown",
+            searchBtn: "搜索",
+            summaryLabel: "摘要",
+            viewedLabel: "已审阅",
+            highRiskLead: "高危关注",
+            viewAllAlerts: "查看全部",
+            hideAlerts: "收起告警",
+            railTitle: "阅读大纲",
+            railAll: "全部",
+            railUnread: "未看",
+            railRisks: "风险",
+            mapTitle: "变更影响图",
+            codeTitle: "代码审查",
+            exportSvg: "导出 SVG",
+            exportPng: "导出 PNG",
+            fit: "自适应",
+            wrap: "换行",
+            scopeFocused: "当前步骤",
+            scopeAll: "全部步骤",
+            diffUnified: "合并",
+            diffSplit: "对比",
+            stepPrefix: "步骤",
+            markStepDone: "标记完成",
+            stepDone: "已完成",
+            copyPath: "复制路径",
+            copied: "已复制",
+            collapse: "折叠",
+            expand: "展开",
+            viewed: "已看",
+            showMoreLines: "展开其余",
+            linesUnit: "行 Diff",
+            noiseSummary: "已折叠噪音文件",
+            emptyCode: "当前筛选条件下暂无代码改动。",
+            emptyMap: "暂无可绘制的活跃文件节点。",
+            cmdkPlaceholder: "跳转文件、符号、风险告警或执行命令...",
+            cmdkHint: "↑↓ 选择 · Enter 跳转 · Esc 关闭",
+            cmdToggleTheme: "切换明暗主题",
+            cmdToggleDiff: "切换合并 / 左右对比 Diff",
+            cmdToggleWrap: "切换代码自动换行",
+            cmdToggleRisks: "展开 / 收起风险雷达",
+            cmdCopyMd: "复制 GitHub PR Markdown 摘要",
+            cmdExportSvg: "导出影响图为 SVG",
+            cmdExportPng: "导出影响图为高清 PNG",
+            cmdFitGraph: "重置影响图视角",
+            legBreaking: "破坏性 / 高危",
+            legWarn: "缺单测 / 警告",
+            legTest: "测试",
+            legExt: "未改动的受影响调用方",
+            tagBreaking: "破坏性",
+            tagWarn: "需检查",
+            tagTest: "测试",
+            tagConfig: "配置",
+            tagExt: "外部调用",
+            tagCore: "核心",
+            tagCaller: "调用方",
+            tagEntry: "入口",
+            untouchedSub: "未包含在本次 Diff 中",
+            inspJump: "定位 Diff",
+            inspClose: "关闭",
+            inspNoSig: "本文件无破坏性或公开签名变更。",
+            inspCallers: "受影响调用方",
+            inspUpdated: "已更新",
+            inspUntouched: "未修改",
+            layerPrefix: "层级",
+            layerCore: "核心与契约",
+            layerLeaf: "测试与外围影响",
+            ariaTheme: "切换明暗主题 (t)",
+            ariaHelp: "键盘快捷键速查 (?)",
+            ariaRail: "展开 / 收起左侧大纲 ([)",
+            diffSearchPlaceholder: "搜 Diff 内容...",
+            foldAll: "全部折叠",
+            expandAll: "全部展开",
+            budgetOmittedPrefix: "已达单文件渲染上限，后续 ",
+            budgetOmittedSuffix: " 行 Diff 已省略 — 建议在本地编辑器查看完整文件",
+            inspExtCallAt: "未包含在本次 Diff 中 — 建议复核以下调用点",
+            badgeAdded: "新增",
+            badgeDeleted: "删除",
+            badgeRenamed: "重命名",
+            pureRenameNote: "文件已重命名（内容无改动）：",
+            emptyHunkNote: "无行级代码改动（仅模式变更或空文件）。",
+            addNoteBtn: "+ 批注",
+            notesBtn: "批注",
+            noteLinePh: "行号",
+            noteTextPh: "输入审查批注，按 Enter 保存...",
+            noteSave: "保存",
+            noteDelete: "删除",
+            notesModalTitle: "本地审查批注",
+            notesEmpty: "暂无批注。点击任意文件头的「+ 批注」或直接点击 Diff 行号即可快速记录。",
+            copyNotesBtn: "复制 Review Markdown",
+            copiedNotesBtn: "已复制批注",
+            notesModalFoot: "批注保存在本地浏览器中，可一键粘贴为 GitHub PR Review 评论",
+            stepNextAction: "完成本步并进入下一步 →",
+            stepFinishLast: "标记全部步骤已完成 ✓",
+            stepFooterHint: "本步骤结束",
+            noteShortUnit: "条批注",
+            noteFileLoc: "整文件",
+            clearNotesBtn: "清空全部",
+            resetProgressBtn: "重置进度",
+            copyFailed: "复制失败",
+            resizerTip: "拖动调整左右分栏宽度",
+            cmdOpenNotes: "打开本地审查批注面板",
+            cmdToggleFoldAll: "全部折叠 / 展开所有文件",
+            cmdResetProgress: "重置本地审阅进度",
+            tagFile: "文件",
+            tagSymbol: "符号",
+            tagCmd: "命令",
+            sevLabels: { high: "高危", medium: "中危", low: "低危", info: "提示" },
+            catLabels: { breaking: "破坏性", core: "核心", caller: "调用方", test: "测试", config: "配置" },
+            noiseLabels: {
+              lockfile: "锁文件",
+              generated: "自动生成",
+              binary: "二进制",
+              formatting_only: "仅格式化",
+              ignored_pattern: "忽略规则",
+            },
+            helpTitle: "键盘快捷键",
+            helpFoot: "按 ? 或 Esc 关闭",
+            shortcuts: [
+              ["⌘K / /", "打开命令面板"],
+              ["Shift+F", "在 Diff 内容中搜索"],
+              ["[", "展开 / 收起左侧大纲"],
+              ["j / k", "下一步 / 上一步"],
+              ["s", "切换合并 / 左右对比"],
+              ["w", "切换代码自动换行"],
+              ["r", "展开 / 收起风险雷达"],
+              ["f", "自适应重置影响图"],
+              ["t", "切换明暗主题"],
+              ["Esc", "清除选中 / 关闭浮层"],
+            ],
+          }
+        : {
+            modeStatic: "Static AST",
+            modeLlm: "LLM Grounded",
+            filesUnit: "files",
+            breakingUnit: "breaking",
+            alertsUnit: "alerts",
+            zeroAlerts: "0 alerts",
+            layoutSplit: "Split",
+            layoutCode: "Code",
+            layoutMap: "Map",
+            copyPrMd: "Copy PR MD",
+            copiedPrMd: "Copied MD",
+            searchBtn: "Search",
+            summaryLabel: "Summary",
+            viewedLabel: "viewed",
+            highRiskLead: "High Priority",
+            viewAllAlerts: "All",
+            hideAlerts: "Hide",
+            railTitle: "Outline",
+            railAll: "All",
+            railUnread: "Unread",
+            railRisks: "Risks",
+            mapTitle: "Impact Graph",
+            codeTitle: "Code Review",
+            exportSvg: "SVG",
+            exportPng: "PNG",
+            fit: "Fit",
+            wrap: "Wrap",
+            scopeFocused: "Current Step",
+            scopeAll: "All Steps",
+            diffUnified: "Unified",
+            diffSplit: "Split",
+            stepPrefix: "Step",
+            markStepDone: "Mark Done",
+            stepDone: "Done",
+            copyPath: "Copy",
+            copied: "Copied",
+            collapse: "Fold",
+            expand: "Expand",
+            viewed: "Viewed",
+            showMoreLines: "Show remaining",
+            linesUnit: "diff lines",
+            noiseSummary: "Collapsed noise files",
+            emptyCode: "No file changes to display.",
+            emptyMap: "No active source nodes to map.",
+            cmdkPlaceholder: "Jump to file, symbol, risk alert, or run a command...",
+            cmdkHint: "↑↓ navigate · Enter select · Esc close",
+            cmdToggleTheme: "Toggle Light / Dark theme",
+            cmdToggleDiff: "Switch Unified / Split diff",
+            cmdToggleWrap: "Toggle code line wrap",
+            cmdToggleRisks: "Toggle Risk Radar drawer",
+            cmdCopyMd: "Copy GitHub PR Markdown summary",
+            cmdExportSvg: "Export Impact Graph as SVG",
+            cmdExportPng: "Export Impact Graph as 2x PNG",
+            cmdFitGraph: "Fit Impact Graph to viewport",
+            legBreaking: "Breaking / High",
+            legWarn: "Untested / Warn",
+            legTest: "Test",
+            legExt: "Untouched Caller",
+            tagBreaking: "BREAKING",
+            tagWarn: "CHECK",
+            tagTest: "TEST",
+            tagConfig: "CONFIG",
+            tagExt: "EXTERNAL",
+            tagCore: "CORE",
+            tagCaller: "CALLER",
+            tagEntry: "ENTRY",
+            untouchedSub: "Untouched outside diff",
+            inspJump: "Jump to Diff",
+            inspClose: "Close",
+            inspNoSig: "No signature changes detected in this file.",
+            inspCallers: "Callers",
+            inspUpdated: "updated",
+            inspUntouched: "untouched",
+            layerPrefix: "Layer",
+            layerCore: "Core & Contracts",
+            layerLeaf: "Tests & Impact",
+            ariaTheme: "Toggle Light / Dark theme (t)",
+            ariaHelp: "Keyboard shortcuts (?)",
+            ariaRail: "Toggle outline sidebar ([)",
+            diffSearchPlaceholder: "Filter diff...",
+            foldAll: "Fold All",
+            expandAll: "Expand All",
+            budgetOmittedPrefix: "Single-file render cap reached (",
+            budgetOmittedSuffix: " more lines omitted) — inspect full file locally",
+            inspExtCallAt: "Untouched outside diff — verify call site(s)",
+            badgeAdded: "ADDED",
+            badgeDeleted: "DELETED",
+            badgeRenamed: "RENAMED",
+            pureRenameNote: "File renamed with no content changes: ",
+            emptyHunkNote: "No line-level diff hunks (empty or mode-only change).",
+            addNoteBtn: "+ Note",
+            notesBtn: "Notes",
+            noteLinePh: "Line",
+            noteTextPh: "Write a review note, press Enter to save...",
+            noteSave: "Save",
+            noteDelete: "Delete",
+            notesModalTitle: "Review Notes",
+            notesEmpty: "No review notes yet. Click '+ Note' on any file or click a diff line number to add one.",
+            copyNotesBtn: "Copy Review MD",
+            copiedNotesBtn: "Copied Notes",
+            notesModalFoot: "Saved locally in your browser — copy & paste straight into a GitHub PR review",
+            stepNextAction: "Complete & Next Step →",
+            stepFinishLast: "Finish Final Step ✓",
+            stepFooterHint: "End of step",
+            noteShortUnit: "notes",
+            noteFileLoc: "FILE",
+            clearNotesBtn: "Clear All",
+            resetProgressBtn: "Reset",
+            copyFailed: "Copy failed",
+            resizerTip: "Drag to resize split panes",
+            cmdOpenNotes: "Open Review Notes modal",
+            cmdToggleFoldAll: "Fold or expand all files",
+            cmdResetProgress: "Reset local review progress",
+            tagFile: "FILE",
+            tagSymbol: "SYMBOL",
+            tagCmd: "CMD",
+            sevLabels: { high: "HIGH", medium: "MEDIUM", low: "LOW", info: "INFO" },
+            catLabels: { breaking: "BREAKING", core: "CORE", caller: "CALLER", test: "TEST", config: "CONFIG" },
+            noiseLabels: {
+              lockfile: "lockfile",
+              generated: "generated",
+              binary: "binary",
+              formatting_only: "formatting",
+              ignored_pattern: "ignored",
+            },
+            helpTitle: "Keyboard Shortcuts",
+            helpFoot: "Press ? or Esc to close",
+            shortcuts: [
+              ["⌘K / /", "Open command palette"],
+              ["Shift+F", "Search inside diff content"],
+              ["[", "Toggle outline sidebar"],
+              ["j / k", "Next / previous step"],
+              ["s", "Switch Unified / Split diff"],
+              ["w", "Toggle code line wrap"],
+              ["r", "Toggle Risk Radar drawer"],
+              ["f", "Fit impact graph"],
+              ["t", "Toggle Light / Dark theme"],
+              ["Esc", "Clear selection / close"],
+            ],
+          };
+
+      function localizeSeverity(sev) {
+        return (I18N.sevLabels && I18N.sevLabels[sev]) || String(sev || "").toUpperCase();
+      }
+      function localizeCategory(cat) {
+        return (I18N.catLabels && I18N.catLabels[cat]) || String(cat || "core");
+      }
+      function localizeNoiseReason(reason) {
+        return (I18N.noiseLabels && I18N.noiseLabels[reason]) || String(reason || "");
+      }
+
+      /* ==================== State, Content-Fingerprinted Persistence & URL Hash Deep-Linking ==================== */
+      const INITIAL_DIFF_ROW_LIMIT = 60;
+      const prefsKey = "diffstory:prefs:v1";
+      function computeStoryFingerprint() {
+        const seed =
+          (story.repo_name || "") +
+          "|" +
+          (story.diff_spec || "") +
+          "|" +
+          ((story.graph && story.graph.reading_order) || []).join(",") +
+          "|" +
+          ((story.stats && story.stats.additions) || 0) +
+          ":" +
+          ((story.stats && story.stats.deletions) || 0);
+        let h = 2166136261;
+        for (let i = 0; i < seed.length; i++) {
+          h ^= seed.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(16);
+      }
+      const keyBase = "diffstory:v4:" + (story.repo_name || "") + ":" + computeStoryFingerprint();
+      let viewedFiles = new Set();
+      let doneSteps = new Set();
+      let reviewNotes = [];
+      let savedPrefs = {};
+      try {
+        const vf = JSON.parse(localStorage.getItem(keyBase + ":files") || "[]");
+        const ds = JSON.parse(localStorage.getItem(keyBase + ":steps") || "[]");
+        const rn = JSON.parse(localStorage.getItem(keyBase + ":notes") || "[]");
+        const sp = JSON.parse(localStorage.getItem(prefsKey) || "{}");
+        if (Array.isArray(vf)) viewedFiles = new Set(vf);
+        if (Array.isArray(ds)) doneSteps = new Set(ds);
+        if (Array.isArray(rn)) reviewNotes = rn;
+        if (sp && typeof sp === "object") savedPrefs = sp;
+      } catch (_) {}
+
+      function saveNotes() {
+        try { localStorage.setItem(keyBase + ":notes", JSON.stringify(reviewNotes)); } catch (_) {}
+      }
+
+      // Apply persisted theme or follow OS prefers-color-scheme on first load
+      (function initTheme() {
+        let theme = savedPrefs.theme;
+        if (theme !== "dark" && theme !== "light") {
+          const prefersLight =
+            window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+          theme = prefersLight ? "light" : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+
+      let layoutMode = savedPrefs.layoutMode || "split"; // split | code | map
+      let diffMode = savedPrefs.diffMode || "unified"; // unified | split
+      let wrapCode = Boolean(savedPrefs.wrapCode);
+      let stepScope = "all"; // all | focused
+      let railFilter = "all"; // all | unread | risks
+      let activeStep = story.steps && story.steps.length ? story.steps[0].index : null;
+      let selectedNodeId = null;
+      let riskDrawerOpen = false;
+      let outlineHiddenDesktop = false;
+      let outlineDrawerOpen = false;
+      let diffSearchQuery = "";
+      let searchMatchEls = [];
+      let searchMatchIdx = -1;
+      let scrollSpyLockUntil = 0;
+      const collapsedFiles = new Set(Array.from(viewedFiles));
+      const expandedDiffFiles = new Set();
+
+      function clampMapPaneWidth(preferredWidth) {
+        const mp = document.getElementById("pane-map");
+        const wb = document.getElementById("workbench");
+        if (!mp || !wb || layoutMode !== "split") return;
+        const rail = document.getElementById("outline-rail");
+        const railW = (window.innerWidth > 1120 && rail) ? (rail.offsetWidth || 0) : 0;
+        const wbW = wb.getBoundingClientRect().width || window.innerWidth;
+        const maxW = Math.max(260, wbW - railW - 340);
+        const rawW = typeof preferredWidth === "number" ? preferredWidth : parseInt(mp.style.width, 10);
+        if (Number.isFinite(rawW) && rawW > 0) {
+          mp.style.width = Math.min(maxW, Math.max(260, rawW)) + "px";
+        }
+      }
+
+      if (savedPrefs.mapWidth && typeof savedPrefs.mapWidth === "number") {
+        clampMapPaneWidth(savedPrefs.mapWidth);
+      }
+
+      function savePrefs() {
+        try {
+          const mp = document.getElementById("pane-map");
+          const currentW = mp && mp.style.width ? parseInt(mp.style.width, 10) : savedPrefs.mapWidth;
+          const payload = {
+            theme: document.documentElement.getAttribute("data-theme") || "dark",
+            layoutMode,
+            diffMode,
+            wrapCode,
+            mapWidth: Number.isFinite(currentW) ? currentW : null,
+          };
+          localStorage.setItem(prefsKey, JSON.stringify(payload));
+        } catch (_) {}
+      }
+
+      // Canvas transform state
+      let scale = 1.0;
+      let panX = 20;
+      let panY = 20;
+      let naturalW = 720;
+      let naturalH = 380;
+      let minimapScale = 1.0;
+      let hasFittedOnce = false;
+
+      // Modal states
+      let cmdkOpen = false;
+      let helpOpen = false;
+      let notesOpen = false;
+      let cmdkIndex = 0;
+      let cmdkItems = [];
+
+      function syncHashFromState() {
+        try {
+          const params = new URLSearchParams();
+          if (activeStep !== null) params.set("step", String(activeStep));
+          if (selectedNodeId) params.set("file", selectedNodeId);
+          const hash = params.toString();
+          if (hash) history.replaceState(null, "", "#" + hash);
+        } catch (_) {}
+      }
+
+      function restoreStateFromHash() {
+        try {
+          const raw = (window.location.hash || "").replace(/^#/, "");
+          if (!raw) return false;
+          const params = new URLSearchParams(raw);
+          let matched = false;
+          const st = params.get("step");
+          if (st) {
+            const num = parseInt(st, 10);
+            if ((story.steps || []).some((s) => s.index === num)) {
+              activeStep = num;
+              matched = true;
+            }
+          }
+          const fp = params.get("file");
+          if (fp && ((story.graph && story.graph.nodes) || []).some((n) => n.id === fp)) {
+            selectedNodeId = fp;
+            collapsedFiles.delete(fp);
+            const node = ((story.graph && story.graph.nodes) || []).find((n) => n.id === fp);
+            if (node && !node.is_in_diff && layoutMode === "code") layoutMode = "split";
+            matched = true;
+          }
+          return matched;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function scrollToRestoredHashTarget() {
+        if (selectedNodeId) {
+          const target = document.querySelector('.file-block[data-file-path="' + CSS.escape(selectedNodeId) + '"]');
+          if (target) {
+            scrollSpyLockUntil = performance.now() + 500;
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+        }
+        if (activeStep !== null) {
+          const sec = document.querySelector('[data-step-section="' + activeStep + '"]');
+          if (sec) {
+            scrollSpyLockUntil = performance.now() + 500;
+            sec.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      }
+
+      // Bidirectional sync between file `Viewed` checkboxes and Step `Done` state
+      function syncStepDoneFromFiles() {
+        (story.steps || []).forEach((step) => {
+          const files = step.files || [];
+          if (!files.length) return;
+          const allViewed = files.every((f) => viewedFiles.has(f));
+          if (allViewed) doneSteps.add(step.index);
+          else doneSteps.delete(step.index);
+        });
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(keyBase + ":files", JSON.stringify(Array.from(viewedFiles)));
+          localStorage.setItem(keyBase + ":steps", JSON.stringify(Array.from(doneSteps)));
+        } catch (_) {}
+      }
+
+      function el(tag, className, text) {
+        const n = document.createElement(tag);
+        if (className) n.className = className;
+        if (text !== undefined && text !== null) n.textContent = String(text);
+        return n;
+      }
+
+      function stripInlineTicks(rawText) {
+        return String(rawText || "").replace(/`([^`]+)`/g, "$1");
+      }
+
+      // Pure-DOM textContent semantic rich-text formatter for summaries, risks & checkpoints
+      const RICH_RE =
+        /`([^`]+)`|\[(HIGH|MEDIUM|LOW|INFO)\]|([A-Za-z0-9_./-]+\.[A-Za-z0-9]{1,6}:\d+)|(\+\d+)\/(-\d+)|(\+\d+)(?=\s|$|[,，)。])|(\d+\s*(?:处破坏性签名变更|处破坏性变更|breaking API change\(s\))|破坏性 API 变更|破坏性签名变更|存在动态代码执行风险|存在 Shell 命令注入面|禁用了 TLS 证书校验|疑似硬编码(?:密钥或令牌|私钥内容)|疑似 SQL 字符串拼接注入|Breaking API change|Dynamic code execution|Shell injection surface|Disabled TLS verification|Hardcoded private key|Potential SQL string interpolation|Potential hardcoded secret)|(\d+\s*(?:项风险提示|risk finding\(s\))|公开逻辑改动缺少对应单测|高影响面文件|存在原生 HTML 注入面|Modified public logic without test diff|High blast radius|Raw DOM HTML injection)|(\d+\s*(?:个核心文件|个文件|个噪音文件|处符号改动|个阅读步骤|active file\(s\)|file\(s\)|noise collapsed|AST-verified symbol change\(s\)|symbol change\(s\)|dependency-ordered review step\(s\)|review step\(s\)))|( -> )/g;
+
+      function appendRichText(parent, rawText) {
+        const text = String(rawText || "");
+        if (!text) return;
+        let last = 0;
+        RICH_RE.lastIndex = 0;
+        let m;
+        while ((m = RICH_RE.exec(text)) !== null) {
+          if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+          if (m[1] !== undefined) {
+            parent.appendChild(el("code", "rt-code", m[1]));
+          } else if (m[2] !== undefined) {
+            const sev = m[2].toLowerCase();
+            parent.appendChild(el("span", "risk-sev " + sev, localizeSeverity(sev)));
+          } else if (m[3] !== undefined) {
+            parent.appendChild(el("span", "rt-ext", m[3]));
+          } else if (m[4] !== undefined && m[5] !== undefined) {
+            parent.appendChild(el("span", "rt-add", m[4]));
+            parent.appendChild(document.createTextNode("/"));
+            parent.appendChild(el("span", "rt-del", m[5]));
+          } else if (m[6] !== undefined) {
+            parent.appendChild(el("span", "rt-add", m[6]));
+          } else if (m[7] !== undefined) {
+            parent.appendChild(el("span", "rt-danger", m[7]));
+          } else if (m[8] !== undefined) {
+            parent.appendChild(el("span", "rt-warn", m[8]));
+          } else if (m[9] !== undefined) {
+            parent.appendChild(el("span", "rt-num", m[9]));
+          } else if (m[10] !== undefined) {
+            parent.appendChild(el("span", "rt-arrow", " → "));
+          }
+          last = m.index + m[0].length;
+        }
+        if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+      }
+
+      function svgEl(tag, attrs, text) {
+        const n = document.createElementNS(NS, tag);
+        if (attrs) Object.keys(attrs).forEach((k) => n.setAttribute(k, String(attrs[k])));
+        if (text !== undefined && text !== null) n.textContent = String(text);
+        return n;
+      }
+
+      function makeIcon(pathD, size) {
+        const s = size || 14;
+        const svg = svgEl("svg", {
+          width: s,
+          height: s,
+          viewBox: "0 0 24 24",
+          fill: "none",
+          stroke: "currentColor",
+          "stroke-width": 1.7,
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round",
+        });
+        pathD.forEach((d) => svg.appendChild(svgEl("path", { d })));
+        return svg;
+      }
+
+      function approxTextPx(str, fontSize) {
+        let units = 0;
+        for (let i = 0; i < str.length; i++) {
+          units += str.charCodeAt(i) > 255 ? 1.85 : 1.0;
+        }
+        return units * (fontSize * 0.62);
+      }
+
+      function fallbackExecCopy(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand && document.execCommand("copy");
+          ta.remove();
+          return Boolean(ok);
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function flashButtonLabel(buttonEl, label, origText) {
+        if (!buttonEl) return;
+        buttonEl.dataset.copyFlash = "1";
+        buttonEl.textContent = label;
+        clearTimeout(Number(buttonEl.dataset.copyTimer || 0));
+        const tid = setTimeout(() => {
+          delete buttonEl.dataset.copyFlash;
+          buttonEl.textContent = origText;
+        }, 1300);
+        buttonEl.dataset.copyTimer = String(tid);
+      }
+
+      function copyToClipboard(text, buttonEl, doneText, origText) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => flashButtonLabel(buttonEl, doneText, origText),
+            () => {
+              const ok = fallbackExecCopy(text);
+              flashButtonLabel(buttonEl, ok ? doneText : I18N.copyFailed, origText);
+            }
+          );
+          return;
+        }
+        const ok = fallbackExecCopy(text);
+        flashButtonLabel(buttonEl, ok ? doneText : I18N.copyFailed, origText);
+      }
+
+      function renderThemeIcon() {
+        const btn = document.getElementById("theme-btn");
+        btn.setAttribute("aria-label", I18N.ariaTheme);
+        btn.title = I18N.ariaTheme;
+        while (btn.firstChild) btn.removeChild(btn.firstChild);
+        const cur = document.documentElement.getAttribute("data-theme") || "dark";
+        if (cur === "dark") {
+          btn.appendChild(makeIcon(["M12 3v2", "M12 19v2", "M4.93 4.93l1.41 1.41", "M17.66 17.66l1.41 1.41", "M3 12h2", "M19 12h2", "M4.93 19.07l1.41-1.41", "M17.66 6.34l1.41-1.41", "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"], 14));
+        } else {
+          btn.appendChild(makeIcon(["M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"], 14));
+        }
+      }
+
+      function toggleTheme() {
+        const cur = document.documentElement.getAttribute("data-theme") || "dark";
+        document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+        savePrefs();
+        renderThemeIcon();
+      }
+
+      function renderHelpModal() {
+        document.getElementById("help-title").textContent = I18N.helpTitle;
+        document.getElementById("help-foot-hint").textContent = I18N.helpFoot;
+        const grid = document.getElementById("help-grid");
+        while (grid.firstChild) grid.removeChild(grid.firstChild);
+        (I18N.shortcuts || []).forEach(([keys, desc]) => {
+          const row = el("div", "help-row");
+          row.appendChild(el("span", "", desc));
+          const kWrap = el("span", "help-keys");
+          keys.split(" / ").forEach((k) => kWrap.appendChild(el("kbd", "", k)));
+          row.appendChild(kWrap);
+          grid.appendChild(row);
+        });
+      }
+
+      function closeAllModals(except) {
+        if (except !== "cmdk" && cmdkOpen) {
+          cmdkOpen = false;
+          document.getElementById("cmdk-backdrop").classList.remove("open");
+        }
+        if (except !== "help" && helpOpen) {
+          helpOpen = false;
+          document.getElementById("help-backdrop").classList.remove("open");
+        }
+        if (except !== "notes" && notesOpen) {
+          notesOpen = false;
+          document.getElementById("notes-backdrop").classList.remove("open");
+        }
+      }
+
+      function toggleHelp(force) {
+        helpOpen = typeof force === "boolean" ? force : !helpOpen;
+        const bd = document.getElementById("help-backdrop");
+        if (helpOpen) {
+          closeAllModals("help");
+          renderHelpModal();
+          bd.classList.add("open");
+        } else {
+          bd.classList.remove("open");
+        }
+      }
+
+      /* ==================== Topbar, Summary, High-Risk Strip & Risk Drawer ==================== */
+      function renderChrome() {
+        const copyMdBtn = document.getElementById("copy-md-btn");
+        if (copyMdBtn.dataset.copyFlash !== "1") copyMdBtn.textContent = I18N.copyPrMd;
+        document.getElementById("cmdk-btn-lbl").textContent = I18N.searchBtn;
+        document.getElementById("rail-title").textContent = I18N.railTitle;
+        document.getElementById("map-title").textContent = I18N.mapTitle;
+        document.getElementById("code-title").textContent = I18N.codeTitle;
+        document.getElementById("export-svg-btn").textContent = I18N.exportSvg;
+        document.getElementById("export-png-btn").textContent = I18N.exportPng;
+        document.getElementById("zoom-fit").textContent = I18N.fit;
+        document.getElementById("split-resizer").title = I18N.resizerTip;
+        const resetBtn = document.getElementById("reset-progress-btn");
+        resetBtn.textContent = I18N.resetProgressBtn;
+        resetBtn.style.display = viewedFiles.size > 0 || doneSteps.size > 0 ? "inline-flex" : "none";
+        document.getElementById("cmdk-input").placeholder = I18N.cmdkPlaceholder;
+        document.getElementById("cmdk-hint-nav").textContent = I18N.cmdkHint;
+        const wrapBtn = document.getElementById("wrap-btn");
+        wrapBtn.textContent = I18N.wrap;
+        wrapBtn.className = "btn-ghost" + (wrapCode ? " active" : "");
+        const helpBtn = document.getElementById("help-btn");
+        helpBtn.setAttribute("aria-label", I18N.ariaHelp);
+        helpBtn.title = I18N.ariaHelp;
+        const railBtn = document.getElementById("rail-toggle-btn");
+        railBtn.setAttribute("aria-label", I18N.ariaRail);
+        railBtn.title = I18N.ariaRail;
+        const notesBtn = document.getElementById("notes-btn");
+        notesBtn.textContent = I18N.notesBtn + (reviewNotes.length ? " (" + reviewNotes.length + ")" : "");
+        notesBtn.className = "btn-ghost" + (reviewNotes.length ? " active" : "");
+        const dSearch = document.getElementById("diff-search-input");
+        dSearch.placeholder = I18N.diffSearchPlaceholder;
+        const allInDiffFiles = (story.steps || []).flatMap((st) => st.files || []);
+        const allFolded = allInDiffFiles.length > 0 && allInDiffFiles.every((f) => collapsedFiles.has(f));
+        document.getElementById("fold-all-btn").textContent = allFolded ? I18N.expandAll : I18N.foldAll;
+        renderThemeIcon();
+
+        const crumb = document.getElementById("repo-crumb");
+        while (crumb.firstChild) crumb.removeChild(crumb.firstChild);
+        crumb.appendChild(el("span", "", story.repo_name || "repo"));
+        crumb.appendChild(el("span", "ref-tag", story.diff_spec || ""));
+
+        const g = story.grounding || {};
+        const backends = (g.ast_backends || []).join(", ");
+        const modeTxt =
+          g.mode === "llm"
+            ? I18N.modeLlm + " · " + (g.model || "")
+            : I18N.modeStatic + (backends ? " · " + backends : "");
+        document.getElementById("mode-tag").textContent = modeTxt;
+
+        const s = story.stats || {};
+        const meta = document.getElementById("meta-strip");
+        while (meta.firstChild) meta.removeChild(meta.firstChild);
+
+        const mFiles = el("span", "meta-item");
+        mFiles.appendChild(el("strong", "", String(s.active_files || 0)));
+        mFiles.appendChild(document.createTextNode(" " + I18N.filesUnit));
+        meta.appendChild(mFiles);
+        meta.appendChild(el("span", "meta-dot"));
+
+        const mDiff = el("span", "meta-item");
+        mDiff.appendChild(el("span", "add", "+" + (s.additions || 0)));
+        mDiff.appendChild(el("span", "del", "-" + (s.deletions || 0)));
+        meta.appendChild(mDiff);
+
+        if ((s.breaking_changes || 0) > 0) {
+          meta.appendChild(el("span", "meta-dot"));
+          const mBrk = el("span", "meta-item");
+          mBrk.style.color = "var(--danger)";
+          mBrk.appendChild(el("strong", "", String(s.breaking_changes)));
+          mBrk.appendChild(document.createTextNode(" " + I18N.breakingUnit));
+          meta.appendChild(mBrk);
+        }
+
+        meta.appendChild(el("span", "meta-dot"));
+        const risks = story.risks || [];
+        const highCount = s.risks_high || 0;
+        const riskBtn = el(
+          "button",
+          "meta-risk-btn" + (highCount > 0 ? "" : risks.length > 0 ? " warn" : " clean"),
+          risks.length > 0 ? risks.length + " " + I18N.alertsUnit : I18N.zeroAlerts
+        );
+        riskBtn.type = "button";
+        riskBtn.addEventListener("click", () => {
+          if (!risks.length) return;
+          riskDrawerOpen = !riskDrawerOpen;
+          renderHighRiskStrip();
+          renderRiskDrawer();
+        });
+        meta.appendChild(riskBtn);
+
+        const lSeg = document.getElementById("layout-seg");
+        while (lSeg.firstChild) lSeg.removeChild(lSeg.firstChild);
+        [
+          ["split", I18N.layoutSplit],
+          ["code", I18N.layoutCode],
+          ["map", I18N.layoutMap],
+        ].forEach(([key, label]) => {
+          const b = el("button", "seg-item" + (layoutMode === key ? " active" : ""), label);
+          b.type = "button";
+          b.addEventListener("click", () => {
+            layoutMode = key;
+            savePrefs();
+            applyLayoutMode();
+          });
+          lSeg.appendChild(b);
+        });
+
+        const sumEl = document.getElementById("summary-text");
+        while (sumEl.firstChild) sumEl.removeChild(sumEl.firstChild);
+        sumEl.appendChild(el("strong", "", I18N.summaryLabel));
+        appendRichText(sumEl, story.tldr || "");
+
+        const totalActive = (story.graph && story.graph.reading_order ? story.graph.reading_order.length : 0) || (s.active_files || 0);
+        const viewedCount = viewedFiles.size;
+        const pct = totalActive ? Math.min(100, Math.round((viewedCount / totalActive) * 100)) : 100;
+        const prog = document.getElementById("progress-inline");
+        while (prog.firstChild) prog.removeChild(prog.firstChild);
+        prog.appendChild(document.createTextNode(viewedCount + "/" + totalActive + " " + I18N.viewedLabel));
+        const bar = el("span", "progress-bar-sm");
+        const fill = el("span");
+        fill.style.width = pct + "%";
+        bar.appendChild(fill);
+        prog.appendChild(bar);
+
+        const scSeg = document.getElementById("scope-seg");
+        while (scSeg.firstChild) scSeg.removeChild(scSeg.firstChild);
+        [
+          ["all", I18N.scopeAll],
+          ["focused", I18N.scopeFocused],
+        ].forEach(([k, lbl]) => {
+          const b = el("button", "seg-item" + (stepScope === k ? " active" : ""), lbl);
+          b.type = "button";
+          b.addEventListener("click", () => {
+            stepScope = k;
+            renderCodePane();
+            renderChrome();
+          });
+          scSeg.appendChild(b);
+        });
+
+        const dmSeg = document.getElementById("diffmode-seg");
+        while (dmSeg.firstChild) dmSeg.removeChild(dmSeg.firstChild);
+        [
+          ["unified", I18N.diffUnified],
+          ["split", I18N.diffSplit],
+        ].forEach(([k, lbl]) => {
+          const b = el("button", "seg-item" + (diffMode === k ? " active" : ""), lbl);
+          b.type = "button";
+          b.addEventListener("click", () => {
+            diffMode = k;
+            savePrefs();
+            renderCodePane();
+            renderChrome();
+          });
+          dmSeg.appendChild(b);
+        });
+      }
+
+      function renderHighRiskStrip() {
+        const strip = document.getElementById("high-risk-strip");
+        while (strip.firstChild) strip.removeChild(strip.firstChild);
+        const allRisks = story.risks || [];
+        const highRisks = allRisks.filter((r) => r.severity === "high");
+        if (!highRisks.length) {
+          strip.classList.remove("visible");
+          return;
+        }
+        strip.classList.add("visible");
+
+        const left = el("div", "high-risk-left");
+        const lead = el("strong", "", I18N.highRiskLead);
+        lead.style.color = "var(--danger)";
+        lead.style.flexShrink = "0";
+        left.appendChild(lead);
+
+        highRisks.slice(0, 2).forEach((r) => {
+          const chip = el("button", "hr-chip");
+          chip.type = "button";
+          chip.appendChild(el("span", "hr-dot"));
+          const lbl = el("span");
+          appendRichText(lbl, r.title);
+          chip.appendChild(lbl);
+          chip.title = r.file_path + (r.line ? ":" + r.line : "") + " — " + stripInlineTicks(r.description);
+          chip.addEventListener("click", () => focusFile(r.file_path));
+          left.appendChild(chip);
+        });
+
+        const toggleBtn = el(
+          "button",
+          "btn-ghost",
+          riskDrawerOpen ? I18N.hideAlerts : I18N.viewAllAlerts + " (" + allRisks.length + ")"
+        );
+        toggleBtn.type = "button";
+        toggleBtn.addEventListener("click", () => {
+          riskDrawerOpen = !riskDrawerOpen;
+          renderHighRiskStrip();
+          renderRiskDrawer();
+        });
+
+        strip.appendChild(left);
+        strip.appendChild(toggleBtn);
+      }
+
+      function renderRiskDrawer() {
+        const drawer = document.getElementById("risk-drawer");
+        while (drawer.firstChild) drawer.removeChild(drawer.firstChild);
+        const risks = story.risks || [];
+        if (!riskDrawerOpen || !risks.length) {
+          drawer.classList.remove("open");
+          return;
+        }
+        drawer.classList.add("open");
+        const tbl = el("table", "risk-table");
+        const tb = document.createElement("tbody");
+        risks.forEach((r) => {
+          const tr = document.createElement("tr");
+          const td1 = document.createElement("td");
+          td1.style.width = "76px";
+          td1.appendChild(el("span", "risk-sev " + r.severity, localizeSeverity(r.severity)));
+          const td2 = document.createElement("td");
+          const tStrong = el("strong");
+          appendRichText(tStrong, r.title);
+          td2.appendChild(tStrong);
+          const descDiv = el("div");
+          descDiv.style.color = "var(--fg-muted)";
+          appendRichText(descDiv, r.description);
+          td2.appendChild(descDiv);
+          const td3 = el("td", "mono", r.file_path + (r.line ? ":" + r.line : ""));
+          td3.style.color = "var(--fg-muted)";
+          td3.style.textAlign = "right";
+          tr.appendChild(td1);
+          tr.appendChild(td2);
+          tr.appendChild(td3);
+          tr.addEventListener("click", () => {
+            riskDrawerOpen = false;
+            renderHighRiskStrip();
+            renderRiskDrawer();
+            focusFile(r.file_path);
+          });
+          tb.appendChild(tr);
+        });
+        tbl.appendChild(tb);
+        drawer.appendChild(tbl);
+      }
+
+      function applyLayoutMode() {
+        const mapPane = document.getElementById("pane-map");
+        const codePane = document.getElementById("pane-code");
+        const resizer = document.getElementById("split-resizer");
+
+        mapPane.classList.remove("hidden", "full");
+        codePane.classList.remove("hidden");
+        resizer.classList.remove("hidden");
+
+        if (layoutMode === "code") {
+          mapPane.classList.add("hidden");
+          resizer.classList.add("hidden");
+        } else if (layoutMode === "map") {
+          codePane.classList.add("hidden");
+          resizer.classList.add("hidden");
+          mapPane.classList.add("full");
+        }
+        renderChrome();
+        if (layoutMode !== "code") {
+          setTimeout(fitCanvas, 30);
+        }
+      }
+
+      /* ==================== Left Outline Rail (with All / Unread / Risks Filter) ==================== */
+      function renderOutline() {
+        const filterSeg = document.getElementById("rail-filter-seg");
+        while (filterSeg.firstChild) filterSeg.removeChild(filterSeg.firstChild);
+        [
+          ["all", I18N.railAll],
+          ["unread", I18N.railUnread],
+          ["risks", I18N.railRisks],
+        ].forEach(([key, lbl]) => {
+          const b = el("button", "seg-item" + (railFilter === key ? " active" : ""), lbl);
+          b.type = "button";
+          b.addEventListener("click", () => {
+            railFilter = key;
+            renderOutline();
+          });
+          filterSeg.appendChild(b);
+        });
+
+        const scroll = document.getElementById("rail-scroll");
+        while (scroll.firstChild) scroll.removeChild(scroll.firstChild);
+
+        const steps = story.steps || [];
+        const nodesById = new Map(((story.graph && story.graph.nodes) || []).map((n) => [n.id, n]));
+        document.getElementById("rail-count").textContent = String(steps.length);
+
+        steps.forEach((step) => {
+          const files = (step.files || []).filter((fpath) => {
+            const node = nodesById.get(fpath);
+            if (railFilter === "unread") return !viewedFiles.has(fpath);
+            if (railFilter === "risks") return Boolean(node && node.risk_level);
+            return true;
+          });
+          if (!files.length && railFilter !== "all") return;
+
+          const grp = el("div", "rail-step-group");
+          const isDone = doneSteps.has(step.index);
+          const sBtn = el(
+            "button",
+            "rail-step-btn" + (activeStep === step.index ? " active" : "") + (isDone ? " done" : "")
+          );
+          sBtn.type = "button";
+          sBtn.dataset.railStep = String(step.index);
+          const left = el("span", "rail-step-left");
+          left.appendChild(el("span", "rail-step-num", isDone ? "✓" : String(step.index)));
+          left.appendChild(el("span", "rail-step-label", step.title));
+          sBtn.appendChild(left);
+          sBtn.addEventListener("click", () => {
+            activeStep = step.index;
+            selectedNodeId = null;
+            outlineDrawerOpen = false;
+            syncOutlineVisibility();
+            syncHashFromState();
+            renderAll();
+            scrollSpyLockUntil = performance.now() + 500;
+            const sec = document.querySelector('[data-step-section="' + step.index + '"]');
+            if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          grp.appendChild(sBtn);
+
+          files.forEach((fpath) => {
+            const node = nodesById.get(fpath);
+            const fBtn = el(
+              "button",
+              "rail-file-btn" + (selectedNodeId === fpath ? " selected" : "") + (viewedFiles.has(fpath) ? " viewed" : "")
+            );
+            fBtn.type = "button";
+            fBtn.dataset.railFile = fpath;
+            const nameWrap = el("span", "rail-file-name");
+            let dotCls = "status-dot";
+            if (node && node.risk_level === "high") dotCls += " high";
+            else if (node && node.risk_level === "medium") dotCls += " medium";
+            else if (node && node.kind === "test") dotCls += " test";
+            nameWrap.appendChild(el("span", dotCls));
+            nameWrap.appendChild(el("span", "", (node && node.label) ? node.label : (fpath.split("/").pop() || fpath)));
+            fBtn.appendChild(nameWrap);
+            if (node) {
+              const stat = el("span", "rail-delta tabular");
+              if (node.additions > 0) stat.appendChild(el("span", "add", "+" + node.additions));
+              if (node.deletions > 0) stat.appendChild(el("span", "del", "-" + node.deletions));
+              if (stat.childNodes.length) fBtn.appendChild(stat);
+            }
+            fBtn.title = fpath;
+            fBtn.addEventListener("click", () => focusFile(fpath));
+            grp.appendChild(fBtn);
+          });
+
+          scroll.appendChild(grp);
+        });
+
+        const extNodes = ((story.graph && story.graph.nodes) || []).filter((n) => !n.is_in_diff);
+        if (extNodes.length && railFilter !== "unread") {
+          const grp = el("div", "rail-step-group");
+          const hdr = el("div", "rail-step-btn", I18N.legExt + " (" + extNodes.length + ")");
+          hdr.style.cursor = "default";
+          hdr.style.color = "var(--ext)";
+          grp.appendChild(hdr);
+          extNodes.forEach((n) => {
+            const fBtn = el("button", "rail-file-btn" + (selectedNodeId === n.id ? " selected" : ""));
+            fBtn.type = "button";
+            const nw = el("span", "rail-file-name");
+            nw.appendChild(el("span", "status-dot ext"));
+            nw.appendChild(el("span", "", n.label));
+            fBtn.appendChild(nw);
+            fBtn.title = n.file_path;
+            fBtn.addEventListener("click", () => {
+              const nextSel = selectedNodeId === n.id ? null : n.id;
+              selectedNodeId = nextSel;
+              if (nextSel && layoutMode === "code") {
+                layoutMode = "split";
+                applyLayoutMode();
+              }
+              outlineDrawerOpen = false;
+              syncOutlineVisibility();
+              syncHashFromState();
+              renderAll();
+            });
+            grp.appendChild(fBtn);
+          });
+          scroll.appendChild(grp);
+        }
+
+        const noiseSlot = document.getElementById("rail-noise-slot");
+        while (noiseSlot.firstChild) noiseSlot.removeChild(noiseSlot.firstChild);
+        const noise = story.noise_files || [];
+        if (noise.length) {
+          const det = el("details", "rail-noise");
+          det.appendChild(el("summary", "", I18N.noiseSummary + " (" + noise.length + ")"));
+          const ul = document.createElement("ul");
+          noise.forEach((nf) => ul.appendChild(el("li", "", nf.path + " (" + localizeNoiseReason(nf.noise_reason) + ")")));
+          det.appendChild(ul);
+          noiseSlot.appendChild(det);
+        }
+      }
+
+      /* ==================== Dynamic N-Column Barycenter DAG Graph ==================== */
+      function nodeAccent(node) {
+        if (node.risk_level === "high") return "var(--danger)";
+        if (node.risk_level === "medium") return "var(--warn)";
+        if (!node.is_in_diff) return "var(--ext)";
+        if (node.kind === "test") return "var(--ok)";
+        return "var(--fg-secondary)";
+      }
+
+      function nodeTag(node) {
+        if (!node.is_in_diff) return I18N.tagExt;
+        if (node.risk_level === "high") return I18N.tagBreaking;
+        if (node.risk_level === "medium") return I18N.tagWarn;
+        if (node.kind === "test") return I18N.tagTest;
+        if (node.kind === "config") return I18N.tagConfig;
+        if (node.kind === "entry") return I18N.tagEntry;
+        if (node.kind === "caller") return I18N.tagCaller;
+        return I18N.tagCore;
+      }
+
+      function computeDynamicDagColumns(nodes, edges) {
+        const MAX_CORE_COL = 4;
+        const byId = new Map(nodes.map((n) => [n.id, n]));
+        const depsOf = new Map(nodes.map((n) => [n.id, []]));
+        const adj = new Map(nodes.map((n) => [n.id, []]));
+
+        edges.forEach((e) => {
+          if (byId.has(e.source) && byId.has(e.target) && e.source !== e.target) {
+            depsOf.get(e.source).push(e.target);
+            adj.get(e.source).push(e.target);
+            adj.get(e.target).push(e.source);
+          }
+        });
+
+        const memo = new Map();
+        function depth(id, stack) {
+          if (memo.has(id)) return memo.get(id);
+          const node = byId.get(id);
+          if (!node || !node.is_in_diff || node.kind === "test" || node.kind === "config") return -1;
+          if (stack.has(id)) return 0;
+          stack.add(id);
+          let d = 0;
+          (depsOf.get(id) || []).forEach((t) => {
+            const td = depth(t, stack);
+            if (td >= 0) d = Math.max(d, td + 1);
+          });
+          stack.delete(id);
+          const clamped = Math.min(MAX_CORE_COL, d);
+          memo.set(id, clamped);
+          return clamped;
+        }
+
+        let maxCore = 0;
+        const colOf = new Map();
+        nodes.forEach((n) => {
+          const d = depth(n.id, new Set());
+          if (d >= 0) {
+            colOf.set(n.id, d);
+            maxCore = Math.max(maxCore, d);
+          }
+        });
+
+        const leafCol = maxCore + 1;
+        nodes.forEach((n) => {
+          if (!colOf.has(n.id)) colOf.set(n.id, leafCol);
+        });
+
+        const colBuckets = new Map();
+        nodes.forEach((n) => {
+          const c = colOf.get(n.id);
+          if (!colBuckets.has(c)) colBuckets.set(c, []);
+          colBuckets.get(c).push(n);
+        });
+
+        const sortedKeys = Array.from(colBuckets.keys()).sort((a, b) => a - b);
+        const columns = sortedKeys.map((k, idx) => ({
+          key: k,
+          title:
+            idx === 0
+              ? I18N.layerCore
+              : k === leafCol
+                ? I18N.layerLeaf
+                : I18N.layerPrefix + " " + (idx + 1),
+          nodes: colBuckets.get(k),
+        }));
+
+        // 2-pass Barycenter ordering to minimize edge crossings between adjacent columns
+        const rowIndex = new Map();
+        function updateIndices() {
+          columns.forEach((col) => col.nodes.forEach((n, idx) => rowIndex.set(n.id, idx)));
+        }
+        updateIndices();
+
+        for (let pass = 0; pass < 2; pass++) {
+          for (let c = 1; c < columns.length; c++) {
+            const prevIds = new Set(columns[c - 1].nodes.map((n) => n.id));
+            columns[c].nodes.sort((a, b) => {
+              const score = (node) => {
+                const nbrs = (adj.get(node.id) || []).filter((id) => prevIds.has(id));
+                if (!nbrs.length) return 999;
+                return nbrs.reduce((acc, id) => acc + (rowIndex.get(id) || 0), 0) / nbrs.length;
+              };
+              return score(a) - score(b);
+            });
+            updateIndices();
+          }
+        }
+
+        return columns;
+      }
+
+      function roundedOrthogonalPath(sx, sy, tx, ty, trackOffset) {
+        const r = 8;
+        if (Math.abs(sy - ty) < 2 && tx > sx) {
+          return "M " + sx + " " + sy + " L " + tx + " " + ty;
+        }
+        const goingRight = tx >= sx;
+        const midX = goingRight
+          ? sx + (tx - sx) * 0.5 + trackOffset
+          : Math.max(sx, tx) + 32 + Math.abs(trackOffset);
+
+        const dirY = ty > sy ? 1 : -1;
+        const dy = Math.abs(ty - sy);
+        const rad = Math.min(r, dy / 2, Math.abs(midX - sx) / 2 || r);
+
+        if (goingRight) {
+          return (
+            "M " + sx + " " + sy +
+            " L " + (midX - rad) + " " + sy +
+            " Q " + midX + " " + sy + " " + midX + " " + (sy + dirY * rad) +
+            " L " + midX + " " + (ty - dirY * rad) +
+            " Q " + midX + " " + ty + " " + (midX + rad) + " " + ty +
+            " L " + tx + " " + ty
+          );
+        }
+        return (
+          "M " + sx + " " + sy +
+          " L " + (midX - rad) + " " + sy +
+          " Q " + midX + " " + sy + " " + midX + " " + (sy + dirY * rad) +
+          " L " + midX + " " + (ty - dirY * rad) +
+          " Q " + midX + " " + ty + " " + (midX - rad) + " " + ty +
+          " L " + tx + " " + ty
+        );
+      }
+
+      function multiSpanBusPath(sx, sy, tx, ty, busY) {
+        const r = 8;
+        const exitX = sx + 22;
+        const enterX = tx - 22;
+        const d1 = busY > sy ? 1 : -1;
+        const d2 = ty > busY ? 1 : -1;
+        return (
+          "M " + sx + " " + sy +
+          " L " + (exitX - r) + " " + sy +
+          " Q " + exitX + " " + sy + " " + exitX + " " + (sy + d1 * r) +
+          " L " + exitX + " " + (busY - d1 * r) +
+          " Q " + exitX + " " + busY + " " + (exitX + r) + " " + busY +
+          " L " + (enterX - r) + " " + busY +
+          " Q " + enterX + " " + busY + " " + enterX + " " + (busY + d2 * r) +
+          " L " + enterX + " " + (ty - d2 * r) +
+          " Q " + enterX + " " + ty + " " + (enterX + r) + " " + ty +
+          " L " + tx + " " + ty
+        );
+      }
+
+      // Cycle / backward edge (colDelta < 0): route cleanly along dedicated lower bus, never crossing cards
+      function backEdgeBusPath(sx, sy, tx, ty, busY) {
+        const r = 8;
+        const exitX = sx - 20;
+        const enterX = tx + 20;
+        const d1 = busY > sy ? 1 : -1;
+        const d2 = ty > busY ? 1 : -1;
+        return (
+          "M " + sx + " " + sy +
+          " L " + (exitX + r) + " " + sy +
+          " Q " + exitX + " " + sy + " " + exitX + " " + (sy + d1 * r) +
+          " L " + exitX + " " + (busY - d1 * r) +
+          " Q " + exitX + " " + busY + " " + (exitX - r) + " " + busY +
+          " L " + (enterX + r) + " " + busY +
+          " Q " + enterX + " " + busY + " " + enterX + " " + (busY + d2 * r) +
+          " L " + enterX + " " + (ty - d2 * r) +
+          " Q " + enterX + " " + ty + " " + (enterX - r) + " " + ty +
+          " L " + tx + " " + ty
+        );
+      }
+
+      // Same-column edge (colDelta === 0): loop strictly rightward into inter-column gutter, never inside cards
+      function sameColumnArcPath(rx, sy, ty, laneIdx) {
+        const r = 7;
+        const loopX = rx + 22 + laneIdx * 10;
+        const dirY = ty >= sy ? 1 : -1;
+        const rad = Math.min(r, Math.abs(ty - sy) / 2 || r);
+        return (
+          "M " + rx + " " + sy +
+          " L " + (loopX - rad) + " " + sy +
+          " Q " + loopX + " " + sy + " " + loopX + " " + (sy + dirY * rad) +
+          " L " + loopX + " " + (ty - dirY * rad) +
+          " Q " + loopX + " " + ty + " " + (loopX - rad) + " " + ty +
+          " L " + rx + " " + ty
+        );
+      }
+
+      function updateMinimapViewport() {
+        const vpRect = document.getElementById("minimap-vp");
+        if (!vpRect) return;
+        const stageRect = document.getElementById("graph-stage").getBoundingClientRect();
+        if (!stageRect.width || !stageRect.height) return;
+        const vx = (-panX / scale) * minimapScale + 4;
+        const vy = (-panY / scale) * minimapScale + 4;
+        const vw = (stageRect.width / scale) * minimapScale;
+        const vh = (stageRect.height / scale) * minimapScale;
+        const cx = Math.max(1, Math.min(137, vx));
+        const cy = Math.max(1, Math.min(79, vy));
+        const cw = Math.max(10, Math.min(147 - cx, vw - Math.max(0, 1 - vx)));
+        const ch = Math.max(8, Math.min(87 - cy, vh - Math.max(0, 1 - vy)));
+        vpRect.setAttribute("x", cx.toFixed(1));
+        vpRect.setAttribute("y", cy.toFixed(1));
+        vpRect.setAttribute("width", cw.toFixed(1));
+        vpRect.setAttribute("height", ch.toFixed(1));
+      }
+
+      function applyCanvasTransform() {
+        const vp = document.getElementById("svg-viewport");
+        if (vp) {
+          vp.setAttribute("transform", "translate(" + panX.toFixed(1) + "," + panY.toFixed(1) + ") scale(" + scale.toFixed(3) + ")");
+        }
+        document.getElementById("zoom-pct").textContent = Math.round(scale * 100) + "%";
+        updateMinimapViewport();
+      }
+
+      function fitCanvas() {
+        const stage = document.getElementById("graph-stage");
+        const rect = stage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const padX = 28;
+        const padY = 24;
+        const availW = Math.max(180, rect.width - padX * 2);
+        const availH = Math.max(160, rect.height - padY * 2 - 42);
+        scale = Math.min(1.12, Math.max(0.45, Math.min(availW / naturalW, availH / naturalH)));
+        panX = Math.max(16, (rect.width - naturalW * scale) / 2);
+        panY = Math.max(14, (rect.height - 38 - naturalH * scale) / 2);
+        applyCanvasTransform();
+      }
+
+      function renderLegend() {
+        const leg = document.getElementById("canvas-legend");
+        while (leg.firstChild) leg.removeChild(leg.firstChild);
+        [
+          ["high", I18N.legBreaking],
+          ["medium", I18N.legWarn],
+          ["test", I18N.legTest],
+          ["ext", I18N.legExt],
+        ].forEach(([cls, text]) => {
+          const item = el("span", "leg-item");
+          item.appendChild(el("span", "status-dot " + cls));
+          item.appendChild(document.createTextNode(text));
+          leg.appendChild(item);
+        });
+      }
+
+      function renderMinimap(nodes, positions) {
+        const box = document.getElementById("minimap-box");
+        const mm = document.getElementById("minimap-svg");
+        while (mm.firstChild) mm.removeChild(mm.firstChild);
+        if (nodes.length < 12) {
+          box.classList.remove("visible");
+          return;
+        }
+        box.classList.add("visible");
+        const sx = 140 / Math.max(1, naturalW);
+        const sy = 80 / Math.max(1, naturalH);
+        const k = Math.min(sx, sy);
+        minimapScale = k;
+        nodes.forEach((n) => {
+          const p = positions.get(n.id);
+          if (!p) return;
+          mm.appendChild(
+            svgEl("rect", {
+              x: 4 + p.x * k,
+              y: 4 + p.y * k,
+              width: Math.max(6, 206 * k),
+              height: Math.max(3, 54 * k),
+              rx: 1.5,
+              fill: selectedNodeId === n.id ? "var(--fg)" : nodeAccent(n),
+              "fill-opacity": selectedNodeId === n.id ? 1 : 0.65,
+            })
+          );
+        });
+        mm.appendChild(
+          svgEl("rect", {
+            id: "minimap-vp",
+            x: 4,
+            y: 4,
+            width: 40,
+            height: 24,
+            rx: 2,
+            fill: "var(--fg)",
+            "fill-opacity": 0.08,
+            stroke: "var(--fg)",
+            "stroke-width": 1,
+            "stroke-opacity": 0.55,
+          })
+        );
+        updateMinimapViewport();
+      }
+
+      function renderGraph() {
+        renderLegend();
+        const svg = document.getElementById("impact-svg");
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+        const graph = story.graph || { nodes: [], edges: [] };
+        const nodes = graph.nodes || [];
+        const edges = graph.edges || [];
+
+        if (!nodes.length) {
+          svg.appendChild(svgEl("text", { x: 24, y: 40, fill: "var(--fg-muted)", "font-size": 12.5 }, I18N.emptyMap));
+          return;
+        }
+
+        const activeCols = computeDynamicDagColumns(nodes, edges);
+        const nodeW = 212;
+        const nodeH = 54;
+        const colGap = 104;
+        const rowGap = 18;
+        const marginX = 24;
+        const marginY = 34;
+
+        const positions = new Map();
+        let maxY = 180;
+        activeCols.forEach((col, cIdx) => {
+          const x = marginX + cIdx * (nodeW + colGap);
+          col.x = x;
+          col.nodes.forEach((n, rIdx) => {
+            const y = marginY + rIdx * (nodeH + rowGap);
+            positions.set(n.id, { x, y, leftX: x, rightX: x + nodeW, cy: y + nodeH / 2, colIdx: cIdx });
+            maxY = Math.max(maxY, y + nodeH + 26);
+          });
+        });
+
+        naturalW = marginX * 2 + activeCols.length * nodeW + Math.max(0, activeCols.length - 1) * colGap + 36;
+        naturalH = maxY;
+
+        const defs = svgEl("defs");
+        [
+          ["arr-muted", "var(--fg-muted)"],
+          ["arr-fg", "var(--fg)"],
+          ["arr-ok", "var(--ok)"],
+          ["arr-ext", "var(--ext)"],
+        ].forEach(([id, color]) => {
+          const m = svgEl("marker", {
+            id,
+            viewBox: "0 0 10 10",
+            refX: 8.5,
+            refY: 5,
+            markerWidth: 5.5,
+            markerHeight: 5.5,
+            orient: "auto-start-reverse",
+          });
+          m.appendChild(svgEl("path", { d: "M 1 2 L 8.5 5 L 1 8 z", fill: color }));
+          defs.appendChild(m);
+        });
+        svg.appendChild(defs);
+
+        const vp = svgEl("g", { id: "svg-viewport" });
+        svg.appendChild(vp);
+
+        activeCols.forEach((col) => {
+          vp.appendChild(
+            svgEl(
+              "text",
+              {
+                x: col.x,
+                y: 18,
+                fill: "var(--fg-muted)",
+                "font-size": 10,
+                "font-weight": 600,
+                "letter-spacing": "0.06em",
+                "font-family": "var(--sans)",
+              },
+              col.title.toUpperCase()
+            )
+          );
+        });
+
+        const activeStepFiles = new Set();
+        const curStep = (story.steps || []).find((s) => s.index === activeStep);
+        if (curStep) curStep.files.forEach((f) => activeStepFiles.add(f));
+
+        const connected = new Set();
+        if (selectedNodeId) {
+          connected.add(selectedNodeId);
+          edges.forEach((e) => {
+            if (e.source === selectedNodeId) connected.add(e.target);
+            if (e.target === selectedNodeId) connected.add(e.source);
+          });
+        }
+
+        // Draw edges (with smart multi-column bus routing so long edges never cut across middle cards)
+        const edgeLabelsGroup = svgEl("g", { id: "edge-labels" });
+        const placedLabelBoxes = [];
+        const pendingLabelPills = [];
+        let busLaneIndex = 0;
+        let sameColLane = 0;
+
+        edges.forEach((e, idx) => {
+          // Semantic flow: dependency `target` -> dependent `source` ("target impacts source")
+          const pTarget = positions.get(e.target);
+          const pSource = positions.get(e.source);
+          if (!pTarget || !pSource) return;
+
+          const colDelta = pSource.colIdx - pTarget.colIdx;
+          const sx = colDelta >= 0 ? pTarget.rightX : pTarget.leftX;
+          const sy = pTarget.cy;
+          const tx = colDelta > 0 ? pSource.leftX : pSource.rightX;
+          const ty = pSource.cy;
+
+          const trackOffset = ((idx % 5) - 2) * 9;
+          let d;
+          let labelAnchorX;
+          let labelAnchorY;
+          if (colDelta > 1) {
+            const busY = maxY - 10 + busLaneIndex * 16;
+            busLaneIndex += 1;
+            naturalH = Math.max(naturalH, busY + 24);
+            d = multiSpanBusPath(sx, sy, tx, ty, busY);
+            labelAnchorX = (sx + tx) / 2;
+            labelAnchorY = busY;
+          } else if (colDelta < 0) {
+            const busY = maxY - 10 + busLaneIndex * 16;
+            busLaneIndex += 1;
+            naturalH = Math.max(naturalH, busY + 24);
+            d = backEdgeBusPath(sx, sy, tx, ty, busY);
+            labelAnchorX = (sx + tx) / 2;
+            labelAnchorY = busY;
+          } else if (colDelta === 0) {
+            const lane = sameColLane++;
+            d = sameColumnArcPath(pTarget.rightX, sy, ty, lane);
+            labelAnchorX = pTarget.rightX + 26 + lane * 10;
+            labelAnchorY = (sy + ty) / 2;
+            naturalW = Math.max(naturalW, labelAnchorX + 76);
+          } else {
+            d = roundedOrthogonalPath(sx, sy, tx, ty, trackOffset);
+            labelAnchorX = (sx + tx) / 2 + trackOffset;
+            labelAnchorY = (sy + ty) / 2;
+          }
+
+          const isHi = selectedNodeId && (e.source === selectedNodeId || e.target === selectedNodeId);
+          let stroke = "var(--fg-muted)";
+          let marker = "url(#arr-muted)";
+          if (isHi) { stroke = "var(--fg)"; marker = "url(#arr-fg)"; }
+          else if (e.kind === "impacts") { stroke = "var(--ext)"; marker = "url(#arr-ext)"; }
+          else if (e.kind === "tests") { stroke = "var(--ok)"; marker = "url(#arr-ok)"; }
+
+          const path = svgEl("path", {
+            d,
+            fill: "none",
+            stroke,
+            "stroke-width": isHi ? 1.7 : 1.15,
+            "stroke-opacity": isHi ? 0.95 : 0.48,
+            "marker-end": marker,
+            class: "svg-edge" + (selectedNodeId && !isHi ? " dimmed" : ""),
+          });
+          if (e.kind === "tests" || e.kind === "impacts") {
+            path.setAttribute("stroke-dasharray", "3.5 3.5");
+          }
+          vp.appendChild(path);
+
+          if (isHi || (!selectedNodeId && edges.length <= 10)) {
+            const lblText = (e.label || e.kind || "").slice(0, 22);
+            if (lblText) {
+              let mx = labelAnchorX;
+              let my = labelAnchorY;
+              for (let tries = 0; tries < 5; tries++) {
+                const collides = placedLabelBoxes.some((b) => Math.abs(b.x - mx) < 58 && Math.abs(b.y - my) < 20);
+                if (!collides) break;
+                my += tries % 2 === 0 ? 19 : -19;
+              }
+              placedLabelBoxes.push({ x: mx, y: my });
+
+              const lg = svgEl("g", { class: "svg-edge-label" + (selectedNodeId && !isHi ? " dimmed" : "") });
+              const txtEl = svgEl(
+                "text",
+                {
+                  x: mx,
+                  y: my + 3,
+                  "text-anchor": "middle",
+                  fill: isHi ? "var(--fg)" : "var(--fg-muted)",
+                  "font-size": 9.5,
+                  "font-family": "var(--mono)",
+                },
+                lblText
+              );
+              lg.appendChild(txtEl);
+              edgeLabelsGroup.appendChild(lg);
+              pendingLabelPills.push({ lg, txtEl, mx, my, lblText, isHi });
+            }
+          }
+        });
+
+        // Draw compact crisp nodes with clipPath-protected filenames and port handles
+        nodes.forEach((n, nIdx) => {
+          const pos = positions.get(n.id);
+          if (!pos) return;
+          const accent = nodeAccent(n);
+          const isSel = selectedNodeId === n.id;
+          const isStepMem = activeStepFiles.has(n.id);
+          const isViewed = viewedFiles.has(n.id);
+
+          const tag = nodeTag(n);
+          const estTagW = Math.ceil(approxTextPx(tag, 9)) + 12;
+          const clipId = "node-clip-" + nIdx;
+          const cp = svgEl("clipPath", { id: clipId });
+          cp.appendChild(svgEl("rect", { x: 10, y: 4, width: Math.max(60, nodeW - estTagW - 18), height: 24 }));
+          defs.appendChild(cp);
+
+          const g = svgEl("g", {
+            class: "svg-node" + (selectedNodeId && !connected.has(n.id) ? " dimmed" : ""),
+            transform: "translate(" + pos.x + "," + pos.y + ")",
+            "data-node-id": n.id,
+          });
+          g.appendChild(svgEl("title", null, n.file_path));
+
+          const rect = svgEl("rect", {
+            width: nodeW,
+            height: nodeH,
+            rx: 7,
+            fill: isSel ? "var(--bg-active)" : isStepMem ? "var(--bg-elevated)" : "var(--bg-panel)",
+            stroke: isSel ? "var(--fg)" : n.risk_level === "high" ? "var(--danger-line)" : !n.is_in_diff ? "var(--ext-line)" : "var(--line-strong)",
+            "stroke-width": isSel ? 1.5 : 1,
+          });
+          if (!n.is_in_diff) rect.setAttribute("stroke-dasharray", "4 3");
+          g.appendChild(rect);
+
+          g.appendChild(svgEl("rect", { x: 0.5, y: 8, width: 2.5, height: nodeH - 16, rx: 1.5, fill: accent }));
+          g.appendChild(svgEl("circle", { cx: 0, cy: nodeH / 2, r: 3, fill: "var(--bg-panel)", stroke: "var(--line-strong)", "stroke-width": 1.2 }));
+          g.appendChild(svgEl("circle", { cx: nodeW, cy: nodeH / 2, r: 3, fill: "var(--bg-panel)", stroke: "var(--line-strong)", "stroke-width": 1.2 }));
+
+          // ClipPath-safe filename (guaranteed never to collide with right-aligned tag)
+          g.appendChild(
+            svgEl(
+              "text",
+              {
+                x: 11,
+                y: 21,
+                fill: isViewed ? "var(--fg-muted)" : "var(--fg)",
+                "font-size": 11.5,
+                "font-weight": 600,
+                "font-family": "var(--mono)",
+                "clip-path": "url(#" + clipId + ")",
+              },
+              n.label
+            )
+          );
+
+          g.appendChild(
+            svgEl(
+              "text",
+              {
+                x: nodeW - 9,
+                y: 20,
+                "text-anchor": "end",
+                fill: accent,
+                "font-size": 9,
+                "font-weight": 600,
+                "font-family": "var(--mono)",
+              },
+              tag
+            )
+          );
+
+          const noteCount = reviewNotes.filter((rn) => rn.file === n.id).length;
+          const changeMark =
+            n.change_type === "added"
+              ? "A · "
+              : n.change_type === "deleted"
+                ? "D · "
+                : n.change_type === "renamed"
+                  ? "R · "
+                  : "";
+          const viewedMark = isViewed ? "✓ " : "";
+          const noteMark = noteCount > 0 ? " · " + noteCount + " " + I18N.noteShortUnit : "";
+          const sub = n.is_in_diff
+            ? viewedMark + changeMark + "+" + n.additions + " -" + n.deletions + (n.step_index ? " · #" + n.step_index : "") + noteMark
+            : I18N.untouchedSub;
+          g.appendChild(
+            svgEl(
+              "text",
+              {
+                x: 11,
+                y: 40,
+                fill: isViewed ? "var(--ok)" : n.is_in_diff ? "var(--fg-muted)" : "var(--ext)",
+                "font-size": 10,
+                "font-family": "var(--mono)",
+              },
+              sub
+            )
+          );
+
+          g.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            if (selectedNodeId === n.id) {
+              selectedNodeId = null;
+              syncHashFromState();
+              renderAll();
+            } else {
+              focusFile(n.id);
+            }
+          });
+          vp.appendChild(g);
+        });
+
+        vp.appendChild(edgeLabelsGroup);
+
+        // Measure mounted SVG <text> widths AFTER attaching edgeLabelsGroup to the live DOM
+        pendingLabelPills.forEach(({ lg, txtEl, mx, my, lblText, isHi }) => {
+          let textW = 0;
+          try { textW = txtEl.getComputedTextLength(); } catch (_) {}
+          if (!textW || textW < 8) textW = approxTextPx(lblText, 9.5);
+          const pw = Math.ceil(textW) + 12;
+          lg.insertBefore(
+            svgEl("rect", {
+              x: mx - pw / 2,
+              y: my - 9,
+              width: pw,
+              height: 17,
+              rx: 4,
+              fill: "var(--bg-panel)",
+              stroke: isHi ? "var(--line-strong)" : "var(--line)",
+              "stroke-width": 1,
+            }),
+            txtEl
+          );
+        });
+
+        renderMinimap(nodes, positions);
+
+        if (!hasFittedOnce) {
+          hasFittedOnce = true;
+          fitCanvas();
+        } else {
+          applyCanvasTransform();
+        }
+      }
+
+      /* ==================== Node Inspector Drawer (AST Signature Diff & Callers) ==================== */
+      function renderNodeInspector() {
+        const insp = document.getElementById("node-inspector");
+        while (insp.firstChild) insp.removeChild(insp.firstChild);
+        const nodes = (story.graph && story.graph.nodes) || [];
+        const node = selectedNodeId ? nodes.find((n) => n.id === selectedNodeId) : null;
+        if (!node) {
+          insp.classList.remove("open");
+          return;
+        }
+        insp.classList.add("open");
+
+        const head = el("div", "insp-head");
+        const title = el("div", "insp-title");
+        title.appendChild(el("span", "status-dot " + (node.risk_level || (node.is_in_diff ? node.kind : "ext"))));
+        title.appendChild(el("span", "", node.file_path));
+
+        const actions = el("div", "pane-actions");
+        if (node.is_in_diff) {
+          const jumpBtn = el("button", "btn-ghost", I18N.inspJump);
+          jumpBtn.type = "button";
+          jumpBtn.addEventListener("click", () => focusFile(node.id));
+          actions.appendChild(jumpBtn);
+        }
+        const closeBtn = el("button", "btn-ghost", I18N.inspClose);
+        closeBtn.type = "button";
+        closeBtn.addEventListener("click", () => {
+          selectedNodeId = null;
+          syncHashFromState();
+          renderAll();
+        });
+        actions.appendChild(closeBtn);
+
+        head.appendChild(title);
+        head.appendChild(actions);
+        insp.appendChild(head);
+
+        // AST Signature changes
+        const sigChanges = (node.symbol_changes || []).filter(
+          (sc) => sc.change_kind === "signature_changed" || sc.is_breaking || sc.change_kind === "deleted"
+        );
+        if (sigChanges.length) {
+          const sigWrap = el("div", "insp-sigs");
+          sigChanges.slice(0, 4).forEach((sc) => {
+            const row = el("div", "sig-row");
+            if (sc.old_signature) row.appendChild(el("div", "sig-old", "- " + sc.old_signature));
+            if (sc.new_signature) row.appendChild(el("div", "sig-new", "+ " + sc.new_signature));
+            sigWrap.appendChild(row);
+          });
+          insp.appendChild(sigWrap);
+        } else if (node.is_in_diff) {
+          const emptySig = el("div", "", I18N.inspNoSig);
+          emptySig.style.fontSize = "11.5px";
+          emptySig.style.color = "var(--fg-muted)";
+          insp.appendChild(emptySig);
+        }
+
+        // Downstream callers breakdown (updated in PR vs untouched outside PR, with exact call-site line)
+        const nodesById = new Map(nodes.map((n) => [n.id, n]));
+        const allEdges = (story.graph && story.graph.edges) || [];
+
+        if (!node.is_in_diff) {
+          const outImpacts = allEdges.filter((e) => e.source === node.id);
+          const extRow = el("div", "insp-callers");
+          extRow.appendChild(el("span", "", I18N.inspExtCallAt + ":"));
+          outImpacts.forEach((e) => {
+            const tgt = nodesById.get(e.target);
+            const loc = e.line ? " L" + e.line : "";
+            const txt = (tgt ? tgt.label : e.target) + (e.label ? " (" + e.label + loc + ")" : loc);
+            const chip = el("button", "caller-chip ext", txt);
+            chip.type = "button";
+            if (tgt) chip.addEventListener("click", () => focusFile(tgt.id));
+            extRow.appendChild(chip);
+          });
+          insp.appendChild(extRow);
+          return;
+        }
+
+        const callerPairs = allEdges
+          .filter((e) => e.target === node.id && e.kind !== "tests")
+          .map((e) => ({ edge: e, caller: nodesById.get(e.source) }))
+          .filter((p) => Boolean(p.caller));
+
+        if (callerPairs.length) {
+          const cRow = el("div", "insp-callers");
+          cRow.appendChild(el("span", "", I18N.inspCallers + ":"));
+          callerPairs.forEach(({ edge, caller }) => {
+            const lineTag = edge.line ? ":" + edge.line : "";
+            const chip = el(
+              "button",
+              "caller-chip " + (caller.is_in_diff ? "updated" : "ext"),
+              caller.label + lineTag + " (" + (caller.is_in_diff ? I18N.inspUpdated : I18N.inspUntouched) + ")"
+            );
+            chip.type = "button";
+            chip.addEventListener("click", () => focusFile(caller.id));
+            cRow.appendChild(chip);
+          });
+          insp.appendChild(cRow);
+        }
+      }
+
+      /* ==================== Language-Aware Syntax Highlighter + LCS Word-Level Diff ==================== */
+      const PY_KW = new Set([
+        "def", "async", "await", "class", "return", "if", "elif", "else", "for", "while", "try", "except",
+        "finally", "with", "as", "import", "from", "raise", "pass", "yield", "lambda", "None", "True", "False",
+        "and", "or", "not", "in", "is", "break", "continue", "match", "case",
+      ]);
+      const CLIKE_KW = new Set([
+        "public", "private", "protected", "static", "final", "void", "new", "throws", "throw", "interface",
+        "extends", "implements", "package", "boolean", "int", "long", "double", "float", "enum", "record",
+        "const", "let", "var", "function", "export", "default", "type", "readonly", "null", "undefined",
+        "async", "await", "class", "return", "if", "else", "for", "while", "try", "catch", "finally", "import",
+        "from", "switch", "case", "break", "continue", "true", "false", "this", "super",
+        "func", "struct", "defer", "go", "chan", "select", "namespace", "template", "virtual", "override",
+        "constexpr", "auto", "nullptr", "fn", "pub", "mut", "impl", "trait", "use", "mod",
+      ]);
+      const PY_RE = /(#.*$|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|@[A-Za-z_]\w*|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g;
+      const CLIKE_RE = /(\/\/.*$|\/\*[\s\S]*?\*\/|^\s*#[A-Za-z_]\w*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|@[A-Za-z_]\w*|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g;
+      const DATA_RE = /(#.*$|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:true|false|null)\b|\b\d+(?:\.\d+)?\b)/g;
+
+      function detectSyntaxMode(filePath, nodeLang) {
+        const lang = (nodeLang || "").toLowerCase();
+        const ext = (filePath || "").split(".").pop().toLowerCase();
+        if (lang === "markdown" || ext === "md" || ext === "txt" || ext === "rst") return "prose";
+        if (["yaml", "json", "toml", "xml"].includes(lang) || ["yml", "yaml", "json", "toml", "xml", "ini", "cfg", "env"].includes(ext)) {
+          return "data";
+        }
+        if (["python", "shell", "ruby"].includes(lang) || ["py", "pyi", "sh", "bash", "zsh", "rb"].includes(ext)) {
+          return "python";
+        }
+        if (
+          ["java", "typescript", "javascript", "cpp", "c", "go", "rust", "kotlin", "csharp", "swift", "css"].includes(lang) ||
+          ["java", "ts", "tsx", "js", "jsx", "cpp", "cc", "cxx", "c", "h", "hpp", "go", "rs", "kt", "cs", "swift", "css"].includes(ext)
+        ) {
+          return "c_like";
+        }
+        return "prose";
+      }
+
+      function appendTextWithSearch(parent, text, queryLower) {
+        if (!queryLower) {
+          parent.appendChild(document.createTextNode(text));
+          return;
+        }
+        const lower = text.toLowerCase();
+        let pos = 0;
+        let idx = lower.indexOf(queryLower, pos);
+        while (idx !== -1) {
+          if (idx > pos) parent.appendChild(document.createTextNode(text.slice(pos, idx)));
+          parent.appendChild(el("mark", "diff-match", text.slice(idx, idx + queryLower.length)));
+          pos = idx + queryLower.length;
+          idx = lower.indexOf(queryLower, pos);
+        }
+        if (pos < text.length) parent.appendChild(document.createTextNode(text.slice(pos)));
+      }
+
+      function findUnquotedBlockCommentOpen(text, startPos) {
+        let quote = null;
+        for (let i = startPos || 0; i < text.length; i++) {
+          const ch = text[i];
+          if (quote) {
+            if (ch === "\\" && i + 1 < text.length) {
+              i++;
+              continue;
+            }
+            if (ch === quote) quote = null;
+            continue;
+          }
+          if (ch === '"' || ch === "'" || ch === "`") {
+            quote = ch;
+            continue;
+          }
+          if (ch === "/" && i + 1 < text.length) {
+            if (text[i + 1] === "/") return -1;
+            if (text[i + 1] === "*") return i;
+          }
+        }
+        return -1;
+      }
+
+      function appendSyntax(parent, text, mode, queryLower, blockState) {
+        if (mode === "prose") {
+          appendTextWithSearch(parent, text, queryLower);
+          return;
+        }
+        // Track multi-line /* ... */ block comments cleanly (skipping strings & // line comments)
+        if (mode === "c_like" && blockState) {
+          if (blockState.inBlock) {
+            const closeIdx = text.indexOf("*/");
+            if (closeIdx === -1) {
+              const span = el("span", "tok-com");
+              appendTextWithSearch(span, text, queryLower);
+              parent.appendChild(span);
+              return;
+            }
+            const comPart = text.slice(0, closeIdx + 2);
+            const rest = text.slice(closeIdx + 2);
+            const span = el("span", "tok-com");
+            appendTextWithSearch(span, comPart, queryLower);
+            parent.appendChild(span);
+            blockState.inBlock = false;
+            if (rest) appendSyntax(parent, rest, mode, queryLower, blockState);
+            return;
+          }
+          const openIdx = findUnquotedBlockCommentOpen(text, 0);
+          if (openIdx !== -1 && text.indexOf("*/", openIdx + 2) === -1) {
+            const before = text.slice(0, openIdx);
+            const after = text.slice(openIdx);
+            if (before) appendSyntax(parent, before, mode, queryLower, null);
+            const span = el("span", "tok-com");
+            appendTextWithSearch(span, after, queryLower);
+            parent.appendChild(span);
+            blockState.inBlock = true;
+            return;
+          }
+        }
+
+        const re = mode === "python" ? PY_RE : mode === "data" ? DATA_RE : CLIKE_RE;
+        const kw = mode === "python" ? PY_KW : mode === "c_like" ? CLIKE_KW : null;
+        let last = 0;
+        re.lastIndex = 0;
+        let m;
+        while ((m = re.exec(text)) !== null) {
+          if (m.index > last) appendTextWithSearch(parent, text.slice(last, m.index), queryLower);
+          const tok = m[0];
+          const trimmed = tok.trim();
+          let cls = null;
+          if (trimmed.startsWith("//") || trimmed.startsWith("/*") || (trimmed.startsWith("#") && mode !== "c_like")) {
+            cls = "tok-com";
+          } else if (trimmed.startsWith("#") && mode === "c_like") {
+            cls = "tok-ann";
+          } else if (tok.startsWith('"') || tok.startsWith("'")) {
+            cls = "tok-str";
+          } else if (tok.startsWith("@")) {
+            cls = "tok-ann";
+          } else if (/^\d/.test(tok)) {
+            cls = "tok-num";
+          } else if (mode === "data" && (tok === "true" || tok === "false" || tok === "null")) {
+            cls = "tok-kw";
+          } else if (kw && kw.has(tok)) {
+            cls = "tok-kw";
+          } else if (kw && /^[A-Z][A-Za-z0-9_]*$/.test(tok)) {
+            cls = "tok-type";
+          }
+          if (cls) {
+            const sp = el("span", cls);
+            appendTextWithSearch(sp, tok, queryLower);
+            parent.appendChild(sp);
+          } else {
+            appendTextWithSearch(parent, tok, queryLower);
+          }
+          last = m.index + tok.length;
+        }
+        if (last < text.length) appendTextWithSearch(parent, text.slice(last), queryLower);
+      }
+
+      function splitWordTokens(str) {
+        return str.match(/[A-Za-z0-9_]+|\s+|[^\sA-Za-z0-9_]/g) || [];
+      }
+
+      function computeWordDiff(oldStr, newStr) {
+        const a = splitWordTokens(oldStr);
+        const b = splitWordTokens(newStr);
+        if (a.length * b.length > 25000) {
+          return { oldSegs: [[oldStr, true]], newSegs: [[newStr, true]] };
+        }
+        const m = a.length;
+        const n = b.length;
+        const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+        for (let i = m - 1; i >= 0; i--) {
+          for (let j = n - 1; j >= 0; j--) {
+            dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+          }
+        }
+        const oldSegs = [];
+        const newSegs = [];
+        let i = 0;
+        let j = 0;
+        while (i < m && j < n) {
+          if (a[i] === b[j]) {
+            oldSegs.push([a[i], false]);
+            newSegs.push([b[j], false]);
+            i++;
+            j++;
+          } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+            oldSegs.push([a[i], true]);
+            i++;
+          } else {
+            newSegs.push([b[j], true]);
+            j++;
+          }
+        }
+        while (i < m) oldSegs.push([a[i++], true]);
+        while (j < n) newSegs.push([b[j++], true]);
+        return { oldSegs, newSegs };
+      }
+
+      function advanceBlockCommentState(text, syntaxMode, blockState) {
+        if (syntaxMode !== "c_like" || !blockState) return;
+        let pos = 0;
+        while (pos < text.length) {
+          if (blockState.inBlock) {
+            const closeIdx = text.indexOf("*/", pos);
+            if (closeIdx === -1) return;
+            blockState.inBlock = false;
+            pos = closeIdx + 2;
+          } else {
+            const openIdx = findUnquotedBlockCommentOpen(text, pos);
+            if (openIdx === -1) return;
+            blockState.inBlock = true;
+            pos = openIdx + 2;
+          }
+        }
+      }
+
+      function appendSegments(cell, segs, highlightCls, syntaxMode, queryLower, blockState) {
+        const enteredInBlock = Boolean(syntaxMode === "c_like" && blockState && blockState.inBlock);
+        const fullLine = segs.map(([t]) => t).join("");
+        let buf = "";
+        let curChanged = null;
+        function flush() {
+          if (!buf) return;
+          if (enteredInBlock) {
+            const span = el("span", curChanged ? highlightCls + " tok-com" : "tok-com");
+            appendTextWithSearch(span, buf, queryLower);
+            cell.appendChild(span);
+          } else if (curChanged) {
+            const span = el("span", highlightCls);
+            appendSyntax(span, buf, syntaxMode, queryLower, null);
+            cell.appendChild(span);
+          } else {
+            appendSyntax(cell, buf, syntaxMode, queryLower, null);
+          }
+          buf = "";
+        }
+        segs.forEach(([txt, changed]) => {
+          if (curChanged !== changed) {
+            flush();
+            curChanged = changed;
+          }
+          buf += txt;
+        });
+        flush();
+        advanceBlockCommentState(fullLine, syntaxMode, blockState);
+      }
+
+      function parsePatchRows(patchText, maxLines) {
+        const hunkRe = /^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@/;
+        const allLines = (patchText || "").replace(/\n$/, "").split("\n");
+
+        // Parse & pair ALL del/add blocks first so truncation never splits a word-diff pair!
+        const raw = [];
+        let oldLn = 0;
+        let newLn = 0;
+        let inHunk = false;
+        allLines.forEach((line) => {
+          if (line.startsWith("@@")) {
+            const m = hunkRe.exec(line);
+            if (m) { oldLn = parseInt(m[1], 10); newLn = parseInt(m[2], 10); }
+            inHunk = true;
+            raw.push({ kind: "hunk", text: line });
+          } else if (inHunk && line.startsWith("+")) {
+            raw.push({ kind: "add", oldLn: "", newLn: newLn ? String(newLn++) : "", text: line.slice(1) });
+          } else if (inHunk && line.startsWith("-")) {
+            raw.push({ kind: "del", oldLn: oldLn ? String(oldLn++) : "", newLn: "", text: line.slice(1) });
+          } else if (inHunk && line.startsWith(" ")) {
+            raw.push({ kind: "ctx", oldLn: oldLn ? String(oldLn++) : "", newLn: newLn ? String(newLn++) : "", text: line.slice(1) });
+          } else if (inHunk && line === "") {
+            raw.push({ kind: "ctx", oldLn: oldLn ? String(oldLn++) : "", newLn: newLn ? String(newLn++) : "", text: "" });
+          } else if (line.startsWith("... (")) {
+            raw.push({ kind: "hunk", text: line });
+          }
+        });
+
+        const allItems = [];
+        let i = 0;
+        while (i < raw.length) {
+          if (raw[i].kind === "del") {
+            const dels = [];
+            while (i < raw.length && raw[i].kind === "del") dels.push(raw[i++]);
+            const adds = [];
+            while (i < raw.length && raw[i].kind === "add") adds.push(raw[i++]);
+            const pairs = Math.min(dels.length, adds.length);
+            for (let k = 0; k < pairs; k++) {
+              const wd = computeWordDiff(dels[k].text, adds[k].text);
+              dels[k].segs = wd.oldSegs;
+              adds[k].segs = wd.newSegs;
+            }
+            allItems.push({ kind: "changeBlock", dels, adds, rowCount: dels.length + adds.length });
+          } else if (raw[i].kind === "add") {
+            const adds = [];
+            while (i < raw.length && raw[i].kind === "add") adds.push(raw[i++]);
+            allItems.push({ kind: "changeBlock", dels: [], adds, rowCount: adds.length });
+          } else {
+            const single = raw[i++];
+            single.rowCount = 1;
+            allItems.push(single);
+          }
+        }
+
+        if (!maxLines) return { items: allItems, truncatedCount: 0 };
+
+        const visible = [];
+        let usedRows = 0;
+        let truncatedCount = 0;
+        for (let idx = 0; idx < allItems.length; idx++) {
+          const item = allItems[idx];
+          if (usedRows >= maxLines) {
+            truncatedCount += item.rowCount;
+          } else {
+            visible.push(item);
+            usedRows += item.rowCount;
+          }
+        }
+        return { items: visible, truncatedCount };
+      }
+
+      function buildDiffTable(filePath, patchText, omittedLines, nodeLang, queryLower, changeType, oldPath) {
+        const isExpanded = expandedDiffFiles.has(filePath) || Boolean(queryLower);
+        const { items, truncatedCount } = parsePatchRows(patchText, isExpanded ? 0 : INITIAL_DIFF_ROW_LIMIT);
+        const syntaxMode = detectSyntaxMode(filePath, nodeLang);
+        const container = el("div");
+        if (!items.length) {
+          const msg =
+            changeType === "renamed" && oldPath
+              ? I18N.pureRenameNote + oldPath + " → " + filePath
+              : I18N.emptyHunkNote;
+          container.appendChild(el("div", "zero-hunk-banner", msg));
+          return container;
+        }
+        const wrap = el("div", "diff-scroll");
+        const tbl = el("table", "diff-table " + diffMode + (wrapCode ? " wrap" : ""));
+        const tb = document.createElement("tbody");
+        const oldCommentState = { inBlock: false };
+        const newCommentState = { inBlock: false };
+
+        function makeLineCell(cls, lineNum) {
+          const td = el("td", cls + (lineNum ? " clickable" : ""), lineNum);
+          if (lineNum) {
+            td.title = I18N.addNoteBtn + " (L" + lineNum + ")";
+            td.addEventListener("click", () => openInlineNoteComposer(filePath, String(lineNum)));
+          }
+          return td;
+        }
+
+        if (diffMode === "unified") {
+          items.forEach((it) => {
+            if (it.kind === "hunk") {
+              oldCommentState.inBlock = false;
+              newCommentState.inBlock = false;
+              const tr = el("tr", "d-hunk");
+              const td = document.createElement("td");
+              td.colSpan = 4;
+              td.textContent = it.text;
+              tr.appendChild(td);
+              tb.appendChild(tr);
+            } else if (it.kind === "ctx") {
+              const hit = queryLower && it.text.toLowerCase().includes(queryLower);
+              const tr = el("tr", hit ? "search-hit" : "");
+              tr.appendChild(makeLineCell("ln tabular", it.oldLn));
+              tr.appendChild(makeLineCell("ln tabular", it.newLn));
+              tr.appendChild(el("td", "sign", " "));
+              const code = el("td", "code");
+              appendSyntax(code, it.text, syntaxMode, queryLower, newCommentState);
+              oldCommentState.inBlock = newCommentState.inBlock;
+              tr.appendChild(code);
+              tb.appendChild(tr);
+            } else if (it.kind === "changeBlock") {
+              it.dels.forEach((d) => {
+                const hit = queryLower && d.text.toLowerCase().includes(queryLower);
+                const tr = el("tr", "d-del" + (hit ? " search-hit" : ""));
+                tr.appendChild(makeLineCell("ln tabular d-del-ln", d.oldLn));
+                tr.appendChild(el("td", "ln tabular d-del-ln", ""));
+                tr.appendChild(el("td", "sign d-del-sign", "-"));
+                const code = el("td", "code");
+                if (d.segs) appendSegments(code, d.segs, "wd-del", syntaxMode, queryLower, oldCommentState);
+                else appendSyntax(code, d.text, syntaxMode, queryLower, oldCommentState);
+                tr.appendChild(code);
+                tb.appendChild(tr);
+              });
+              it.adds.forEach((a) => {
+                const hit = queryLower && a.text.toLowerCase().includes(queryLower);
+                const tr = el("tr", "d-add" + (hit ? " search-hit" : ""));
+                tr.appendChild(el("td", "ln tabular d-add-ln", ""));
+                tr.appendChild(makeLineCell("ln tabular d-add-ln", a.newLn));
+                tr.appendChild(el("td", "sign d-add-sign", "+"));
+                const code = el("td", "code");
+                if (a.segs) appendSegments(code, a.segs, "wd-add", syntaxMode, queryLower, newCommentState);
+                else appendSyntax(code, a.text, syntaxMode, queryLower, newCommentState);
+                tr.appendChild(code);
+                tb.appendChild(tr);
+              });
+            }
+          });
+        } else {
+          items.forEach((it) => {
+            if (it.kind === "hunk") {
+              oldCommentState.inBlock = false;
+              newCommentState.inBlock = false;
+              const tr = el("tr", "d-hunk");
+              const td = document.createElement("td");
+              td.colSpan = 6;
+              td.textContent = it.text;
+              tr.appendChild(td);
+              tb.appendChild(tr);
+            } else if (it.kind === "ctx") {
+              const hit = queryLower && it.text.toLowerCase().includes(queryLower);
+              const tr = el("tr", hit ? "search-hit" : "");
+              tr.appendChild(makeLineCell("ln tabular", it.oldLn));
+              tr.appendChild(el("td", "sign", " "));
+              const cL = el("td", "code");
+              appendSyntax(cL, it.text, syntaxMode, queryLower, oldCommentState);
+              tr.appendChild(cL);
+              tr.appendChild(makeLineCell("ln tabular split-mid", it.newLn));
+              tr.appendChild(el("td", "sign", " "));
+              const cR = el("td", "code");
+              appendSyntax(cR, it.text, syntaxMode, queryLower, newCommentState);
+              tr.appendChild(cR);
+              tb.appendChild(tr);
+            } else if (it.kind === "changeBlock") {
+              const maxLen = Math.max(it.dels.length, it.adds.length);
+              for (let k = 0; k < maxLen; k++) {
+                const d = it.dels[k];
+                const a = it.adds[k];
+                const hit =
+                  queryLower &&
+                  ((d && d.text.toLowerCase().includes(queryLower)) || (a && a.text.toLowerCase().includes(queryLower)));
+                const tr = el("tr", hit ? "search-hit" : "");
+                if (d) {
+                  tr.appendChild(makeLineCell("ln tabular d-del-ln", d.oldLn));
+                  tr.appendChild(el("td", "sign d-del d-del-sign", "-"));
+                  const cL = el("td", "code d-del");
+                  if (d.segs) appendSegments(cL, d.segs, "wd-del", syntaxMode, queryLower, oldCommentState);
+                  else appendSyntax(cL, d.text, syntaxMode, queryLower, oldCommentState);
+                  tr.appendChild(cL);
+                } else {
+                  tr.appendChild(el("td", "ln d-empty", ""));
+                  tr.appendChild(el("td", "sign d-empty", ""));
+                  tr.appendChild(el("td", "code d-empty", ""));
+                }
+
+                if (a) {
+                  tr.appendChild(makeLineCell("ln tabular split-mid d-add-ln", a.newLn));
+                  tr.appendChild(el("td", "sign d-add d-add-sign", "+"));
+                  const cR = el("td", "code d-add");
+                  if (a.segs) appendSegments(cR, a.segs, "wd-add", syntaxMode, queryLower, newCommentState);
+                  else appendSyntax(cR, a.text, syntaxMode, queryLower, newCommentState);
+                  tr.appendChild(cR);
+                } else {
+                  tr.appendChild(el("td", "ln split-mid d-empty", ""));
+                  tr.appendChild(el("td", "sign d-empty", ""));
+                  tr.appendChild(el("td", "code d-empty", ""));
+                }
+                tb.appendChild(tr);
+              }
+            }
+          });
+        }
+
+        tbl.appendChild(tb);
+        wrap.appendChild(tbl);
+        container.appendChild(wrap);
+
+        if (truncatedCount > 0) {
+          const moreBtn = el(
+            "button",
+            "expand-diff-btn",
+            I18N.showMoreLines + " " + truncatedCount + " " + I18N.linesUnit
+          );
+          moreBtn.type = "button";
+          moreBtn.addEventListener("click", () => {
+            expandedDiffFiles.add(filePath);
+            refreshSingleFileBlock(filePath);
+          });
+          container.appendChild(moreBtn);
+        } else if (omittedLines > 0) {
+          container.appendChild(
+            el("div", "diff-budget-note", I18N.budgetOmittedPrefix + omittedLines + I18N.budgetOmittedSuffix)
+          );
+        }
+        return container;
+      }
+
+      function buildDiffstatBlocks(add, del) {
+        const meter = el("span", "diffstat");
+        const total = add + del;
+        if (!total) return meter;
+        const addSq = Math.min(5, Math.round((add / total) * 5));
+        const delSq = Math.min(5 - addSq, del > 0 ? Math.max(1, Math.round((del / total) * 5)) : 0);
+        for (let i = 0; i < 5; i++) {
+          const cls = i < addSq ? "ds-sq add" : i < addSq + delSq ? "ds-sq del" : "ds-sq";
+          meter.appendChild(el("span", cls));
+        }
+        return meter;
+      }
+
+      /* ==================== Incremental File Rendering & Review Notes ==================== */
+      const snippetLookup = new Map();
+      (story.steps || []).forEach((st) => {
+        (st.snippets || []).forEach((sn) => snippetLookup.set(sn.file_path, sn));
+      });
+
+      function renderFileNotesList(filePath, listEl) {
+        while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
+        const notes = reviewNotes.filter((n) => n.file === filePath);
+        notes.forEach((n) => {
+          const row = el("div", "file-note-row");
+          const left = el("div", "file-bar-left");
+          left.style.fontFamily = "var(--sans)";
+          left.appendChild(el("span", "note-loc-pill", n.line ? "L" + n.line : I18N.noteFileLoc));
+          left.appendChild(el("span", "", n.text));
+          const delBtn = el("button", "btn-ghost", I18N.noteDelete);
+          delBtn.type = "button";
+          delBtn.addEventListener("click", () => {
+            reviewNotes = reviewNotes.filter((it) => it.id !== n.id);
+            saveNotes();
+            renderFileNotesList(filePath, listEl);
+            renderChrome();
+            renderGraph();
+            if (notesOpen) renderNotesModal();
+          });
+          row.appendChild(left);
+          row.appendChild(delBtn);
+          listEl.appendChild(row);
+        });
+      }
+
+      function openInlineNoteComposer(filePath, prefillLine) {
+        const fBlock = document.querySelector('.file-block[data-file-path="' + CSS.escape(filePath) + '"]');
+        if (!fBlock) return;
+        const comp = fBlock.querySelector(".file-note-composer");
+        if (!comp) return;
+        comp.classList.add("open");
+        const lineInp = comp.querySelector(".note-line-input");
+        const txtInp = comp.querySelector(".note-text-input");
+        if (lineInp && prefillLine) lineInp.value = prefillLine;
+        if (txtInp) txtInp.focus();
+      }
+
+      function buildReviewNotesMarkdown() {
+        if (!reviewNotes.length) return "";
+        const lines = [
+          isZh
+            ? "## 代码审查批注（" + (story.repo_name || "") + " · " + (story.diff_spec || "") + "）"
+            : "## Code Review Notes (" + (story.repo_name || "") + " · " + (story.diff_spec || "") + ")",
+          "",
+        ];
+        reviewNotes.forEach((n) => {
+          const loc = n.line ? "`" + n.file + ":" + n.line + "`" : "`" + n.file + "`";
+          lines.push("- " + loc + " — " + n.text);
+        });
+        return lines.join("\n") + "\n";
+      }
+
+      function renderNotesModal() {
+        document.getElementById("notes-modal-title").textContent =
+          I18N.notesModalTitle + " (" + reviewNotes.length + ")";
+        document.getElementById("notes-modal-foot").textContent = I18N.notesModalFoot;
+        const clearBtn = document.getElementById("clear-notes-btn");
+        clearBtn.textContent = I18N.clearNotesBtn;
+        clearBtn.style.display = reviewNotes.length ? "inline-flex" : "none";
+        const copyBtn = document.getElementById("copy-notes-btn");
+        if (copyBtn.dataset.copyFlash !== "1") copyBtn.textContent = I18N.copyNotesBtn;
+        const list = document.getElementById("notes-modal-list");
+        while (list.firstChild) list.removeChild(list.firstChild);
+        if (!reviewNotes.length) {
+          const emp = el("div", "", I18N.notesEmpty);
+          emp.style.color = "var(--fg-muted)";
+          emp.style.padding = "14px 4px";
+          list.appendChild(emp);
+          return;
+        }
+        reviewNotes.forEach((n) => {
+          const item = el("div", "notes-modal-item");
+          const body = el("div");
+          body.style.minWidth = "0";
+          const locBtn = el("button", "caller-chip", n.file + (n.line ? ":" + n.line : ""));
+          locBtn.type = "button";
+          locBtn.style.marginBottom = "4px";
+          locBtn.addEventListener("click", () => {
+            toggleNotesModal(false);
+            focusFile(n.file);
+          });
+          body.appendChild(locBtn);
+          body.appendChild(el("div", "", n.text));
+          const delBtn = el("button", "btn-ghost", I18N.noteDelete);
+          delBtn.type = "button";
+          delBtn.addEventListener("click", () => {
+            reviewNotes = reviewNotes.filter((it) => it.id !== n.id);
+            saveNotes();
+            renderNotesModal();
+            renderChrome();
+            renderGraph();
+            const fBlock = document.querySelector('.file-block[data-file-path="' + CSS.escape(n.file) + '"]');
+            const fList = fBlock && fBlock.querySelector(".file-notes-list");
+            if (fList) renderFileNotesList(n.file, fList);
+          });
+          item.appendChild(body);
+          item.appendChild(delBtn);
+          list.appendChild(item);
+        });
+      }
+
+      function toggleNotesModal(force) {
+        notesOpen = typeof force === "boolean" ? force : !notesOpen;
+        const bd = document.getElementById("notes-backdrop");
+        if (notesOpen) {
+          closeAllModals("notes");
+          renderNotesModal();
+          bd.classList.add("open");
+        } else {
+          bd.classList.remove("open");
+        }
+      }
+
+      function populateFileBodySlot(bodySlot, sn, node, fileRisks, queryLower) {
+        while (bodySlot.firstChild) bodySlot.removeChild(bodySlot.firstChild);
+        const isCollapsed = !queryLower && collapsedFiles.has(sn.file_path);
+        if (isCollapsed) return;
+
+        if (fileRisks.length) {
+          const hasHigh = fileRisks.some((r) => r.severity === "high");
+          const rStrip = el("div", "file-risk-banner" + (hasHigh ? "" : " medium"));
+          fileRisks.slice(0, 2).forEach((r) => {
+            rStrip.appendChild(el("span", "risk-sev " + r.severity, localizeSeverity(r.severity)));
+            const msgSpan = el("span");
+            appendRichText(msgSpan, r.title + " — " + r.description);
+            rStrip.appendChild(msgSpan);
+          });
+          bodySlot.appendChild(rStrip);
+        }
+        bodySlot.appendChild(
+          buildDiffTable(
+            sn.file_path,
+            sn.patch || "",
+            sn.omitted_lines || 0,
+            node ? node.language : null,
+            queryLower,
+            sn.change_type || (node && node.change_type) || "modified",
+            sn.old_path || (node && node.old_path) || null
+          )
+        );
+      }
+
+      // Incremental single-file DOM update: avoids destroying & re-diffing 40+ untouched files on click!
+      function refreshSingleFileBlock(filePath) {
+        const fBlock = document.querySelector('.file-block[data-file-path="' + CSS.escape(filePath) + '"]');
+        const sn = snippetLookup.get(filePath);
+        if (!fBlock || !sn) {
+          renderCodePane();
+          return;
+        }
+        const nodesById = new Map(((story.graph && story.graph.nodes) || []).map((n) => [n.id, n]));
+        const fileRisks = (story.risks || []).filter((r) => r.file_path === filePath);
+        const queryLower = diffSearchQuery.trim().toLowerCase();
+        const isCollapsed = !queryLower && collapsedFiles.has(filePath);
+        const isViewed = viewedFiles.has(filePath);
+
+        const foldBtn = fBlock.querySelector('[data-role="fold-btn"]');
+        if (foldBtn) foldBtn.textContent = isCollapsed ? I18N.expand : I18N.collapse;
+
+        const viewedLbl = fBlock.querySelector(".viewed-label");
+        if (viewedLbl) viewedLbl.classList.toggle("checked", isViewed);
+        const cb = fBlock.querySelector(".viewed-label input");
+        if (cb) cb.checked = isViewed;
+
+        const bodySlot = fBlock.querySelector(".file-body-slot");
+        if (bodySlot) populateFileBodySlot(bodySlot, sn, nodesById.get(filePath), fileRisks, queryLower);
+      }
+
+      function syncLightweightUiAfterProgress() {
+        syncStepDoneFromFiles();
+        saveProgress();
+        renderChrome();
+        renderOutline();
+        renderGraph();
+        // Update Step Done buttons in place without tearing down diff tables
+        (story.steps || []).forEach((st) => {
+          const btn = document.querySelector('[data-step-done-btn="' + st.index + '"]');
+          if (btn) {
+            const isDone = doneSteps.has(st.index);
+            btn.className = "btn-ghost" + (isDone ? " active" : "");
+            btn.textContent = isDone ? "✓ " + I18N.stepDone : I18N.markStepDone;
+          }
+        });
+      }
+
+      function refreshSearchNavigation(jumpFirst) {
+        const queryLower = diffSearchQuery.trim().toLowerCase();
+        const countEl = document.getElementById("diff-search-count");
+        const prevBtn = document.getElementById("diff-search-prev");
+        const nextBtn = document.getElementById("diff-search-next");
+        searchMatchEls = queryLower
+          ? Array.from(document.querySelectorAll("#code-scroll mark.diff-match"))
+          : [];
+        if (!queryLower || !searchMatchEls.length) {
+          searchMatchIdx = -1;
+          if (countEl) countEl.textContent = queryLower ? "0/0" : "";
+          if (prevBtn) prevBtn.classList.remove("visible");
+          if (nextBtn) nextBtn.classList.remove("visible");
+          return;
+        }
+        if (prevBtn) prevBtn.classList.add("visible");
+        if (nextBtn) nextBtn.classList.add("visible");
+        if (jumpFirst || searchMatchIdx < 0 || searchMatchIdx >= searchMatchEls.length) {
+          searchMatchIdx = 0;
+        }
+        highlightActiveSearchMatch(jumpFirst);
+      }
+
+      function highlightActiveSearchMatch(shouldScroll) {
+        const countEl = document.getElementById("diff-search-count");
+        searchMatchEls.forEach((m) => m.classList.remove("current"));
+        if (!searchMatchEls.length || searchMatchIdx < 0) {
+          if (countEl) countEl.textContent = "";
+          return;
+        }
+        const cur = searchMatchEls[searchMatchIdx];
+        cur.classList.add("current");
+        if (countEl) countEl.textContent = (searchMatchIdx + 1) + "/" + searchMatchEls.length;
+        if (shouldScroll) {
+          scrollSpyLockUntil = performance.now() + 450;
+          cur.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+
+      function stepSearchMatch(delta) {
+        if (!searchMatchEls.length) return;
+        searchMatchIdx = (searchMatchIdx + delta + searchMatchEls.length) % searchMatchEls.length;
+        highlightActiveSearchMatch(true);
+      }
+
+      /* ==================== Right Pane: Flat Review Stream ==================== */
+      function renderCodePane() {
+        const container = document.getElementById("code-scroll");
+        while (container.firstChild) container.removeChild(container.firstChild);
+
+        const nodesById = new Map(((story.graph && story.graph.nodes) || []).map((n) => [n.id, n]));
+        const risksByFile = new Map();
+        (story.risks || []).forEach((r) => {
+          if (!risksByFile.has(r.file_path)) risksByFile.set(r.file_path, []);
+          risksByFile.get(r.file_path).push(r);
+        });
+
+        const allSteps = story.steps || [];
+        const queryLower = diffSearchQuery.trim().toLowerCase();
+        const visibleSteps =
+          stepScope === "focused" && activeStep !== null
+            ? allSteps.filter((s) => s.index === activeStep)
+            : allSteps;
+
+        const clearEl = document.getElementById("diff-search-clear");
+        if (clearEl) clearEl.classList.toggle("visible", Boolean(queryLower));
+
+        if (!visibleSteps.length) {
+          const empty = el("div", "", I18N.emptyCode);
+          empty.style.padding = "40px 20px";
+          empty.style.color = "var(--fg-muted)";
+          container.appendChild(empty);
+          refreshSearchNavigation(false);
+          return;
+        }
+
+        visibleSteps.forEach((step) => {
+          const stepSnippets = (step.snippets || []).filter((sn) => {
+            if (!queryLower) return true;
+            return (
+              (sn.file_path || "").toLowerCase().includes(queryLower) ||
+              (sn.patch || "").toLowerCase().includes(queryLower)
+            );
+          });
+          if (queryLower && !stepSnippets.length) return;
+
+          const sec = el("section", "step-section");
+          sec.dataset.stepSection = String(step.index);
+
+          const banner = el("div", "step-banner");
+          const bLeft = el("div", "step-banner-left");
+          const kicker = el("div", "step-kicker");
+          kicker.appendChild(document.createTextNode(I18N.stepPrefix + " " + step.index + " / " + allSteps.length));
+          kicker.appendChild(
+            el("span", "step-cat-pill " + (step.category || "core"), localizeCategory(step.category || "core"))
+          );
+          bLeft.appendChild(kicker);
+          bLeft.appendChild(el("h2", "step-heading", step.title));
+          const descP = el("p", "step-desc");
+          appendRichText(descP, step.summary + (step.why ? " — " + step.why : ""));
+          bLeft.appendChild(descP);
+
+          const isDone = doneSteps.has(step.index);
+          const doneBtn = el("button", "btn-ghost" + (isDone ? " active" : ""), isDone ? "✓ " + I18N.stepDone : I18N.markStepDone);
+          doneBtn.type = "button";
+          doneBtn.dataset.stepDoneBtn = String(step.index);
+          doneBtn.addEventListener("click", () => {
+            if (doneSteps.has(step.index)) {
+              doneSteps.delete(step.index);
+              (step.files || []).forEach((f) => {
+                viewedFiles.delete(f);
+                collapsedFiles.delete(f);
+              });
+            } else {
+              doneSteps.add(step.index);
+              (step.files || []).forEach((f) => {
+                viewedFiles.add(f);
+                collapsedFiles.add(f);
+              });
+            }
+            syncLightweightUiAfterProgress();
+            (step.files || []).forEach((f) => refreshSingleFileBlock(f));
+          });
+
+          banner.appendChild(bLeft);
+          banner.appendChild(doneBtn);
+          sec.appendChild(banner);
+
+          if ((step.symbols && step.symbols.length) || (step.review_checkpoints && step.review_checkpoints.length)) {
+            const notes = el("div", "step-notes");
+            if (step.symbols && step.symbols.length) {
+              const symsRow = el("div", "step-syms-row");
+              step.symbols.slice(0, 6).forEach((sym) => symsRow.appendChild(el("span", "sym-tag", sym)));
+              notes.appendChild(symsRow);
+            }
+            if (step.review_checkpoints && step.review_checkpoints.length) {
+              const checksCol = el("div", "step-checks-col");
+              step.review_checkpoints.slice(0, 2).forEach((cp) => {
+                const chk = el("span", "check-inline");
+                chk.appendChild(makeIcon(["M9 11l3 3L22 4", "M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"], 12));
+                appendRichText(chk, cp);
+                checksCol.appendChild(chk);
+              });
+              notes.appendChild(checksCol);
+            }
+            sec.appendChild(notes);
+          }
+
+          stepSnippets.forEach((sn) => {
+            const node = nodesById.get(sn.file_path);
+            const fileRisks = risksByFile.get(sn.file_path) || [];
+            const isViewed = viewedFiles.has(sn.file_path);
+            // Decoupled: folding never erases Viewed progress; active search auto-expands matches
+            const isCollapsed = !queryLower && collapsedFiles.has(sn.file_path);
+            const fBlock = el("div", "file-block" + (selectedNodeId === sn.file_path ? " focused" : ""));
+            fBlock.dataset.filePath = sn.file_path;
+
+            const fBar = el("div", "file-bar");
+            const fLeft = el("div", "file-bar-left");
+            if (node && node.risk_level) {
+              fLeft.appendChild(el("span", "status-dot " + node.risk_level));
+            }
+            const cType = sn.change_type || (node && node.change_type) || "modified";
+            if (cType === "added") fLeft.appendChild(el("span", "change-badge added", I18N.badgeAdded));
+            else if (cType === "deleted") fLeft.appendChild(el("span", "change-badge deleted", I18N.badgeDeleted));
+            else if (cType === "renamed") fLeft.appendChild(el("span", "change-badge renamed", I18N.badgeRenamed));
+
+            const pathSpan = el("span", "file-path-txt");
+            const oldP = sn.old_path || (node && node.old_path);
+            pathSpan.title = cType === "renamed" && oldP ? oldP + " → " + sn.file_path : sn.file_path;
+            if (cType === "renamed" && oldP) {
+              pathSpan.appendChild(el("span", "rename-from", oldP + " → "));
+            }
+            const slashIdx = sn.file_path.lastIndexOf("/");
+            if (slashIdx !== -1) {
+              pathSpan.appendChild(el("span", "file-dir", sn.file_path.slice(0, slashIdx + 1)));
+              pathSpan.appendChild(el("span", "file-base", sn.file_path.slice(slashIdx + 1)));
+            } else {
+              pathSpan.appendChild(el("span", "file-base", sn.file_path));
+            }
+            fLeft.appendChild(pathSpan);
+            fLeft.appendChild(el("span", "file-range tabular", "L" + sn.start_line + "–" + sn.end_line));
+            if (node) fLeft.appendChild(buildDiffstatBlocks(node.additions || 0, node.deletions || 0));
+
+            const fRight = el("div", "file-bar-right");
+            const noteBtn = el("button", "btn-ghost", I18N.addNoteBtn);
+            noteBtn.type = "button";
+            noteBtn.addEventListener("click", () => openInlineNoteComposer(sn.file_path, ""));
+
+            const copyBtn = el("button", "btn-ghost", I18N.copyPath);
+            copyBtn.type = "button";
+            copyBtn.addEventListener("click", () => copyToClipboard(sn.file_path, copyBtn, I18N.copied, I18N.copyPath));
+
+            const foldBtn = el("button", "btn-ghost", isCollapsed ? I18N.expand : I18N.collapse);
+            foldBtn.type = "button";
+            foldBtn.dataset.role = "fold-btn";
+            foldBtn.addEventListener("click", () => {
+              if (collapsedFiles.has(sn.file_path)) collapsedFiles.delete(sn.file_path);
+              else collapsedFiles.add(sn.file_path);
+              refreshSingleFileBlock(sn.file_path);
+              renderChrome();
+            });
+
+            const viewedLbl = el("label", "viewed-label" + (isViewed ? " checked" : ""));
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = isViewed;
+            cb.addEventListener("change", () => {
+              if (cb.checked) {
+                viewedFiles.add(sn.file_path);
+                collapsedFiles.add(sn.file_path);
+              } else {
+                viewedFiles.delete(sn.file_path);
+                collapsedFiles.delete(sn.file_path);
+              }
+              refreshSingleFileBlock(sn.file_path);
+              syncLightweightUiAfterProgress();
+            });
+            viewedLbl.appendChild(cb);
+            viewedLbl.appendChild(document.createTextNode(I18N.viewed));
+
+            fRight.appendChild(noteBtn);
+            fRight.appendChild(copyBtn);
+            fRight.appendChild(foldBtn);
+            fRight.appendChild(viewedLbl);
+
+            fBar.appendChild(fLeft);
+            fBar.appendChild(fRight);
+            fBlock.appendChild(fBar);
+
+            // Inline note composer + per-file notes list
+            const composer = el("div", "file-note-composer");
+            const lineInp = el("input", "note-line-input");
+            lineInp.type = "text";
+            lineInp.placeholder = I18N.noteLinePh;
+            const txtInp = el("input", "note-text-input");
+            txtInp.type = "text";
+            txtInp.placeholder = I18N.noteTextPh;
+            const notesListEl = el("div", "file-notes-list");
+            const submitNote = () => {
+              const txt = (txtInp.value || "").trim();
+              if (!txt) return;
+              const ln = (lineInp.value || "").replace(/[^0-9]/g, "");
+              reviewNotes.push({ id: String(Date.now()) + Math.random().toString(16).slice(2, 6), file: sn.file_path, line: ln, text: txt });
+              saveNotes();
+              txtInp.value = "";
+              lineInp.value = "";
+              composer.classList.remove("open");
+              renderFileNotesList(sn.file_path, notesListEl);
+              renderChrome();
+              renderGraph();
+            };
+            lineInp.addEventListener("keydown", (ev) => {
+              if (ev.key === "Enter") {
+                ev.preventDefault();
+                if ((txtInp.value || "").trim()) submitNote();
+                else txtInp.focus();
+              } else if (ev.key === "Escape") {
+                composer.classList.remove("open");
+              }
+            });
+            txtInp.addEventListener("keydown", (ev) => {
+              if (ev.key === "Enter") { ev.preventDefault(); submitNote(); }
+              else if (ev.key === "Escape") { composer.classList.remove("open"); }
+            });
+            const saveNoteBtn = el("button", "btn-ghost", I18N.noteSave);
+            saveNoteBtn.type = "button";
+            saveNoteBtn.addEventListener("click", submitNote);
+            composer.appendChild(lineInp);
+            composer.appendChild(txtInp);
+            composer.appendChild(saveNoteBtn);
+            fBlock.appendChild(composer);
+
+            renderFileNotesList(sn.file_path, notesListEl);
+            fBlock.appendChild(notesListEl);
+
+            const bodySlot = el("div", "file-body-slot");
+            populateFileBodySlot(bodySlot, sn, node, fileRisks, queryLower);
+            fBlock.appendChild(bodySlot);
+            sec.appendChild(fBlock);
+          });
+
+          // Smooth bottom step-progression action bar (complete current step & advance)
+          const stepPos = allSteps.findIndex((s) => s.index === step.index);
+          const nextStepObj = stepPos >= 0 && stepPos + 1 < allSteps.length ? allSteps[stepPos + 1] : null;
+          const footBar = el("div", "step-footer-bar");
+          footBar.appendChild(
+            el("span", "mono", I18N.stepFooterHint + " · " + I18N.stepPrefix + " " + step.index + "/" + allSteps.length)
+          );
+          const advanceBtn = el(
+            "button",
+            "btn-ghost",
+            nextStepObj ? I18N.stepNextAction : I18N.stepFinishLast
+          );
+          advanceBtn.type = "button";
+          advanceBtn.addEventListener("click", () => {
+            doneSteps.add(step.index);
+            (step.files || []).forEach((f) => {
+              viewedFiles.add(f);
+              collapsedFiles.add(f);
+            });
+            if (nextStepObj) {
+              activeStep = nextStepObj.index;
+              selectedNodeId = null;
+              syncHashFromState();
+            }
+            if (stepScope === "focused" && nextStepObj) {
+              saveProgress();
+              renderAll();
+              document.getElementById("code-scroll").scrollTo({ top: 0, behavior: "smooth" });
+            } else {
+              syncLightweightUiAfterProgress();
+              renderNodeInspector();
+              (step.files || []).forEach((f) => refreshSingleFileBlock(f));
+              if (nextStepObj) {
+                scrollSpyLockUntil = performance.now() + 500;
+                const nextSec = document.querySelector('[data-step-section="' + nextStepObj.index + '"]');
+                if (nextSec) nextSec.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            }
+          });
+          footBar.appendChild(advanceBtn);
+          sec.appendChild(footBar);
+
+          container.appendChild(sec);
+        });
+
+        if (queryLower && !container.firstChild) {
+          const empty = el("div", "", I18N.emptyCode);
+          empty.style.padding = "40px 20px";
+          empty.style.color = "var(--fg-muted)";
+          container.appendChild(empty);
+        }
+        refreshSearchNavigation(false);
+      }
+
+      function syncOutlineVisibility() {
+        const rail = document.getElementById("outline-rail");
+        const bd = document.getElementById("rail-backdrop");
+        const isNarrow = window.innerWidth <= 1120;
+        if (isNarrow) {
+          rail.classList.remove("hidden");
+          rail.classList.toggle("drawer-open", outlineDrawerOpen);
+          if (bd) bd.classList.toggle("open", outlineDrawerOpen);
+        } else {
+          rail.classList.remove("drawer-open");
+          rail.classList.toggle("hidden", outlineHiddenDesktop);
+          if (bd) bd.classList.remove("open");
+        }
+      }
+
+      function toggleOutlineSidebar() {
+        if (window.innerWidth <= 1120) {
+          outlineDrawerOpen = !outlineDrawerOpen;
+        } else {
+          outlineHiddenDesktop = !outlineHiddenDesktop;
+        }
+        syncOutlineVisibility();
+        if (layoutMode !== "code") setTimeout(fitCanvas, 40);
+      }
+
+      /* ==================== Lightweight 60fps Scroll-Spy ==================== */
+      let scrollSpyRaf = 0;
+      function updateScrollSpy() {
+        scrollSpyRaf = 0;
+        if (performance.now() < scrollSpyLockUntil) return;
+        const scroller = document.getElementById("code-scroll");
+        if (!scroller) return;
+        const topEdge = scroller.getBoundingClientRect().top + 56;
+        let currentFile = null;
+        let currentStep = null;
+
+        const blocks = scroller.querySelectorAll(".file-block");
+        for (let i = 0; i < blocks.length; i++) {
+          const r = blocks[i].getBoundingClientRect();
+          if (r.bottom >= topEdge) {
+            currentFile = blocks[i].dataset.filePath || null;
+            const sec = blocks[i].closest(".step-section");
+            if (sec) currentStep = sec.dataset.stepSection || null;
+            break;
+          }
+        }
+        if (!currentFile) return;
+
+        document.querySelectorAll(".rail-file-btn.reading").forEach((elBtn) => elBtn.classList.remove("reading"));
+        const rf = document.querySelector('.rail-file-btn[data-rail-file="' + CSS.escape(currentFile) + '"]');
+        if (rf) rf.classList.add("reading");
+
+        if (currentStep) {
+          document.querySelectorAll(".rail-step-btn.active").forEach((elBtn) => elBtn.classList.remove("active"));
+          const rs = document.querySelector('.rail-step-btn[data-rail-step="' + CSS.escape(currentStep) + '"]');
+          if (rs) rs.classList.add("active");
+        }
+
+        document.querySelectorAll(".svg-node.reading").forEach((g) => g.classList.remove("reading"));
+        const svgN = document.querySelector('.svg-node[data-node-id="' + CSS.escape(currentFile) + '"]');
+        if (svgN) svgN.classList.add("reading");
+      }
+
+      function focusFile(filePath) {
+        selectedNodeId = filePath;
+        const owner = (story.steps || []).find((s) => (s.files || []).includes(filePath));
+        const prevStep = activeStep;
+        if (owner) activeStep = owner.index;
+        const wasCollapsed = collapsedFiles.has(filePath);
+        collapsedFiles.delete(filePath);
+        outlineDrawerOpen = false;
+        syncOutlineVisibility();
+        syncHashFromState();
+        if (layoutMode === "map" && owner) {
+          layoutMode = "split";
+          applyLayoutMode();
+        }
+        // If active diff search is hiding the target file, clear the search filter so focus always lands
+        let existingTarget = document.querySelector('.file-block[data-file-path="' + CSS.escape(filePath) + '"]');
+        if (!existingTarget && owner && diffSearchQuery.trim()) {
+          diffSearchQuery = "";
+          const searchInput = document.getElementById("diff-search-input");
+          if (searchInput) searchInput.value = "";
+        }
+        // Incremental update when all steps are already mounted in `#code-scroll`
+        if (existingTarget && (stepScope === "all" || prevStep === activeStep)) {
+          renderOutline();
+          renderGraph();
+          renderNodeInspector();
+          if (wasCollapsed) refreshSingleFileBlock(filePath);
+          document.querySelectorAll(".file-block.focused").forEach((elB) => elB.classList.remove("focused"));
+          existingTarget.classList.add("focused");
+        } else {
+          renderAll();
+        }
+        scrollSpyLockUntil = performance.now() + 500;
+        const target = document.querySelector('[data-file-path="' + CSS.escape(filePath) + '"]');
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function renderAll() {
+        syncStepDoneFromFiles();
+        renderChrome();
+        renderHighRiskStrip();
+        renderRiskDrawer();
+        renderOutline();
+        renderGraph();
+        renderNodeInspector();
+        renderCodePane();
+      }
+
+      /* ==================== Export Clean Resolved SVG / 2x PNG ==================== */
+      function buildStandaloneSvgString() {
+        const srcSvg = document.getElementById("impact-svg");
+        const clone = srcSvg.cloneNode(true);
+        const vp = clone.querySelector("#svg-viewport");
+        if (vp) vp.setAttribute("transform", "translate(16,16) scale(1)");
+
+        const w = Math.ceil(naturalW + 32);
+        const h = Math.ceil(naturalH + 32);
+        clone.setAttribute("width", String(w));
+        clone.setAttribute("height", String(h));
+        clone.setAttribute("viewBox", "0 0 " + w + " " + h);
+
+        const cs = getComputedStyle(document.documentElement);
+        const bgVal = cs.getPropertyValue("--bg").trim() || "#0a0a0b";
+        clone.insertBefore(svgEl("rect", { width: w, height: h, fill: bgVal }), clone.firstChild);
+
+        let xml = new XMLSerializer().serializeToString(clone);
+        xml = xml.replace(/var\((--[a-zA-Z0-9-]+)\)/g, (_, name) => {
+          const resolved = (cs.getPropertyValue(name).trim() || "#888888")
+            .replace(/"/g, "'")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+          return resolved;
+        });
+        return { xml, width: w, height: h };
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function safeFileStem(name) {
+        return String(name || "diffstory")
+          .replace(/[^A-Za-z0-9._-]+/g, "-")
+          .replace(/^-+|-+$/g, "") || "diffstory";
+      }
+
+      function exportSvg() {
+        const { xml } = buildStandaloneSvgString();
+        downloadBlob(new Blob([xml], { type: "image/svg+xml;charset=utf-8" }), safeFileStem(story.repo_name) + "-impact.svg");
+      }
+
+      function exportPng() {
+        const { xml, width, height } = buildStandaloneSvgString();
+        const img = new Image();
+        const url = URL.createObjectURL(new Blob([xml], { type: "image/svg+xml;charset=utf-8" }));
+        img.onerror = () => URL.revokeObjectURL(url);
+        img.onload = () => {
+          const dpr = Math.min(2, 14000 / Math.max(width, height, 1));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(width * dpr));
+          canvas.height = Math.max(1, Math.round(height * dpr));
+          const ctx = canvas.getContext("2d");
+          if (ctx) {
+            ctx.scale(dpr, dpr);
+            ctx.drawImage(img, 0, 0);
+          }
+          URL.revokeObjectURL(url);
+          canvas.toBlob((pngBlob) => {
+            if (pngBlob) downloadBlob(pngBlob, safeFileStem(story.repo_name) + "-impact.png");
+          }, "image/png");
+        };
+        img.src = url;
+      }
+
+      function resetAllReviewProgress() {
+        viewedFiles.clear();
+        doneSteps.clear();
+        collapsedFiles.clear();
+        saveProgress();
+        renderAll();
+      }
+
+      function toggleFoldAllFiles() {
+        const allFiles = (story.steps || []).flatMap((st) => st.files || []);
+        const allFolded = allFiles.length > 0 && allFiles.every((f) => collapsedFiles.has(f));
+        if (allFolded) allFiles.forEach((f) => collapsedFiles.delete(f));
+        else allFiles.forEach((f) => collapsedFiles.add(f));
+        renderChrome();
+        renderCodePane();
+      }
+
+      function copyPrMarkdown() {
+        const md = story.pr_markdown || "";
+        const btn = document.getElementById("copy-md-btn");
+        copyToClipboard(md, btn, I18N.copiedPrMd, I18N.copyPrMd);
+      }
+
+      /* ==================== Command Palette (Cmd+K / Ctrl+K) ==================== */
+      function buildCommandCatalog() {
+        const entries = [];
+        ((story.graph && story.graph.nodes) || []).forEach((n) => {
+          entries.push({
+            title: n.file_path,
+            tag: n.is_in_diff ? I18N.tagFile + " +" + n.additions + "/-" + n.deletions : I18N.tagExt,
+            run: () => focusFile(n.id),
+          });
+          (n.symbol_changes || []).forEach((sc) => {
+            entries.push({
+              title: sc.qualified_name + "  (" + n.label + ")",
+              tag: sc.is_breaking ? I18N.tagBreaking : I18N.tagSymbol,
+              run: () => focusFile(n.id),
+            });
+          });
+        });
+        (story.risks || []).forEach((r) => {
+          entries.push({ title: r.title, tag: localizeSeverity(r.severity), run: () => focusFile(r.file_path) });
+        });
+        entries.push({ title: I18N.cmdOpenNotes, tag: I18N.tagCmd, run: () => toggleNotesModal(true) });
+        entries.push({ title: I18N.cmdToggleFoldAll, tag: I18N.tagCmd, run: toggleFoldAllFiles });
+        entries.push({ title: I18N.cmdResetProgress, tag: I18N.tagCmd, run: resetAllReviewProgress });
+        entries.push({ title: I18N.cmdCopyMd, tag: I18N.tagCmd, run: copyPrMarkdown });
+        entries.push({ title: I18N.cmdToggleDiff, tag: I18N.tagCmd, run: () => { diffMode = diffMode === "unified" ? "split" : "unified"; savePrefs(); renderAll(); } });
+        entries.push({ title: I18N.cmdToggleWrap, tag: I18N.tagCmd, run: () => { wrapCode = !wrapCode; savePrefs(); renderAll(); } });
+        entries.push({ title: I18N.cmdToggleTheme, tag: I18N.tagCmd, run: toggleTheme });
+        entries.push({ title: I18N.cmdToggleRisks, tag: I18N.tagCmd, run: () => { riskDrawerOpen = !riskDrawerOpen; renderHighRiskStrip(); renderRiskDrawer(); } });
+        entries.push({ title: I18N.cmdFitGraph, tag: I18N.tagCmd, run: () => { selectedNodeId = null; fitCanvas(); renderAll(); } });
+        entries.push({ title: I18N.cmdExportSvg, tag: I18N.tagCmd, run: exportSvg });
+        entries.push({ title: I18N.cmdExportPng, tag: I18N.tagCmd, run: exportPng });
+        return entries;
+      }
+
+      const catalog = buildCommandCatalog();
+
+      function renderCmdkList() {
+        const q = (document.getElementById("cmdk-input").value || "").trim().toLowerCase();
+        cmdkItems = catalog
+          .filter((it) => {
+            if (!q) return true;
+            const plain = stripInlineTicks(it.title).toLowerCase();
+            return plain.includes(q) || it.title.toLowerCase().includes(q) || it.tag.toLowerCase().includes(q);
+          })
+          .slice(0, 18);
+        cmdkIndex = Math.min(cmdkIndex, Math.max(0, cmdkItems.length - 1));
+
+        const list = document.getElementById("cmdk-list");
+        while (list.firstChild) list.removeChild(list.firstChild);
+        let activeBtn = null;
+        cmdkItems.forEach((it, idx) => {
+          const btn = el("button", "cmdk-item" + (idx === cmdkIndex ? " active" : ""));
+          btn.type = "button";
+          const left = el("span", "cmdk-item-left");
+          const titleSpan = el("span", "cmdk-item-title");
+          appendRichText(titleSpan, it.title);
+          left.appendChild(titleSpan);
+          btn.appendChild(left);
+          btn.appendChild(el("span", "cmdk-item-tag", it.tag));
+          btn.addEventListener("click", () => { closeCmdk(); it.run(); });
+          list.appendChild(btn);
+          if (idx === cmdkIndex) activeBtn = btn;
+        });
+        if (activeBtn) activeBtn.scrollIntoView({ block: "nearest" });
+      }
+
+      function openCmdk() {
+        closeAllModals("cmdk");
+        cmdkOpen = true;
+        cmdkIndex = 0;
+        document.getElementById("cmdk-backdrop").classList.add("open");
+        const inp = document.getElementById("cmdk-input");
+        inp.value = "";
+        renderCmdkList();
+        inp.focus();
+      }
+
+      function closeCmdk() {
+        cmdkOpen = false;
+        document.getElementById("cmdk-backdrop").classList.remove("open");
+      }
+
+      /* ==================== Canvas Pan/Zoom & Split Pane Resizer ==================== */
+      const stage = document.getElementById("graph-stage");
+      let draggingCanvas = false;
+      let dStartX = 0;
+      let dStartY = 0;
+      let dragDownX = 0;
+      let dragDownY = 0;
+
+      stage.addEventListener("mousedown", (e) => {
+        if (e.target && e.target.closest && (e.target.closest(".svg-node") || e.target.closest(".canvas-dock") || e.target.closest(".minimap-box"))) return;
+        draggingCanvas = true;
+        dStartX = e.clientX - panX;
+        dStartY = e.clientY - panY;
+        dragDownX = e.clientX;
+        dragDownY = e.clientY;
+        stage.classList.add("dragging");
+      });
+      // Cursor-anchored wheel zoom (Figma / React Flow physics)
+      stage.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const rect = stage.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const canvasX = (mx - panX) / scale;
+        const canvasY = (my - panY) / scale;
+        const nextScale = Math.min(2.2, Math.max(0.4, scale * (e.deltaY < 0 ? 1.09 : 0.92)));
+        panX = mx - canvasX * nextScale;
+        panY = my - canvasY * nextScale;
+        scale = nextScale;
+        applyCanvasTransform();
+      }, { passive: false });
+
+      // Click-to-pan on interactive Minimap
+      document.getElementById("minimap-box").addEventListener("click", (e) => {
+        const boxRect = e.currentTarget.getBoundingClientRect();
+        const stageRect = stage.getBoundingClientRect();
+        const targetCanvasX = (e.clientX - boxRect.left - 4) / Math.max(0.01, minimapScale);
+        const targetCanvasY = (e.clientY - boxRect.top - 4) / Math.max(0.01, minimapScale);
+        panX = stageRect.width / 2 - targetCanvasX * scale;
+        panY = stageRect.height / 2 - targetCanvasY * scale;
+        applyCanvasTransform();
+      });
+
+      const resizer = document.getElementById("split-resizer");
+      const mapPane = document.getElementById("pane-map");
+      let resizing = false;
+
+      resizer.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        resizing = true;
+        resizer.classList.add("active");
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (draggingCanvas) {
+          panX = e.clientX - dStartX;
+          panY = e.clientY - dStartY;
+          applyCanvasTransform();
+        } else if (resizing) {
+          const wb = document.getElementById("workbench").getBoundingClientRect();
+          const rail = document.getElementById("outline-rail");
+          const railW = rail.offsetWidth || 0;
+          const newMapW = Math.min(wb.width - railW - 340, Math.max(260, e.clientX - wb.left - railW));
+          mapPane.style.width = newMapW + "px";
+        }
+      });
+
+      window.addEventListener("mouseup", (e) => {
+        if (draggingCanvas) {
+          draggingCanvas = false;
+          stage.classList.remove("dragging");
+          const moved = Math.hypot(e.clientX - dragDownX, e.clientY - dragDownY);
+          if (moved < 4 && selectedNodeId) {
+            selectedNodeId = null;
+            syncHashFromState();
+            renderOutline();
+            renderGraph();
+            renderNodeInspector();
+            document.querySelectorAll(".file-block.focused").forEach((elB) => elB.classList.remove("focused"));
+          }
+        }
+        if (resizing) { resizing = false; resizer.classList.remove("active"); savePrefs(); fitCanvas(); }
+      });
+
+      document.getElementById("zoom-in").addEventListener("click", () => { scale = Math.min(2.2, scale * 1.15); applyCanvasTransform(); });
+      document.getElementById("zoom-out").addEventListener("click", () => { scale = Math.max(0.4, scale / 1.15); applyCanvasTransform(); });
+      document.getElementById("zoom-pct").addEventListener("click", () => { selectedNodeId = null; fitCanvas(); renderAll(); });
+      document.getElementById("zoom-fit").addEventListener("click", () => { selectedNodeId = null; fitCanvas(); renderAll(); });
+      document.getElementById("export-svg-btn").addEventListener("click", exportSvg);
+      document.getElementById("export-png-btn").addEventListener("click", exportPng);
+      document.getElementById("copy-md-btn").addEventListener("click", copyPrMarkdown);
+      document.getElementById("wrap-btn").addEventListener("click", () => { wrapCode = !wrapCode; savePrefs(); renderAll(); });
+      document.getElementById("rail-toggle-btn").addEventListener("click", toggleOutlineSidebar);
+      document.getElementById("rail-backdrop").addEventListener("click", () => {
+        outlineDrawerOpen = false;
+        syncOutlineVisibility();
+      });
+      document.getElementById("fold-all-btn").addEventListener("click", toggleFoldAllFiles);
+      document.getElementById("reset-progress-btn").addEventListener("click", resetAllReviewProgress);
+      let diffSearchTimer = 0;
+      const diffSearchEl = document.getElementById("diff-search-input");
+      diffSearchEl.addEventListener("input", (e) => {
+        diffSearchQuery = e.target.value || "";
+        clearTimeout(diffSearchTimer);
+        diffSearchTimer = setTimeout(() => {
+          renderCodePane();
+          refreshSearchNavigation(true);
+        }, 110);
+      });
+      diffSearchEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          stepSearchMatch(e.shiftKey ? -1 : 1);
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          clearTimeout(diffSearchTimer);
+          if (diffSearchQuery) {
+            diffSearchQuery = "";
+            diffSearchEl.value = "";
+            renderCodePane();
+          }
+          diffSearchEl.blur();
+        }
+      });
+      document.getElementById("diff-search-prev").addEventListener("click", () => stepSearchMatch(-1));
+      document.getElementById("diff-search-next").addEventListener("click", () => stepSearchMatch(1));
+      document.getElementById("diff-search-clear").addEventListener("click", () => {
+        clearTimeout(diffSearchTimer);
+        diffSearchQuery = "";
+        diffSearchEl.value = "";
+        renderCodePane();
+        diffSearchEl.focus();
+      });
+      document.getElementById("code-scroll").addEventListener("scroll", () => {
+        if (!scrollSpyRaf) scrollSpyRaf = requestAnimationFrame(updateScrollSpy);
+      }, { passive: true });
+      document.getElementById("theme-btn").addEventListener("click", toggleTheme);
+      document.getElementById("notes-btn").addEventListener("click", () => toggleNotesModal());
+      document.getElementById("notes-backdrop").addEventListener("click", (e) => { if (e.target.id === "notes-backdrop") toggleNotesModal(false); });
+      document.getElementById("clear-notes-btn").addEventListener("click", () => {
+        reviewNotes = [];
+        saveNotes();
+        renderNotesModal();
+        renderChrome();
+        renderGraph();
+        document.querySelectorAll(".file-notes-list").forEach((elL) => { while (elL.firstChild) elL.removeChild(elL.firstChild); });
+      });
+      document.getElementById("copy-notes-btn").addEventListener("click", () => {
+        const md = buildReviewNotesMarkdown();
+        if (md) copyToClipboard(md, document.getElementById("copy-notes-btn"), I18N.copiedNotesBtn, I18N.copyNotesBtn);
+      });
+      document.getElementById("help-btn").addEventListener("click", () => toggleHelp());
+      document.getElementById("help-backdrop").addEventListener("click", (e) => { if (e.target.id === "help-backdrop") toggleHelp(false); });
+      document.getElementById("cmdk-btn").addEventListener("click", openCmdk);
+      document.getElementById("cmdk-backdrop").addEventListener("click", (e) => { if (e.target.id === "cmdk-backdrop") closeCmdk(); });
+      document.getElementById("cmdk-input").addEventListener("input", () => { cmdkIndex = 0; renderCmdkList(); });
+
+      window.addEventListener("resize", () => {
+        syncOutlineVisibility();
+        clampMapPaneWidth();
+        if (layoutMode !== "code") fitCanvas();
+      });
+
+      window.addEventListener("hashchange", () => {
+        if (restoreStateFromHash()) {
+          applyLayoutMode();
+          renderAll();
+          scrollToRestoredHashTarget();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          if (cmdkOpen) closeCmdk();
+          else openCmdk();
+          return;
+        }
+        if (notesOpen) {
+          if (e.key === "Escape") { e.preventDefault(); toggleNotesModal(false); }
+          return;
+        }
+        if (helpOpen) {
+          if (e.key === "Escape" || e.key === "?") { e.preventDefault(); toggleHelp(false); }
+          return;
+        }
+        if (cmdkOpen) {
+          if (e.key === "Escape") { closeCmdk(); return; }
+          if (e.key === "ArrowDown") { e.preventDefault(); cmdkIndex = Math.min(cmdkItems.length - 1, cmdkIndex + 1); renderCmdkList(); return; }
+          if (e.key === "ArrowUp") { e.preventDefault(); cmdkIndex = Math.max(0, cmdkIndex - 1); renderCmdkList(); return; }
+          if (e.key === "Enter" && cmdkItems[cmdkIndex]) { e.preventDefault(); const fn = cmdkItems[cmdkIndex].run; closeCmdk(); fn(); return; }
+          return;
+        }
+
+        const tag = e.target && e.target.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+        // Never hijack browser/OS shortcuts like Cmd/Ctrl+F, Cmd/Ctrl+R, Cmd/Ctrl+S, Cmd/Ctrl+T, Cmd/Ctrl+W
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const steps = story.steps || [];
+
+        if (e.key === "?") {
+          e.preventDefault();
+          toggleHelp(true);
+        } else if (e.key === "[") {
+          e.preventDefault();
+          toggleOutlineSidebar();
+        } else if (e.shiftKey && e.key.toLowerCase() === "f") {
+          e.preventDefault();
+          const inp = document.getElementById("diff-search-input");
+          if (inp) { inp.focus(); inp.select(); }
+        } else if (e.key === "/") {
+          e.preventDefault();
+          openCmdk();
+        } else if ((e.key === "j" || e.key === "ArrowRight") && steps.length) {
+          const idx = steps.findIndex((s) => s.index === activeStep);
+          activeStep = steps[(idx + 1) % steps.length].index;
+          selectedNodeId = null;
+          syncHashFromState();
+          renderAll();
+          scrollSpyLockUntil = performance.now() + 500;
+          const sec = document.querySelector('[data-step-section="' + activeStep + '"]');
+          if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if ((e.key === "k" || e.key === "ArrowLeft") && steps.length) {
+          const idx = steps.findIndex((s) => s.index === activeStep);
+          activeStep = steps[(idx - 1 + steps.length) % steps.length].index;
+          selectedNodeId = null;
+          syncHashFromState();
+          renderAll();
+          scrollSpyLockUntil = performance.now() + 500;
+          const sec = document.querySelector('[data-step-section="' + activeStep + '"]');
+          if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (e.key === "s") {
+          diffMode = diffMode === "unified" ? "split" : "unified";
+          savePrefs();
+          renderAll();
+        } else if (e.key === "w") {
+          wrapCode = !wrapCode;
+          savePrefs();
+          renderAll();
+        } else if (e.key === "r") {
+          riskDrawerOpen = !riskDrawerOpen;
+          renderHighRiskStrip();
+          renderRiskDrawer();
+        } else if (e.key === "t") {
+          toggleTheme();
+        } else if (e.key === "f") {
+          selectedNodeId = null;
+          fitCanvas();
+          renderAll();
+        } else if (e.key === "Escape") {
+          selectedNodeId = null;
+          riskDrawerOpen = false;
+          syncHashFromState();
+          renderAll();
+        }
+      });
+
+      const hadHashTarget = restoreStateFromHash();
+      syncOutlineVisibility();
+      applyLayoutMode();
+      clampMapPaneWidth();
+      renderAll();
+      if (hadHashTarget) setTimeout(scrollToRestoredHashTarget, 60);
+    })();
+  </script>
+</body>
+</html>
