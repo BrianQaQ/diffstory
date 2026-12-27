@@ -3,12 +3,15 @@
 # DiffStory
 
 [![CI](https://github.com/BrianQaQ/diffstory/actions/workflows/ci.yml/badge.svg)](https://github.com/BrianQaQ/diffstory/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/demo-在线交互体验-30a46c.svg)](https://brianqaq.github.io/diffstory/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-green.svg)](./LICENSE)
-[![Offline First](https://img.shields.io/badge/offline-100%25%20本地离线-18181b.svg)](#核心特性)
+[![MCP Ready](https://img.shields.io/badge/MCP-diffstory%20mcp-a78bfa.svg)](#ai-编程助手-mcp-server)
 
 **别再按字母顺序硬啃 AI 写的 30 个文件 PR 了。**  
-DiffStory 将任意 Git Diff 或 Pull Request 转化为**零幻觉的交互式变更影响图 + 分步阅读故事**，以确定性 AST 静态分析打底，可选接入受事实校验约束的 LLM 导览。
+DiffStory 将任意 Git Diff 或 Pull Request 转化为**零幻觉的交互式变更影响图 + 分步阅读故事**，内置确定性 AST 静态分析、零命令本地 GUI（`diffstory ui` + 自动热监听 + 模块聚类图），以及面向 AI 编程助手的标准 **MCP Server**（`diffstory mcp`）。
+
+> **[立即打开在线交互式 Demo →](https://brianqaq.github.io/diffstory/)** *（零安装，直接在浏览器里拖拽影响图、切换「仅看高危」、对比分栏 Diff 并查看未修改调用方）*
 
 <p align="center">
   <picture>
@@ -36,17 +39,19 @@ DiffStory 将任意 Git Diff 或 Pull Request 转化为**零幻觉的交互式�
 ## 快速开始
 
 ```bash
-# 本地安装（零编译依赖）
-pip install -e .
+# 从 PyPI 安装（零编译依赖）
+pip install diffstory
+# 或从 GitHub 最新版安装
+pip install "git+https://github.com/BrianQaQ/diffstory.git"
 
 # 可选：启用原生 tree-sitter 语法包
-pip install -e ".[treesitter]"
+pip install "diffstory[treesitter]"
 ```
 
 在任意 Git 仓库中运行：
 
 ```bash
-# 0. 启动零命令本地 GUI 工作台（浏览器内点选切换仓库、分支、提交、PR 与设置）
+# 0. 启动零命令本地 GUI 工作台（支持可视化选仓库/分支/PR、保存自动热监听与大 PR 模块聚类）
 diffstory ui --lang zh
 
 # 1. 默认纯静态离线模式生成单文件 HTML 并打开浏览器
@@ -66,6 +71,32 @@ diffstory main..HEAD --lang zh --format html -o diffstory-report.html \
 # 5. 显式启用本地 Ollama（隐私可控）或 OpenAI 兼容端点增强自然语言导览
 diffstory --llm --provider ollama --model qwen2.5-coder:14b --lang zh
 ```
+
+---
+
+## AI 编程助手 MCP Server
+
+让 **Claude Code**、**Cursor**、**Windsurf** 或 **Antigravity** 在提交 PR 前自动调用 DiffStory 做静态 AST 护栏自检——提前抓出破坏性签名变更、漏改的外部调用方、被删改的 API 路由、破坏性 SQL 迁移、无默认值环境变量与缺失单测：
+
+```bash
+# Claude Code 一行接入
+claude mcp add diffstory -- diffstory mcp
+```
+
+或在 Cursor / Windsurf / Antigravity 的 `mcp.json` 中添加：
+
+```json
+{
+  "mcpServers": {
+    "diffstory": {
+      "command": "diffstory",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+内置 4 个 MCP 工具：`diffstory_analyze_diff`、`diffstory_check_risks`、`diffstory_get_impact_graph`、`diffstory_generate_report`。
 
 ---
 

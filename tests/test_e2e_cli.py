@@ -252,3 +252,36 @@ def test_cli_ui_subcommand_and_flag_dispatch(
     res2 = runner.invoke(app, ["--ui", "--repo", str(repo.root)])
     assert res2.exit_code == 0, res2.output
     assert calls[-1]["open_browser"] is True
+
+
+def test_cli_mcp_subcommand_and_flag_dispatch(
+    make_git_repo: Callable[[str], TempGitRepo],
+    monkeypatch: object,
+) -> None:
+    """Verify `diffstory mcp`, `diffstory --mcp`, and `main_mcp()` dispatch to `serve_mcp_stdio`."""
+    import pytest
+
+    from diffstory.cli import main_mcp
+
+    assert isinstance(monkeypatch, pytest.MonkeyPatch)
+    repo = make_git_repo("cli-mcp-repo")
+    repo.write("a.py", "x = 1\n")
+    repo.commit_all("init")
+
+    invocations: list[str] = []
+
+    def fake_mcp() -> None:
+        invocations.append("mcp")
+
+    monkeypatch.setattr("diffstory.cli.serve_mcp_stdio", fake_mcp)
+
+    res1 = runner.invoke(app, ["mcp", "--repo", str(repo.root)])
+    assert res1.exit_code == 0, res1.output
+    assert len(invocations) == 1
+
+    res2 = runner.invoke(app, ["--mcp", "--repo", str(repo.root)])
+    assert res2.exit_code == 0, res2.output
+    assert len(invocations) == 2
+
+    main_mcp()
+    assert len(invocations) == 3

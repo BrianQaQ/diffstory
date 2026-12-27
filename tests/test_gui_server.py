@@ -206,3 +206,45 @@ def test_live_workbench_http_server_security_analyze_export_and_save_config(
     written_yaml = yaml.safe_load(written_text)
     assert written_yaml["lang"] == "zh"
     assert written_yaml["ignore_patterns"] == ["*.snap"]
+
+
+def test_watch_signature_endpoint_tracks_dirty_file_saves_and_commits(
+    make_git_repo: Callable[[str], TempGitRepo],
+    tmp_path: Path,
+) -> None:
+    """Verify `GET /api/watch-signature` requires auth and changes on dirty-file saves & commits."""
+    repo = make_git_repo("gui-watch-repo")
+    repo.write("src/app.py", "def hello() -> str:\n    return 'v1'\n")
+    repo.commit_all("init")
+
+    state = WorkbenchState(repo.root, lang="en", state_dir=tmp_path / "watch_state")
+    auth_headers = {"X-DiffStory-Token": state.token, "Origin": "http://127.0.0.1:8765"}
+
+    # Missing token -> 403
+    st_unauth, _, _ = _dispatch_http(state, "GET", "/api/watch-signature")
+    assert st_unauth == 403
+
+    st1, body1, _ = _dispatch_http(state, "GET", "/api/watch-signature", headers=auth_headers)
+    assert st1 == 200
+    sig1 = json.loads(body1)["signature"]
+
+    # First working-tree edit changes signature
+    repo.write("src/app.py", "def hello() -> str:\n    return 'v2-dirty'\n")
+    st2, body2, _ = _dispatch_http(state, "GET", "/api/watch-signature", headers=auth_headers)
+    assert st2 == 200
+    sig2 = json.loads(body2)["signature"]
+    assert sig2 != sig1
+
+    # Second edit to the ALREADY-DIRTY file (same `git status --porcelain`) MUST still change signature!
+    repo.write("src/app.py", "def hello() -> str:\n    return 'v3-dirty-longer-payload'\n")
+    st3, body3, _ = _dispatch_http(state, "GET", "/api/watch-signature", headers=auth_headers)
+    assert st3 == 200
+    sig3 = json.loads(body3)["signature"]
+    assert sig3 != sig2
+
+    # Committing changes HEAD OID -> changes signature again
+    repo.commit_all("feat: update hello")
+    st4, body4, _ = _dispatch_http(state, "GET", "/api/watch-signature", headers=auth_headers)
+    assert st4 == 200
+    sig4 = json.loads(body4)["signature"]
+    assert sig4 != sig3

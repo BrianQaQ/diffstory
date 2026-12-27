@@ -238,17 +238,32 @@ def test_html_renderer_escapes_script_breakout_and_has_no_external_cdn() -> None
     ):
         assert marker in html_out
 
+    # v0.3.0 Live Auto-Watch, Large-PR Module Clustering, and Outage Risk highlighting
+    for marker in (
+        "autowatch-btn",
+        "map-cluster-btn",
+        "function moduleBucketOf(",
+        "function buildClusteredView(",
+        "function toggleAutoWatch(",
+        "function pollAutoWatchOnce(",
+        "cmdToggleCluster",
+        "API route contract changed",
+        "Destructive DROP DDL",
+    ):
+        assert marker in html_out
+
     zh_story = _malicious_story()
     zh_story.lang = "zh"
     assert '<html lang="zh-CN"' in render_html(zh_story)
 
 
-def test_github_action_manifest_is_valid_yaml() -> None:
+def test_github_action_and_release_workflows_are_valid_yaml() -> None:
     from pathlib import Path
 
     import yaml
 
-    action_path = Path(__file__).resolve().parent.parent / "action.yml"
+    repo_root = Path(__file__).resolve().parent.parent
+    action_path = repo_root / "action.yml"
     assert action_path.is_file()
     data = yaml.safe_load(action_path.read_text(encoding="utf-8"))
     assert data["runs"]["using"] == "composite"
@@ -259,6 +274,42 @@ def test_github_action_manifest_is_valid_yaml() -> None:
     assert "--also-markdown" in raw_action
     assert "git cat-file -e" in raw_action
     assert "62000" in raw_action
+
+    pypi_wf = yaml.safe_load((repo_root / ".github/workflows/publish-pypi.yml").read_text(encoding="utf-8"))
+    assert pypi_wf["jobs"]["pypi-publish"]["permissions"]["id-token"] == "write"
+    assert pypi_wf["jobs"]["pypi-publish"]["environment"]["name"] == "pypi"
+
+    pages_wf = yaml.safe_load((repo_root / ".github/workflows/pages.yml").read_text(encoding="utf-8"))
+    assert pages_wf["permissions"]["pages"] == "write"
+    assert pages_wf["permissions"]["id-token"] == "write"
+
+
+def test_public_live_demo_has_no_host_path_leak_or_xss(tmp_path: object) -> None:
+    """Ensure published GitHub Pages `docs/index.html` is sanitized, offline-safe, and valid JS."""
+    import re
+    import shutil
+    import subprocess
+    from pathlib import Path
+
+    assert isinstance(tmp_path, Path)
+    demo_html_path = Path(__file__).resolve().parent.parent / "docs" / "index.html"
+    assert demo_html_path.is_file()
+    demo_html = demo_html_path.read_text(encoding="utf-8")
+    assert "/Users/" not in demo_html
+    assert "innerHTML" not in demo_html
+    assert "https://cdn" not in demo_html
+    assert '"gui_context"' not in demo_html
+    assert "diffstory-live-demo" in demo_html
+    assert "LegacyMcpBridge.java" in demo_html
+
+    node_bin = shutil.which("node")
+    if node_bin:
+        scripts = re.findall(r"<script>(.*?)</script>", demo_html, re.S)
+        assert scripts
+        js_file = tmp_path / "demo_inline.js"
+        js_file.write_text(scripts[-1], encoding="utf-8")
+        proc = subprocess.run([node_bin, "--check", str(js_file)], capture_output=True, text=True, check=False)
+        assert proc.returncode == 0, f"docs/index.html JS syntax error: {proc.stderr}"
 
 
 def test_mermaid_and_markdown_table_sanitization() -> None:

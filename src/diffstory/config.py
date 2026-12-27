@@ -19,6 +19,9 @@ class RiskRulesConfig(BaseModel):
     high_blast_radius_threshold: int = 4
     large_change_lines_threshold: int = 300
     warn_sensitive_patterns: bool = True
+    warn_api_routes: bool = True
+    warn_env_vars: bool = True
+    warn_destructive_migrations: bool = True
 
 
 class LlmConfig(BaseModel):

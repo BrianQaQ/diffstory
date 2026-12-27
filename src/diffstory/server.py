@@ -6,6 +6,7 @@ developers can switch repos, branches, commits, PRs, and visual settings entirel
 
 from __future__ import annotations
 
+import hashlib
 import json
 import secrets
 import subprocess
@@ -79,6 +80,36 @@ def _public_config_dict(cfg: DiffStoryConfig) -> dict[str, Any]:
             "has_api_key": bool(cfg.llm.api_key),
         },
     }
+
+
+def _compute_watch_signature(repo_path: Path) -> str:
+    """Compute a fast fingerprint of HEAD + index + working-tree file mtimes for Auto-Watch."""
+    git = GitRunner(repo_path)
+    head_oid = git._resolve_oid("HEAD") or "unborn"
+    status_proc = git._run(["status", "--porcelain=v1"], check=False)
+    status_txt = status_proc.stdout if status_proc.returncode == 0 else ""
+
+    h = hashlib.sha1()
+    h.update(head_oid.encode("utf-8"))
+    h.update(b"\n")
+    h.update(status_txt.encode("utf-8"))
+
+    # Include mtime_ns + size of dirty/untracked files so saving an already-dirty file triggers refresh
+    for line in status_txt.splitlines()[:120]:
+        if len(line) < 4:
+            continue
+        rel = line[3:].strip()
+        if " -> " in rel:
+            rel = rel.split(" -> ", 1)[1].strip()
+        rel = rel.strip('"')
+        safe_p = git._safe_worktree_path(rel)
+        if safe_p is not None:
+            try:
+                st = safe_p.stat()
+                h.update(f"{rel}:{st.st_mtime_ns}:{st.st_size}\n".encode())
+            except OSError:
+                pass
+    return h.hexdigest()
 
 
 def _inspect_repo_info(repo_path: Path, state_dir: Path) -> dict[str, Any]:
@@ -343,6 +374,17 @@ class _WorkbenchHandler(BaseHTTPRequestHandler):
             raw_path = (qs.get("path") or [""])[0].strip() or None
             fallback = state.current_repo.parent if state.current_repo else state.initial_dir
             self._send_json(HTTPStatus.OK, _list_directory_entries(raw_path, fallback))
+            return
+
+        if route == "/api/watch-signature":
+            raw_repo = (qs.get("repo") or [""])[0].strip()
+            target = Path(raw_repo).expanduser() if raw_repo else (state.current_repo or state.initial_dir)
+            try:
+                sig = _compute_watch_signature(target)
+            except GitError as exc:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+                return
+            self._send_json(HTTPStatus.OK, {"signature": sig})
             return
 
         self._send_json(HTTPStatus.NOT_FOUND, {"error": "Unknown endpoint."})

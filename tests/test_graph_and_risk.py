@@ -571,3 +571,107 @@ def test_test_stem_language_isolation_step_symbol_counts_and_active_only_totals(
     # Active additions must exclude the 120-line collapsed package-lock.json
     assert story.stats["additions"] < 50
     assert story.stats["total_additions"] >= 120
+
+
+def test_production_outage_risk_radar_routes_migrations_and_env_vars(
+    make_git_repo: Callable[[str], TempGitRepo],
+) -> None:
+    """Verify v0.3.0 Risk Radar catches API route removals, destructive SQL DDL, and required env vars cleanly."""
+    repo = make_git_repo("outage-radar-repo")
+    repo.write(
+        "src/routes.py",
+        """class App:
+    def get(self, path: str):
+        return lambda fn: fn
+    def post(self, path: str):
+        return lambda fn: fn
+
+app = App()
+
+@app.get("/api/v1/orders")
+def list_orders() -> list[str]:
+    return []
+""",
+    )
+    repo.write(
+        "src/config.ts",
+        "export const fallback = process.env.EXISTING_KEY;\n",
+    )
+    repo.commit_all("init")
+
+    repo.checkout_new("feat/outage-checks")
+    # 1. Remove `/api/v1/orders` (HIGH) and add `/api/v2/orders` (should NOT alert) + add hard `os.environ["STRIPE_KEY"]` (MEDIUM)
+    repo.write(
+        "src/routes.py",
+        """import os
+
+class App:
+    def get(self, path: str):
+        return lambda fn: fn
+    def post(self, path: str):
+        return lambda fn: fn
+
+app = App()
+
+@app.get("/api/v2/orders")
+def list_orders() -> list[str]:
+    secret = os.environ["STRIPE_WEBHOOK_SECRET"]
+    return [secret]
+
+@app.post("/api/v2/orders/new")
+def create_order() -> dict[str, bool]:
+    return {"created": True}
+""",
+    )
+    # 2. Unguarded `process.env.REQUIRED_SIGNING_KEY` triggers MEDIUM; guarded `||` / `??` MUST NOT trigger
+    repo.write(
+        "src/config.ts",
+        """export const fallback = process.env.EXISTING_KEY;
+export const requiredKey = process.env.REQUIRED_SIGNING_KEY;
+export const safeOr = process.env.OPTIONAL_OR_KEY || "default";
+export const safeNullish = process.env.OPTIONAL_NULLISH_KEY ?? "default";
+""",
+    )
+    # 3. SQL migration: commented `-- DROP TABLE` skipped; real DROP COLUMN & NOT NULL without DEFAULT trigger HIGH
+    repo.write(
+        "migrations/002_alter_users.sql",
+        """-- DROP TABLE commented_out_only;
+ALTER TABLE users DROP COLUMN legacy_flag;
+ALTER TABLE users ADD COLUMN org_id BIGINT NOT NULL;
+""",
+    )
+    # 4. Safe migration with DEFAULT MUST NOT trigger
+    repo.write(
+        "migrations/003_safe_column.sql",
+        """-- Safe additive column
+ALTER TABLE users ADD COLUMN is_active BOOLEAN NOT NULL DEFAULT TRUE;
+""",
+    )
+    repo.commit_all("feat: v2 orders, required env vars, and SQL migrations")
+
+    _, story_en = run_pipeline(repo.root, diff_spec="main..HEAD", lang="en", no_llm=True)
+
+    # API route contract change: ONLY removed `/api/v1/orders`, NOT newly added `/api/v2/orders/new`
+    route_risks = [r for r in story_en.risks if r.category == RiskCategory.API_ROUTE_CHANGE]
+    assert len(route_risks) == 1
+    assert route_risks[0].severity == RiskSeverity.HIGH
+    assert route_risks[0].symbol_name == "/api/v1/orders"
+
+    # Destructive migrations: 2 HIGH alerts in `002_alter_users.sql`, 0 in `003_safe_column.sql`
+    mig_risks = [r for r in story_en.risks if r.category == RiskCategory.DESTRUCTIVE_MIGRATION]
+    assert len(mig_risks) == 2
+    assert all(r.file_path == "migrations/002_alter_users.sql" and r.severity == RiskSeverity.HIGH for r in mig_risks)
+    assert any("DROP DDL" in r.title for r in mig_risks)
+    assert any("NOT NULL" in r.title for r in mig_risks)
+
+    # Required env vars: catches STRIPE_WEBHOOK_SECRET & REQUIRED_SIGNING_KEY; ignores OPTIONAL_* and EXISTING_KEY
+    env_names = {r.symbol_name for r in story_en.risks if r.category == RiskCategory.ENV_VAR_CONTRACT}
+    assert env_names == {"STRIPE_WEBHOOK_SECRET", "REQUIRED_SIGNING_KEY"}
+
+    # Chinese localization parity for all 3 new risk categories
+    _, story_zh = run_pipeline(repo.root, diff_spec="main..HEAD", lang="zh", no_llm=True)
+    zh_titles = [r.title for r in story_zh.risks]
+    assert any("API 路由契约变更" in t for t in zh_titles)
+    assert any("破坏性数据库 DROP 变更" in t for t in zh_titles)
+    assert any("新增 NOT NULL 列但缺少 DEFAULT 默认值" in t for t in zh_titles)
+    assert any("新增必填环境变量" in t for t in zh_titles)

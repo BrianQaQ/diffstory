@@ -1598,6 +1598,7 @@
         <button id="reanalyze-btn" class="btn-ghost icon-only" type="button" style="display:none">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg>
         </button>
+        <button id="autowatch-btn" class="btn-ghost" type="button" style="display:none"></button>
         <span id="mode-tag" class="mode-tag"></span>
       </div>
 
@@ -1672,6 +1673,7 @@
             <span id="map-title"></span>
           </span>
           <div class="pane-actions">
+            <button id="map-cluster-btn" class="btn-ghost" type="button"></button>
             <button id="map-high-only-btn" class="btn-ghost" type="button" style="display:none"></button>
           </div>
         </div>
@@ -2012,6 +2014,14 @@
               openInIde: "IDE",
               openInIdeTip: "在编辑器中打开",
               reanalyzeTip: "重新分析当前改动",
+              autoWatchOff: "热监听",
+              autoWatchOn: "热监听 · 开",
+              autoWatchTip: "自动监听工作区保存与提交并实时刷新影响图",
+              clusterModulesOff: "按模块聚合",
+              clusterModulesOn: "模块聚合 · 开",
+              clusterSubSuffix: "个文件 · 点击展开",
+              tagModule: "模块",
+              cmdToggleCluster: "切换按模块聚合影响图",
               switchRepoTip: "点击切换本地仓库、分支、提交或 PR",
               reviewCompleteTitle: "全部文件已审阅完成！",
               reviewCompleteAction: "生成审查结论 →",
@@ -2227,6 +2237,14 @@
               openInIde: "IDE",
               openInIdeTip: "Open in editor",
               reanalyzeTip: "Re-analyze current diff",
+              autoWatchOff: "Auto-Watch",
+              autoWatchOn: "Watching",
+              autoWatchTip: "Automatically refresh graph & risks when files are saved or committed",
+              clusterModulesOff: "Group Modules",
+              clusterModulesOn: "Modules · ON",
+              clusterSubSuffix: "files · click to expand",
+              tagModule: "MODULE",
+              cmdToggleCluster: "Toggle module cluster grouping in Impact Graph",
               switchRepoTip: "Switch local repository, branch, commit, or PR",
               reviewCompleteTitle: "All files reviewed!",
               reviewCompleteAction: "Generate Verdict →",
@@ -2480,6 +2498,12 @@
       let wrapCode = Boolean(savedPrefs.wrapCode);
       let preferredIde = savedPrefs.ide || "vscode"; // vscode | cursor | idea | zed
       let highRiskOnly = false;
+      let clusterModules = ((story.graph && story.graph.nodes) || []).length >= 24;
+      const expandedClusters = new Set();
+      let autoWatchEnabled = false;
+      let autoWatchTimer = 0;
+      let lastWatchSig = "";
+      let isLiveAnalyzing = false;
       let stepScope = "all"; // all | focused
       let railFilter = "all"; // all | unread | risks
       let activeStep = story.steps && story.steps.length ? story.steps[0].index : null;
@@ -2641,7 +2665,7 @@
 
       // Pure-DOM textContent semantic rich-text formatter for summaries, risks & checkpoints
       const RICH_RE =
-        /`([^`]+)`|\[(HIGH|MEDIUM|LOW|INFO)\]|([A-Za-z0-9_./-]+\.[A-Za-z0-9]{1,6}:\d+)|(\+\d+)\/(-\d+)|(\+\d+)(?=\s|$|[,，)。])|(\d+\s*(?:处破坏性签名变更|处破坏性变更|breaking API change\(s\))|破坏性 API 变更|破坏性签名变更|存在动态代码执行风险|存在 Shell 命令注入面|禁用了 TLS 证书校验|疑似硬编码(?:密钥或令牌|私钥内容)|疑似 SQL 字符串拼接注入|Breaking API change|Dynamic code execution|Shell injection surface|Disabled TLS verification|Hardcoded private key|Potential SQL string interpolation|Potential hardcoded secret)|(\d+\s*(?:项风险提示|risk finding\(s\))|公开逻辑改动缺少对应单测|高影响面文件|存在原生 HTML 注入面|Modified public logic without test diff|High blast radius|Raw DOM HTML injection)|(\d+\s*(?:个核心文件|个文件|个噪音文件|处符号改动|个阅读步骤|active file\(s\)|file\(s\)|noise collapsed|AST-verified symbol change\(s\)|symbol change\(s\)|dependency-ordered review step\(s\)|review step\(s\)))|( -> )/g;
+        /`([^`]+)`|\[(HIGH|MEDIUM|LOW|INFO)\]|([A-Za-z0-9_./-]+\.[A-Za-z0-9]{1,6}:\d+)|(\+\d+)\/(-\d+)|(\+\d+)(?=\s|$|[,，)。])|(\d+\s*(?:处破坏性签名变更|处破坏性变更|breaking API change\(s\))|破坏性 API 变更|破坏性签名变更|API 路由契约变更|破坏性数据库 DROP 变更|破坏性数据库 TRUNCATE 操作|Alembic 破坏性删表或删列操作|新增 NOT NULL 列但缺少 DEFAULT 默认值|存在动态代码执行风险|存在 Shell 命令注入面|禁用了 TLS 证书校验|疑似硬编码(?:密钥或令牌|私钥内容)|疑似 SQL 字符串拼接注入|Breaking API change|API route contract changed|Destructive DROP DDL|Destructive TRUNCATE DDL|Alembic drop_table\/drop_column|NOT NULL column without DEFAULT|Dynamic code execution|Shell injection surface|Disabled TLS verification|Hardcoded private key|Potential SQL string interpolation|Potential hardcoded secret)|(\d+\s*(?:项风险提示|risk finding\(s\))|公开逻辑改动缺少对应单测|新增必填环境变量|高影响面文件|存在原生 HTML 注入面|Modified public logic without test diff|New required env var|High blast radius|Raw DOM HTML injection)|(\d+\s*(?:个核心文件|个文件|个噪音文件|处符号改动|个阅读步骤|active file\(s\)|file\(s\)|noise collapsed|AST-verified symbol change\(s\)|symbol change\(s\)|dependency-ordered review step\(s\)|review step\(s\)))|( -> )/g;
 
       function appendRichText(parent, rawText) {
         const text = String(rawText || "");
@@ -2957,6 +2981,18 @@
         reBtn.style.display = liveGui ? "inline-flex" : "none";
         reBtn.title = I18N.reanalyzeTip;
         reBtn.setAttribute("aria-label", I18N.reanalyzeTip);
+
+        const watchBtn = document.getElementById("autowatch-btn");
+        watchBtn.style.display = liveGui ? "inline-flex" : "none";
+        watchBtn.textContent = autoWatchEnabled ? "● " + I18N.autoWatchOn : I18N.autoWatchOff;
+        watchBtn.className = "btn-ghost" + (autoWatchEnabled ? " active" : "");
+        watchBtn.title = I18N.autoWatchTip;
+
+        const clusterBtn = document.getElementById("map-cluster-btn");
+        const totalGraphNodes = ((story.graph && story.graph.nodes) || []).length;
+        clusterBtn.style.display = totalGraphNodes >= 4 ? "inline-flex" : "none";
+        clusterBtn.textContent = clusterModules ? I18N.clusterModulesOn : I18N.clusterModulesOff;
+        clusterBtn.className = "btn-ghost" + (clusterModules ? " active" : "");
 
         const g = story.grounding || {};
         const backends = (g.ast_backends || []).join(", ");
@@ -3599,14 +3635,97 @@
         updateMinimapViewport();
       }
 
+      function moduleBucketOf(filePath) {
+        const parts = String(filePath || "").replace(/\\/g, "/").split("/").filter(Boolean);
+        if (parts.length >= 3) return parts[0] + "/" + parts[1];
+        if (parts.length === 2) return parts[0];
+        return "root";
+      }
+
+      const RISK_ORD = { high: 3, medium: 2, low: 1, info: 0 };
+      const EDGE_ORD = { impacts: 5, tests: 4, calls: 3, inherits: 2, imports: 1 };
+
+      function buildClusteredView(rawNodes, rawEdges) {
+        if (!clusterModules) return { nodes: rawNodes, edges: rawEdges };
+        const byMod = new Map();
+        rawNodes.forEach((n) => {
+          const key = (n.is_in_diff ? "" : "ext:") + moduleBucketOf(n.file_path);
+          if (!byMod.has(key)) byMod.set(key, []);
+          byMod.get(key).push(n);
+        });
+
+        const nodeToViewId = new Map();
+        const outNodes = [];
+        byMod.forEach((members, key) => {
+          if (members.length < 2 || expandedClusters.has(key)) {
+            members.forEach((m) => {
+              nodeToViewId.set(m.id, m.id);
+              outNodes.push(m);
+            });
+            return;
+          }
+          const cid = "__cluster__:" + key;
+          const displayMod = key.replace(/^ext:/, "");
+          let add = 0;
+          let del = 0;
+          let topRisk = null;
+          let anyInDiff = false;
+          let allTest = true;
+          let allConfig = true;
+          members.forEach((m) => {
+            nodeToViewId.set(m.id, cid);
+            if (m.is_in_diff) {
+              anyInDiff = true;
+              add += m.additions || 0;
+              del += m.deletions || 0;
+            }
+            if (m.kind !== "test") allTest = false;
+            if (m.kind !== "config") allConfig = false;
+            if (m.risk_level && (!topRisk || (RISK_ORD[m.risk_level] || 0) > (RISK_ORD[topRisk] || 0))) {
+              topRisk = m.risk_level;
+            }
+          });
+          outNodes.push({
+            id: cid,
+            is_cluster: true,
+            cluster_key: key,
+            cluster_count: members.length,
+            label: displayMod + " (" + members.length + ")",
+            file_path: members.map((m) => m.file_path).join(", "),
+            kind: allTest ? "test" : allConfig ? "config" : "core",
+            is_in_diff: anyInDiff,
+            additions: add,
+            deletions: del,
+            risk_level: topRisk,
+            symbol_changes: [],
+          });
+        });
+
+        const merged = new Map();
+        rawEdges.forEach((e) => {
+          const s = nodeToViewId.get(e.source);
+          const t = nodeToViewId.get(e.target);
+          if (!s || !t || s === t) return;
+          const pairKey = s + "->" + t;
+          const prev = merged.get(pairKey);
+          if (!prev || (EDGE_ORD[e.kind] || 0) > (EDGE_ORD[prev.kind] || 0)) {
+            merged.set(pairKey, { source: s, target: t, kind: e.kind, label: e.label, line: e.line });
+          }
+        });
+        return { nodes: outNodes, edges: Array.from(merged.values()) };
+      }
+
       function renderGraph() {
         renderLegend();
         const svg = document.getElementById("impact-svg");
         while (svg.firstChild) svg.removeChild(svg.firstChild);
 
         const graph = story.graph || { nodes: [], edges: [] };
-        const nodes = graph.nodes || [];
-        const edges = graph.edges || [];
+        const rawNodes = graph.nodes || [];
+        const rawEdges = graph.edges || [];
+        const view = buildClusteredView(rawNodes, rawEdges);
+        const nodes = view.nodes;
+        const edges = view.edges;
 
         if (!nodes.length) {
           svg.appendChild(svgEl("text", { x: 24, y: 40, fill: "var(--fg-muted)", "font-size": 12.5 }, I18N.emptyMap));
@@ -3816,7 +3935,7 @@
           const isStepMem = activeStepFiles.has(n.id);
           const isViewed = viewedFiles.has(n.id);
 
-          const tag = nodeTag(n);
+          const tag = n.is_cluster ? I18N.tagModule : nodeTag(n);
           const estTagW = Math.ceil(approxTextPx(tag, 9)) + 12;
           const clipId = "node-clip-" + nIdx;
           const cp = svgEl("clipPath", { id: clipId });
@@ -3890,9 +4009,11 @@
                   : "";
           const viewedMark = isViewed ? "✓ " : "";
           const noteMark = noteCount > 0 ? " · " + noteCount + " " + I18N.noteShortUnit : "";
-          const sub = n.is_in_diff
-            ? viewedMark + changeMark + "+" + n.additions + " -" + n.deletions + (n.step_index ? " · #" + n.step_index : "") + noteMark
-            : I18N.untouchedSub;
+          const sub = n.is_cluster
+            ? n.cluster_count + " " + I18N.clusterSubSuffix
+            : n.is_in_diff
+              ? viewedMark + changeMark + "+" + n.additions + " -" + n.deletions + (n.step_index ? " · #" + n.step_index : "") + noteMark
+              : I18N.untouchedSub;
           g.appendChild(
             svgEl(
               "text",
@@ -3909,6 +4030,12 @@
 
           g.addEventListener("click", (ev) => {
             ev.stopPropagation();
+            if (n.is_cluster) {
+              expandedClusters.add(n.cluster_key);
+              hasFittedOnce = false;
+              renderGraph();
+              return;
+            }
             if (selectedNodeId === n.id) {
               selectedNodeId = null;
               syncHashFromState();
@@ -5330,6 +5457,7 @@
         entries.push({ title: I18N.cmdOpenSettings, tag: I18N.tagCmd, run: () => openSettingsModal() });
         if (liveGui) entries.push({ title: I18N.cmdOpenSource, tag: I18N.tagCmd, run: () => openSourceModal() });
         entries.push({ title: I18N.cmdToggleHighOnly, tag: I18N.tagCmd, run: toggleHighRiskOnly });
+        entries.push({ title: I18N.cmdToggleCluster, tag: I18N.tagCmd, run: toggleClusterModules });
         entries.push({ title: I18N.cmdOpenNotes, tag: I18N.tagCmd, run: () => toggleNotesModal(true) });
         entries.push({ title: I18N.cmdToggleFoldAll, tag: I18N.tagCmd, run: toggleFoldAllFiles });
         entries.push({ title: I18N.cmdResetProgress, tag: I18N.tagCmd, run: resetAllReviewProgress });
@@ -5390,6 +5518,8 @@
         activeStep = story.steps && story.steps.length ? story.steps[0].index : null;
         selectedNodeId = null;
         highRiskOnly = false;
+        expandedClusters.clear();
+        clusterModules = ((story.graph && story.graph.nodes) || []).length >= 24;
         diffSearchQuery = "";
         const dsInp = document.getElementById("diff-search-input");
         if (dsInp) dsInp.value = "";
@@ -5571,8 +5701,51 @@
         }
       }
 
+      function toggleClusterModules() {
+        clusterModules = !clusterModules;
+        expandedClusters.clear();
+        hasFittedOnce = false;
+        renderChrome();
+        renderGraph();
+      }
+
+      async function pollAutoWatchOnce() {
+        if (!liveGui || !autoWatchEnabled || isLiveAnalyzing || document.visibilityState !== "visible") return;
+        const repoPath = story.repo_root || liveGui.repo_root || "";
+        if (!repoPath) return;
+        try {
+          const resp = await fetch("/api/watch-signature?repo=" + encodeURIComponent(repoPath), {
+            headers: { "X-DiffStory-Token": liveGui.token },
+          });
+          if (!resp.ok) return;
+          const data = await resp.json();
+          if (!data || !data.signature) return;
+          if (!lastWatchSig) {
+            lastWatchSig = data.signature;
+            return;
+          }
+          if (data.signature !== lastWatchSig) {
+            lastWatchSig = data.signature;
+            await runLiveAnalyze(lastAnalyzePayload || { repo: repoPath, mode: "auto", lang: isZh ? "zh" : "en" });
+          }
+        } catch (_) {}
+      }
+
+      function toggleAutoWatch() {
+        if (!liveGui) return;
+        autoWatchEnabled = !autoWatchEnabled;
+        clearInterval(autoWatchTimer);
+        lastWatchSig = "";
+        if (autoWatchEnabled) {
+          pollAutoWatchOnce();
+          autoWatchTimer = setInterval(pollAutoWatchOnce, 2500);
+        }
+        renderChrome();
+      }
+
       async function runLiveAnalyze(payload) {
-        if (!liveGui) return false;
+        if (!liveGui || isLiveAnalyzing) return false;
+        isLiveAnalyzing = true;
         setLoading(I18N.analyzingMsg);
         setStatusBox("src-status", "", "");
         setStatusBox("set-status", "", "");
@@ -5584,6 +5757,7 @@
           });
           const data = await resp.json();
           setLoading("");
+          isLiveAnalyzing = false;
           if (!resp.ok) {
             setStatusBox("src-status", data.error || "Analysis failed", "error");
             setStatusBox("set-status", data.error || "Analysis failed", "error");
@@ -5596,6 +5770,7 @@
           return true;
         } catch (err) {
           setLoading("");
+          isLiveAnalyzing = false;
           setStatusBox("src-status", String(err), "error");
           setStatusBox("set-status", String(err), "error");
           return false;
@@ -5903,6 +6078,8 @@
       document.getElementById("verdict-quick-btn").addEventListener("click", openVerdictModal);
       document.getElementById("high-risk-only-btn").addEventListener("click", toggleHighRiskOnly);
       document.getElementById("map-high-only-btn").addEventListener("click", toggleHighRiskOnly);
+      document.getElementById("map-cluster-btn").addEventListener("click", toggleClusterModules);
+      document.getElementById("autowatch-btn").addEventListener("click", toggleAutoWatch);
       document.getElementById("step-prev-btn").addEventListener("click", () => stepNavigate(-1));
       document.getElementById("step-next-btn").addEventListener("click", () => stepNavigate(1));
       document.getElementById("ov-tldr").addEventListener("click", (e) => e.currentTarget.classList.toggle("expanded"));

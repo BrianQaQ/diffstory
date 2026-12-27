@@ -85,16 +85,122 @@ _SENSITIVE_RULES: tuple[tuple[str, str, re.Pattern[str], RiskSeverity, str, str]
 
 _NON_CODE_SENSITIVE_LANGS = frozenset({"markdown", "text"})
 
+_API_ROUTE_PATTERNS: tuple[re.Pattern[str], ...] = (
+    # Python FastAPI / Flask / Starlette decorators
+    re.compile(
+        r"""@\w+\.(?:get|post|put|patch|delete|options|head|route|api_route)\s*\(\s*["']([^"']+)["']""",
+        re.IGNORECASE,
+    ),
+    # Java / Kotlin Spring MVC mappings
+    re.compile(
+        r"""@(?:Get|Post|Put|Patch|Delete|Request)Mapping\s*\([^)]*["']([^"']+)["']""",
+    ),
+    # JS / TS Express / Fastify / Hono route registration
+    re.compile(
+        r"""\b(?:app|router|server)\.(?:get|post|put|patch|delete)\s*\(\s*["'`]([^"'`]+)["'`]""",
+    ),
+    # Go Gin / Echo / Chi / net/http route registration
+    re.compile(
+        r"""\.(?:GET|POST|PUT|PATCH|DELETE|Handle|HandleFunc)\s*\(\s*["']([^"']+)["']""",
+    ),
+)
+
+_ENV_VAR_PATTERNS: tuple[tuple[re.Pattern[str], bool], ...] = (
+    # Python hard lookup: os.environ["REQUIRED_KEY"] (raises KeyError if unset)
+    (re.compile(r"""\bos\.environ\[\s*["']([A-Z][A-Z0-9_]{2,})["']\s*\]"""), False),
+    # Java / Spring @Value("${app.secret}") without `:default` fallback
+    (re.compile(r"""@Value\(\s*["']\$\{([A-Za-z0-9_.-]+)\}["']\s*\)"""), False),
+    # JS / TS process.env.KEY (guarded in code check below against `||`, `??`, conditionals)
+    (re.compile(r"""\bprocess\.env\.([A-Z][A-Z0-9_]{2,})\b"""), True),
+)
+
+_DESTRUCTIVE_MIGRATION_PATTERNS: tuple[tuple[str, str, re.Pattern[str]], ...] = (
+    (
+        "Destructive DROP DDL",
+        "破坏性数据库 DROP 变更",
+        re.compile(r"\bDROP\s+(?:TABLE|COLUMN|INDEX|SCHEMA|DATABASE)\b", re.IGNORECASE),
+    ),
+    (
+        "Destructive TRUNCATE DDL",
+        "破坏性数据库 TRUNCATE 操作",
+        re.compile(r"\bTRUNCATE\s+TABLE\b", re.IGNORECASE),
+    ),
+    (
+        "Alembic drop_table/drop_column",
+        "Alembic 破坏性删表或删列操作",
+        re.compile(r"\bop\.drop_(?:table|column)\s*\("),
+    ),
+    (
+        "NOT NULL column without DEFAULT",
+        "新增 NOT NULL 列但缺少 DEFAULT 默认值",
+        re.compile(r"\bADD\s+(?:COLUMN\s+)?[\w\"`]+\s+[\w()]+.*\bNOT\s+NULL\b", re.IGNORECASE),
+    ),
+)
+
+
+def _is_migration_file(file_path: str, language: str | None) -> bool:
+    norm = file_path.lower().replace("\\", "/")
+    if (language or "").lower() == "sql" or norm.endswith(".sql"):
+        return True
+    return any(
+        seg in norm
+        for seg in ("migrations/", "alembic/", "flyway/", "db/migrate/", "prisma/migrations/")
+    )
+
+
+def _extract_route_matches(code_line: str) -> list[str]:
+    found: list[str] = []
+    for pat in _API_ROUTE_PATTERNS:
+        for m in pat.finditer(code_line):
+            route = m.group(1).strip()
+            if route and route.startswith("/"):
+                found.append(route)
+    return found
+
+
+def _extract_required_env_vars(code_line: str) -> list[str]:
+    found: list[str] = []
+    for pat, needs_fallback_guard in _ENV_VAR_PATTERNS:
+        if needs_fallback_guard and (
+            "??" in code_line
+            or "||" in code_line
+            or "typeof " in code_line
+            or re.search(r"\bif\s*\(", code_line)
+        ):
+            continue
+        for m in pat.finditer(code_line):
+            var_name = m.group(1).strip()
+            if var_name:
+                found.append(var_name)
+    return found
+
 
 def _strip_inline_comment(line: str, language: str | None) -> str:
     """Strip comments from a single added line before security regex checks to prevent comment false positives."""
     lang = (language or "").lower()
     stripped = line.lstrip()
+    if lang == "sql":
+        if stripped.startswith("--") or stripped.startswith("/*") or stripped.startswith("*"):
+            return ""
+        quote: str | None = None
+        i = 0
+        while i < len(line):
+            ch = line[i]
+            if quote:
+                if ch == quote and (i == 0 or line[i - 1] != "\\"):
+                    quote = None
+            elif ch in ('"', "'"):
+                quote = ch
+            elif ch == "-" and i + 1 < len(line) and line[i + 1] == "-":
+                return line[:i]
+            i += 1
+        return line
+
     if lang in ("python", "shell", "yaml", "toml", "ruby"):
         if stripped.startswith("#"):
             return ""
         # Strip trailing `# ...` outside quotes
-        quote: str | None = None
+        quote = None
         for idx, ch in enumerate(line):
             if quote:
                 if ch == quote and (idx == 0 or line[idx - 1] != "\\"):
@@ -328,7 +434,132 @@ def analyze_risks(
                                 )
                             )
 
-    # 5. Large single-file diff warning
+    # 5. API route contract changes (removed or renamed HTTP endpoints)
+    if cfg.warn_api_routes:
+        for fdiff in bundle.active_files:
+            if fdiff.is_test or (fdiff.language or "").lower() in _NON_CODE_SENSITIVE_LANGS:
+                continue
+            deleted_routes: dict[str, int] = {}
+            added_routes: set[str] = set()
+            for hunk in fdiff.hunks:
+                for line in hunk.lines:
+                    if line.kind not in ("add", "del"):
+                        continue
+                    code_only = _strip_inline_comment(line.content, fdiff.language)
+                    if not code_only.strip():
+                        continue
+                    for route in _extract_route_matches(code_only):
+                        if line.kind == "del":
+                            deleted_routes.setdefault(route, line.old_lineno or 1)
+                        else:
+                            added_routes.add(route)
+            for route, lineno in deleted_routes.items():
+                if route in added_routes:
+                    continue
+                risks.append(
+                    RiskItem(
+                        id=next_id(),
+                        severity=RiskSeverity.HIGH,
+                        category=RiskCategory.API_ROUTE_CHANGE,
+                        title=(
+                            f"API 路由契约变更：`{route}`"
+                            if is_zh
+                            else f"API route contract changed: `{route}`"
+                        ),
+                        description=(
+                            f"路由 `{route}` 在 `{fdiff.path}` 中被移除或改名，请核对前端与外部调用方兼容性。"
+                            if is_zh
+                            else f"HTTP endpoint `{route}` was removed or renamed in `{fdiff.path}`; verify client compatibility."
+                        ),
+                        file_path=fdiff.path,
+                        symbol_name=route,
+                        line=lineno,
+                    )
+                )
+
+    # 6. Destructive database migration operations (DROP / TRUNCATE / NOT NULL without DEFAULT)
+    if cfg.warn_destructive_migrations:
+        for fdiff in bundle.active_files:
+            if fdiff.is_test or not _is_migration_file(fdiff.path, fdiff.language):
+                continue
+            seen_mig_rule: set[str] = set()
+            for hunk in fdiff.hunks:
+                for line in hunk.lines:
+                    if line.kind != "add":
+                        continue
+                    code_only = _strip_inline_comment(line.content, fdiff.language)
+                    if not code_only.strip():
+                        continue
+                    for rule_en, rule_zh, pat in _DESTRUCTIVE_MIGRATION_PATTERNS:
+                        if rule_en in seen_mig_rule:
+                            continue
+                        if not pat.search(code_only):
+                            continue
+                        if rule_en == "NOT NULL column without DEFAULT" and re.search(
+                            r"\bDEFAULT\b", code_only, re.IGNORECASE
+                        ):
+                            continue
+                        seen_mig_rule.add(rule_en)
+                        risks.append(
+                            RiskItem(
+                                id=next_id(),
+                                severity=RiskSeverity.HIGH,
+                                category=RiskCategory.DESTRUCTIVE_MIGRATION,
+                                title=f"{rule_zh}：`{fdiff.path}`" if is_zh else f"{rule_en} in `{fdiff.path}`",
+                                description=(
+                                    "检测到不可逆或锁表风险的数据库迁移语句，上线前请确认数据回填与回滚预案。"
+                                    if is_zh
+                                    else "Detected irreversible or locking schema migration DDL; verify data backfill and rollback plan."
+                                ),
+                                file_path=fdiff.path,
+                                line=line.new_lineno,
+                            )
+                        )
+
+    # 7. Newly added required environment variables without fallback defaults
+    if cfg.warn_env_vars:
+        for fdiff in bundle.active_files:
+            if fdiff.is_test or (fdiff.language or "").lower() in _NON_CODE_SENSITIVE_LANGS:
+                continue
+            old_envs: set[str] = set()
+            new_envs: dict[str, int] = {}
+            for hunk in fdiff.hunks:
+                for line in hunk.lines:
+                    if line.kind not in ("add", "del"):
+                        continue
+                    code_only = _strip_inline_comment(line.content, fdiff.language)
+                    if not code_only.strip():
+                        continue
+                    for env_name in _extract_required_env_vars(code_only):
+                        if line.kind == "del":
+                            old_envs.add(env_name)
+                        else:
+                            new_envs.setdefault(env_name, line.new_lineno or 1)
+            for env_name, lineno in new_envs.items():
+                if env_name in old_envs:
+                    continue
+                risks.append(
+                    RiskItem(
+                        id=next_id(),
+                        severity=RiskSeverity.MEDIUM,
+                        category=RiskCategory.ENV_VAR_CONTRACT,
+                        title=(
+                            f"新增必填环境变量：`{env_name}`"
+                            if is_zh
+                            else f"New required env var: `{env_name}`"
+                        ),
+                        description=(
+                            f"`{fdiff.path}` 读取了无默认回退值的环境变量 `{env_name}`，请同步更新部署配置与 `.env.example`。"
+                            if is_zh
+                            else f"`{fdiff.path}` reads `{env_name}` without a default fallback; ensure deployment configs and `.env.example` are updated."
+                        ),
+                        file_path=fdiff.path,
+                        symbol_name=env_name,
+                        line=lineno,
+                    )
+                )
+
+    # 8. Large single-file diff warning
     for fdiff in bundle.active_files:
         churn = fdiff.additions + fdiff.deletions
         if churn >= cfg.large_change_lines_threshold:

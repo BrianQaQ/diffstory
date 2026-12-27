@@ -171,6 +171,9 @@ class RiskSeverity(str, Enum):
 
 class RiskCategory(str, Enum):
     BREAKING_SIGNATURE = "breaking_signature"
+    API_ROUTE_CHANGE = "api_route_change"
+    DESTRUCTIVE_MIGRATION = "destructive_migration"
+    ENV_VAR_CONTRACT = "env_var_contract"
     UNTESTED_SYMBOL = "untested_symbol"
     HIGH_BLAST_RADIUS = "high_blast_radius"
     SENSITIVE_PATTERN = "sensitive_pattern"
@@ -273,7 +276,7 @@ class GroundingStats(BaseModel):
 
 
 class ReviewStory(BaseModel):
-    version: str = "0.2.0"
+    version: str = "0.3.0"
     repo_name: str
     repo_root: str = ""
     diff_spec: str

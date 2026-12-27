@@ -3,12 +3,15 @@
 # DiffStory
 
 [![CI](https://github.com/BrianQaQ/diffstory/actions/workflows/ci.yml/badge.svg)](https://github.com/BrianQaQ/diffstory/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/demo-Try%20Interactive%20Report-30a46c.svg)](https://brianqaq.github.io/diffstory/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-green.svg)](./LICENSE)
-[![Offline First](https://img.shields.io/badge/offline-100%25%20local%20AST-18181b.svg)](#why-diffstory)
+[![MCP Ready](https://img.shields.io/badge/MCP-diffstory%20mcp-a78bfa.svg)](#mcp-server-for-ai-coding-agents)
 
 **Stop reading 30-file AI PRs alphabetically.**  
-DiffStory turns any Git diff or Pull Request into a **zero-hallucination interactive impact map + step-by-step review story**, backed by deterministic AST static analysis and optional grounded LLM narration.
+DiffStory turns any Git diff or Pull Request into a **zero-hallucination interactive impact map + step-by-step review story**, backed by deterministic AST static analysis, a zero-CLI local GUI (`diffstory ui`), and a built-in **MCP Server** (`diffstory mcp`) for AI coding agents.
+
+> **[Try the Live Interactive Demo →](https://brianqaq.github.io/diffstory/)** *(zero install — drag the impact graph, toggle High-Risk Only, switch Unified/Split diff, and inspect breaking callers directly in your browser)*
 
 <p align="center">
   <picture>
@@ -50,16 +53,19 @@ Supported languages out of the box: **Python, Java, TypeScript, JavaScript, C++,
 ## Quick Start
 
 ```bash
-# Install locally (zero native build dependencies)
-pip install -e .
+# Zero-install instant launch via uvx (once published to PyPI) or install via pip
+pip install diffstory
+# Or install directly from GitHub
+pip install "git+https://github.com/BrianQaQ/diffstory.git"
+
 # Optional: enable native tree-sitter grammars
-pip install -e ".[treesitter]"
+pip install "diffstory[treesitter]"
 ```
 
 Run in any Git repository:
 
 ```bash
-# 0. Launch the Zero-CLI Interactive Local GUI Workbench (switch repos, branches, PRs & settings visually)
+# 0. Launch the Zero-CLI Interactive Local GUI Workbench (visual repo/branch picker + Auto-Watch)
 diffstory ui
 
 # 1. Pure offline static AST mode (default, zero API key, opens standalone interactive HTML)
@@ -83,6 +89,36 @@ diffstory --llm --provider openai --model gpt-4o-mini --lang en
 # Local Ollama (100% private)
 diffstory --llm --provider ollama --model qwen2.5-coder:14b --lang zh
 ```
+
+---
+
+## MCP Server for AI Coding Agents
+
+Give **Claude Code**, **Cursor**, **Windsurf**, or **Antigravity** a deterministic AST pre-PR guardrail so the agent catches breaking signatures, untouched callers, removed HTTP routes, destructive SQL migrations, and missing tests *before* asking you to review.
+
+```bash
+# Claude Code (one line)
+claude mcp add diffstory -- diffstory mcp
+```
+
+Or add to your `mcp.json` (Cursor / Windsurf / Antigravity):
+
+```json
+{
+  "mcpServers": {
+    "diffstory": {
+      "command": "diffstory",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+Exposed MCP tools:
+- `diffstory_analyze_diff` — Full AST & dependency impact walkthrough + untouched caller lines
+- `diffstory_check_risks` — Deterministic pre-PR guardrail with `fail_on` (`high` / `medium` / `low`) & actionable fix list
+- `diffstory_get_impact_graph` — Dependency graph + module clusters + topological reading order
+- `diffstory_generate_report` — Generate offline interactive HTML or GitHub PR Markdown directly
 
 ---
 
@@ -122,6 +158,9 @@ DiffStory automatically flags high-signal review hazards without requiring an LL
 
 - **Breaking API & Schema Contracts (`HIGH`)**: Required parameter changes, Python `*` keyword-only tightening, decorator removals (`@login_required`), dataclass/Pydantic field deletions, return-type/visibility breaks, and deleted public APIs (ignoring backward-compatible optional params, Python type-annotation additions, and Java/C++/Go param renames).
 - **Untouched Callers with Line Numbers (`HIGH` / `MEDIUM`)**: Uses C-speed `git grep` + `git cat-file --batch` to surface untouched callers outside the diff (including renamed old module paths) with exact call-site line numbers.
+- **API Route & Endpoint Contracts (`HIGH`)**: Removed or renamed HTTP endpoints across FastAPI/Flask (`@app.get`), Spring MVC (`@GetMapping`/`@RequestMapping`), Express/Hono, and Go routers.
+- **Destructive Database Migrations (`HIGH`)**: `DROP TABLE/COLUMN`, `TRUNCATE TABLE`, Alembic `op.drop_table`/`op.drop_column`, and `ADD COLUMN ... NOT NULL` without `DEFAULT` in SQL/migration files.
+- **New Required Environment Variables (`MEDIUM`)**: Newly added hard env lookups without fallback defaults (`os.environ["KEY"]`, Spring `@Value("${KEY}")`, unguarded `process.env.KEY`).
 - **Untested Public Logic (`MEDIUM`)**: Modified public callables with no corresponding unit or integration (`*IT`) test touched in the diff (without blaming enclosing classes for private-only edits).
 - **Sensitive Patterns (`HIGH` / `MEDIUM`)**: Comment-stripped scan for `eval()`/`exec()`, `shell=True`/`Runtime.exec()`, disabled TLS verification (`verify=False` / `InsecureSkipVerify`), PEM private keys, SQL string interpolation, `innerHTML`, and leaked API tokens.
 - **Safe Noise Folding**: Lockfiles (`package-lock.json`, `uv.lock`, `go.sum`), binaries, generated artifacts, and true formatting-only diffs (preserving Python/YAML indentation and string spaces) are automatically collapsed.

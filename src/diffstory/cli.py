@@ -17,6 +17,7 @@ from rich.table import Table
 from diffstory import __version__
 from diffstory.config import ConfigError
 from diffstory.git.runner import GitError, GitRunner
+from diffstory.mcp_server import serve_mcp_stdio
 from diffstory.models import ReviewStory, RiskSeverity
 from diffstory.pipeline import run_pipeline
 from diffstory.render.html_renderer import render_html
@@ -210,6 +211,10 @@ def run(
         bool,
         typer.Option("--ui", help="Launch the zero-CLI interactive local GUI workbench (`diffstory ui`)."),
     ] = False,
+    mcp: Annotated[
+        bool,
+        typer.Option("--mcp", help="Run DiffStory as an MCP stdio server for AI coding agents (`diffstory mcp`)."),
+    ] = False,
     port: Annotated[
         int,
         typer.Option("--port", help="Local port for `diffstory ui` workbench server (default: 8765)."),
@@ -252,6 +257,22 @@ def run(
     ] = False,
 ) -> None:
     """Analyze a Git diff and produce an interactive impact map and review story."""
+    # Support ergonomic `diffstory mcp` / `diffstory --mcp` for AI coding agents (Cursor, Claude Code, Antigravity)
+    launch_mcp = mcp
+    if not launch_mcp and diff_spec == "mcp":
+        has_mcp_ref = False
+        try:
+            has_mcp_ref = GitRunner(repo).ref_exists("mcp")
+        except GitError:
+            has_mcp_ref = False
+        if not has_mcp_ref:
+            launch_mcp = True
+            diff_spec = None
+
+    if launch_mcp:
+        serve_mcp_stdio()
+        return
+
     # Support ergonomic `diffstory ui` (unless a literal Git ref named `ui` exists) as well as `diffstory --ui`
     launch_ui = ui
     if not launch_ui and diff_spec == "ui":
@@ -403,3 +424,8 @@ def main() -> None:
 def main_ui() -> None:
     """Direct console script entry point for `diffstory-ui`."""
     serve_workbench(".")
+
+
+def main_mcp() -> None:
+    """Direct console script entry point for `diffstory-mcp`."""
+    serve_mcp_stdio()
