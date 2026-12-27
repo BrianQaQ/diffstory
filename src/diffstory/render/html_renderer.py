@@ -28,11 +28,21 @@ def _safe_embed_json(data: object) -> str:
     )
 
 
-def render_html(story: ReviewStory) -> str:
-    """Render a zero-external-dependency, offline-ready interactive HTML report."""
+def render_html(
+    story: ReviewStory,
+    *,
+    gui_context: dict[str, object] | None = None,
+) -> str:
+    """Render a zero-external-dependency, offline-ready interactive HTML report.
+
+    When `gui_context` is provided (from `diffstory ui`), the same template unlocks
+    interactive repository/branch switching, live re-analysis, visual settings, and PR posting.
+    """
     template = _TEMPLATE_PATH.read_text(encoding="utf-8")
     payload = story.model_dump(mode="json")
     payload["pr_markdown"] = render_markdown(story)
+    if gui_context is not None:
+        payload["gui_context"] = gui_context
     safe_json = _safe_embed_json(payload)
     safe_title = html.escape(f"DiffStory — {story.repo_name} ({story.diff_spec})", quote=True)
     html_lang = "zh-CN" if story.lang.lower().startswith("zh") else "en"

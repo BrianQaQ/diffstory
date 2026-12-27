@@ -24,8 +24,9 @@ DiffStory 将任意 Git Diff 或 Pull Request 转化为**零幻觉的交互式�
 
 1. **静态分析打底，拒绝 LLM 幻觉**：所有文件节点、依赖边、破坏性签名/装饰器/数据字段变更、精确行号与受影响的未修改调用方均由 Git + AST 确定性算出；启用 LLM 时，内置 **Grounding Validator** 会自动剔除模型编造的文件/符号、跨步骤去重并兜底保证 100% 变更覆盖。
 2. **隐私优先，默认 100% 离线运行**：即使环境变量中存在 `OPENAI_API_KEY` 也不会静默外发代码（需显式传入 `--llm` / `--provider` 才启用 AI）；底层采用 `git cat-file --batch` 与 `git grep` 批处理，常规 PR 亚秒级完成。
-3. **单次分析同步双输出 + CI 质量门禁**：
-   - **零依赖离线单文件 HTML**：Linear / Graphite 极简黑白线条工作台，内置正交连线交互式 SVG 影响图（支持导出 SVG / 2x PNG）、Unified/Split 词级 Diff、`⌘K` 命令面板、`Shift+F` Diff 内搜索跳转、Scroll-Spy 联动、本地审查批注一键导出 GitHub Review Markdown、快捷键面板（`?`）与按 PR 内容指纹隔离的进度保存；
+3. **零命令本地 GUI 工作台（`diffstory ui`）+ 离线单文件 HTML + PR 评论 Markdown**：
+   - **零命令交互式本地 GUI（`diffstory ui` / `diffstory-ui`）**：清爽的三级菜单分层架构（单行全局顶栏 + 左侧紧凑概览大纲 + 局部引导步进栏与下拉收拢菜单），支持可视化文件夹选择本地仓库、分支/提交/暂存区/工作区/PR 一键切换、一键重新分析、图形化引擎与规则设置（支持 LLM 连通性测试与一键保存 `.diffstory.yml`）、审查结论生成器（Approve / Request Changes）及一键发布 GitHub PR 评论；
+   - **零依赖离线单文件 HTML**：可从 GUI 一键下载或 CLI 生成，内置正交连线交互式 SVG 影响图（SVG / 2x PNG 导出）、Unified/Split 词级 Diff、「仅看高危」全视图联动、**一键跳转本地 IDE 精确行号**（VS Code / Cursor / IntelliJ IDEA / Zed）、`⌘K` 命令面板、`Shift+F` Diff 搜索跳转、Scroll-Spy、本地批注导出与内容指纹进度保存；
    - **GitHub PR 评论区 Markdown**（`--format markdown` / `--also-markdown`）：与 HTML 方向统一的 Mermaid 影响图 + 精确调用行号的风险雷达 + 推荐阅读顺序表 + 可折叠审查清单；支持 `--fail-on high/medium/low` 作为 CI 质量门禁。
 
 支持语言：**Python、Java、TypeScript、JavaScript、C++、Go**。
@@ -45,7 +46,10 @@ pip install -e ".[treesitter]"
 在任意 Git 仓库中运行：
 
 ```bash
-# 1. 默认纯静态离线模式生成交互式 HTML 并打开浏览器
+# 0. 启动零命令本地 GUI 工作台（浏览器内点选切换仓库、分支、提交、PR 与设置）
+diffstory ui --lang zh
+
+# 1. 默认纯静态离线模式生成单文件 HTML 并打开浏览器
 diffstory --lang zh --open
 
 # 2. 审查最近一次提交或指定分支/提交区间

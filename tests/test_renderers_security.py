@@ -220,6 +220,24 @@ def test_html_renderer_escapes_script_breakout_and_has_no_external_cdn() -> None
     assert 'lineInp.addEventListener("keydown"' in html_out
     assert html_out.count("clearTimeout(diffSearchTimer)") >= 3
 
+    # v0.2.0 3-tier menu hierarchy, IDE deep-links, guided stepper, and zero-CLI Live GUI controls
+    for marker in (
+        "export-menu",
+        "view-menu",
+        "rail-overview-card",
+        "high-risk-only-btn",
+        "step-prev-btn",
+        "step-next-btn",
+        "source-backdrop",
+        "settings-backdrop",
+        "verdict-backdrop",
+        "function openInIde(",
+        "function applyNewStory(",
+        "function buildVerdictMarkdown()",
+        "downloadOfflineHtml",
+    ):
+        assert marker in html_out
+
     zh_story = _malicious_story()
     zh_story.lang = "zh"
     assert '<html lang="zh-CN"' in render_html(zh_story)

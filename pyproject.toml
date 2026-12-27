@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "diffstory"
-version = "0.1.0"
+version = "0.2.0"
 description = "Turn any Git diff or PR into a zero-hallucination interactive impact map and step-by-step review story."
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -57,6 +57,7 @@ dev = [
 
 [project.scripts]
 diffstory = "diffstory.cli:main"
+diffstory-ui = "diffstory.cli:main_ui"
 
 [project.urls]
 Homepage = "https://github.com/BrianQaQ/diffstory"

@@ -273,8 +273,9 @@ class GroundingStats(BaseModel):
 
 
 class ReviewStory(BaseModel):
-    version: str = "0.1.0"
+    version: str = "0.2.0"
     repo_name: str
+    repo_root: str = ""
     diff_spec: str
     lang: str = "en"
     tldr: str

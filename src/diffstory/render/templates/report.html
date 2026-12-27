@@ -178,9 +178,9 @@
       overflow: hidden;
     }
 
-    /* ==================== 1. Top Navigation Chrome (44px) ==================== */
+    /* ==================== 1. Tier-1 Unified Top Navigation Chrome (46px) ==================== */
     .topbar {
-      height: 44px;
+      height: 46px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -189,7 +189,7 @@
       padding: 0 14px;
       background: var(--bg-panel);
       border-bottom: 1px solid var(--line);
-      z-index: 30;
+      z-index: 40;
     }
 
     .top-left, .top-center, .top-right {
@@ -222,14 +222,31 @@
 
     .sep { color: var(--fg-muted); opacity: 0.45; }
 
-    .repo-crumb {
+    .repo-switcher {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--bg-elevated);
       font-family: var(--mono);
       font-size: 12px;
       color: var(--fg);
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 340px;
+      cursor: default;
+    }
+    .repo-switcher.live { cursor: pointer; transition: border-color 0.12s, background 0.12s; }
+    .repo-switcher.live:hover { border-color: var(--line-strong); background: var(--bg-hover); }
+    .repo-crumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
     }
@@ -237,45 +254,44 @@
       padding: 1px 6px;
       border-radius: 4px;
       border: 1px solid var(--line);
-      background: var(--bg-elevated);
+      background: var(--bg-panel);
       color: var(--fg-secondary);
       font-size: 11px;
+      flex-shrink: 0;
+    }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ok);
+      flex-shrink: 0;
     }
     .mode-tag {
       padding: 1px 6px;
       border-radius: 4px;
       border: 1px solid var(--line);
       color: var(--fg-muted);
-      font-size: 11px;
+      font-size: 10.5px;
       font-family: var(--mono);
       white-space: nowrap;
     }
 
-    .meta-strip {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 12px;
-      color: var(--fg-secondary);
-      white-space: nowrap;
-    }
-    .meta-item { display: inline-flex; align-items: center; gap: 4px; }
-    .meta-item .add { color: var(--ok); font-family: var(--mono); font-weight: 600; }
-    .meta-item .del { color: var(--danger); font-family: var(--mono); font-weight: 600; }
-    .meta-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); }
     .meta-risk-btn {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 2px 7px;
-      border-radius: 4px;
+      gap: 5px;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 6px;
       border: 1px solid var(--danger-line);
       background: var(--danger-soft);
       color: var(--danger);
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
+    .meta-risk-btn:hover { filter: brightness(1.08); }
     .meta-risk-btn.warn { border-color: var(--warn-line); background: var(--warn-soft); color: var(--warn); }
     .meta-risk-btn.clean { border-color: var(--ok-line); background: var(--ok-soft); color: var(--ok); }
 
@@ -293,7 +309,7 @@
       color: var(--fg-muted);
       font-size: 11.5px;
       font-weight: 500;
-      padding: 3px 7px;
+      padding: 3px 8px;
       border-radius: 4px;
       cursor: pointer;
       display: inline-flex;
@@ -328,7 +344,62 @@
     }
     .btn-ghost:hover { background: var(--bg-hover); color: var(--fg); border-color: var(--line-strong); }
     .btn-ghost.active { background: var(--accent-muted); color: var(--fg); border-color: var(--line-strong); }
+    .btn-ghost.danger-active { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-line); }
+    .btn-ghost.primary {
+      background: var(--fg);
+      color: var(--fg-invert);
+      border-color: var(--fg);
+      font-weight: 600;
+    }
+    .btn-ghost.primary:hover { opacity: 0.9; background: var(--fg); color: var(--fg-invert); }
     .btn-ghost.icon-only { width: 26px; padding: 0; justify-content: center; }
+
+    /* Tiered Dropdown Menus (Export / View Options) */
+    .menu-anchor { position: relative; display: inline-flex; }
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 224px;
+      padding: 5px;
+      border-radius: 9px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--modal-shadow);
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 70;
+    }
+    .dropdown-menu.open { display: flex; }
+    .menu-section-lbl {
+      padding: 5px 8px 3px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+    }
+    .menu-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--fg);
+      font-size: 12px;
+      padding: 6px 9px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .menu-item:hover { background: var(--bg-hover); }
+    .menu-item.active { background: var(--accent-muted); font-weight: 600; }
+    .menu-item-meta { font-family: var(--mono); font-size: 10.5px; color: var(--fg-muted); }
+    .menu-divider { height: 1px; background: var(--line); margin: 4px 2px; }
+    .menu-inline-row { padding: 4px 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
     kbd {
       font-family: var(--mono);
@@ -344,87 +415,202 @@
       align-items: center;
     }
 
-    /* ==================== 2. Summary, High-Risk Strip & Risk Drawer ==================== */
-    .summary-strip {
+    /* ==================== 2. L2 Rail Overview Card & Risk Drawer ==================== */
+    .rail-overview-card {
+      padding: 10px 10px 9px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .ov-stats-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 6px 14px;
-      background: var(--bg);
-      border-bottom: 1px solid var(--line);
-      font-size: 12.5px;
+      gap: 6px;
+      font-size: 11.5px;
       color: var(--fg-secondary);
     }
-    .summary-text {
-      flex: 1;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .summary-text strong { color: var(--fg); font-weight: 600; margin-right: 6px; }
-    .summary-right { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .progress-inline {
-      display: inline-flex;
+    .ov-deltas { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-weight: 600; }
+    .ov-deltas .add { color: var(--ok); }
+    .ov-deltas .del { color: var(--danger); }
+    .ov-progress-row {
+      display: flex;
       align-items: center;
-      gap: 7px;
-      font-size: 11.5px;
+      gap: 8px;
+      font-size: 11px;
       color: var(--fg-muted);
       font-family: var(--mono);
     }
     .progress-bar-sm {
-      width: 64px;
-      height: 4px;
+      flex: 1;
+      min-width: 48px;
+      height: 5px;
       border-radius: 999px;
       background: var(--bg-active);
+      border: 1px solid var(--line);
       overflow: hidden;
     }
     .progress-bar-sm > span { display: block; height: 100%; background: var(--ok); transition: width 0.2s ease; }
-
-    /* First-5-Seconds High-Risk Focus Strip (only shown when HIGH alerts exist) */
-    .high-risk-strip {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 5px 14px;
-      background: var(--danger-soft);
-      border-bottom: 1px solid var(--danger-line);
-      font-size: 12px;
-      flex-shrink: 0;
-    }
-    .high-risk-strip.visible { display: flex; }
-    .high-risk-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      overflow: hidden;
-    }
-    .hr-chip {
-      border: 1px solid var(--danger-line);
-      background: var(--bg-panel);
-      color: var(--fg);
-      border-radius: 4px;
-      padding: 2px 8px;
+    .ov-tldr {
       font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--fg-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
       cursor: pointer;
+    }
+    .ov-tldr.expanded { -webkit-line-clamp: unset; display: block; }
+    .ov-actions-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    /* Step Guided Navigator in L3 Code Toolbar */
+    .step-nav-cluster {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      max-width: 380px;
+      gap: 5px;
+      min-width: 0;
+    }
+    .step-nav-pill {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--fg);
+      padding: 0 6px;
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      white-space: nowrap;
+      max-width: 240px;
     }
-    .hr-chip:hover { border-color: var(--danger); }
-    .hr-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--danger); flex-shrink: 0; }
+    .complete-banner {
+      margin: 16px 20px 24px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--ok-line);
+      background: var(--ok-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--fg);
+    }
+
+    /* Live GUI Modals (Repo/Diff Picker, Settings, Verdict) */
+    .modal-body {
+      padding: 12px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 66vh;
+      overflow-y: auto;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+    .form-field { display: flex; flex-direction: column; gap: 4px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-label { font-size: 11px; font-weight: 600; color: var(--fg-secondary); }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-code);
+      color: var(--fg);
+      font-size: 12px;
+      padding: 6px 9px;
+      outline: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--line-focus); }
+    .form-textarea { font-family: var(--mono); min-height: 76px; resize: vertical; line-height: 1.5; }
+    .form-check-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--fg); cursor: pointer; }
+    .form-check-row input { accent-color: var(--ok); }
+    .form-status {
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--fg-secondary);
+      display: none;
+    }
+    .form-status.visible { display: block; }
+    .form-status.error { border-color: var(--danger-line); background: var(--danger-soft); color: var(--danger); }
+    .form-status.ok { border-color: var(--ok-line); background: var(--ok-soft); color: var(--ok); }
+    .dir-browser {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--bg);
+      max-height: 190px;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+    }
+    .dir-browser.open { display: flex; }
+    .dir-row {
+      border: none;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      color: var(--fg);
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .dir-row:last-child { border-bottom: none; }
+    .dir-row:hover { background: var(--bg-hover); }
+    .git-pill {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: var(--ok);
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-line);
+    }
+    .recent-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .recent-chip {
+      border: 1px solid var(--line);
+      background: var(--bg-elevated);
+      color: var(--fg-secondary);
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .recent-chip:hover { color: var(--fg); border-color: var(--line-strong); }
+    .loading-banner {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--modal-shadow);
+      font-size: 12px;
+      color: var(--fg);
+      z-index: 95;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .loading-banner.visible { display: flex; }
+
+    .high-risk-strip { display: none; }
 
     .risk-drawer {
       background: var(--bg-panel);
       border-bottom: 1px solid var(--line);
-      max-height: 220px;
+      max-height: 240px;
       overflow-y: auto;
       display: none;
       flex-shrink: 0;
@@ -951,10 +1137,17 @@
       font-weight: 400;
       flex-shrink: 0;
     }
-    @container (max-width: 680px) {
-      .file-dir { display: none; }
+    .file-base {
+      color: var(--fg);
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
     }
-    .file-base { color: var(--fg); font-weight: 600; flex-shrink: 0; }
+    .file-bar-right .btn-ghost { padding: 0 6px; font-size: 11px; }
+    @container (max-width: 680px) {
+      .file-dir, .diffstat { display: none; }
+    }
     .file-range { font-size: 11px; color: var(--fg-muted); white-space: nowrap; flex-shrink: 0; }
     .step-footer-bar {
       display: flex;
@@ -1379,7 +1572,9 @@
 </head>
 <body>
   <script id="diffstory-data" type="application/json">__DIFFSTORY_DATA__</script>
+  <div id="loading-banner" class="loading-banner"></div>
   <div class="app">
+    <!-- TIER 1: Single Unified Topbar (Context | Primary View + Risks | Tiered Export & Settings) -->
     <header class="topbar">
       <div class="top-left">
         <button id="rail-toggle-btn" class="btn-ghost icon-only" type="button">
@@ -1397,40 +1592,67 @@
           DiffStory
         </span>
         <span class="sep">/</span>
-        <span id="repo-crumb" class="repo-crumb"></span>
+        <button id="repo-switcher-btn" class="repo-switcher" type="button">
+          <span id="repo-crumb" class="repo-crumb"></span>
+        </button>
+        <button id="reanalyze-btn" class="btn-ghost icon-only" type="button" style="display:none">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg>
+        </button>
         <span id="mode-tag" class="mode-tag"></span>
       </div>
 
-      <div id="meta-strip" class="top-center meta-strip tabular"></div>
+      <div class="top-center">
+        <div id="layout-seg" class="seg-group" role="group"></div>
+        <button id="risk-toggle-btn" class="meta-risk-btn clean" type="button"></button>
+      </div>
 
       <div class="top-right">
-        <div id="layout-seg" class="seg-group" role="group"></div>
-        <button id="notes-btn" class="btn-ghost" type="button"></button>
-        <button id="copy-md-btn" class="btn-ghost" type="button"></button>
+        <div class="menu-anchor">
+          <button id="export-menu-btn" class="btn-ghost" type="button">
+            <span id="export-menu-lbl"></span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div id="export-menu" class="dropdown-menu" role="menu">
+            <div id="exp-sec-share" class="menu-section-lbl"></div>
+            <button id="download-html-btn" class="menu-item" type="button"></button>
+            <button id="copy-md-btn" class="menu-item" type="button"></button>
+            <button id="verdict-menu-btn" class="menu-item" type="button"></button>
+            <button id="post-pr-menu-btn" class="menu-item" type="button" style="display:none"></button>
+            <button id="notes-btn" class="menu-item" type="button"></button>
+            <div class="menu-divider"></div>
+            <div id="exp-sec-graph" class="menu-section-lbl"></div>
+            <button id="export-svg-btn" class="menu-item" type="button"></button>
+            <button id="export-png-btn" class="menu-item" type="button"></button>
+          </div>
+        </div>
+        <button id="settings-btn" class="btn-ghost" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span id="settings-btn-lbl"></span>
+        </button>
         <button id="cmdk-btn" class="btn-ghost" type="button">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
           <span id="cmdk-btn-lbl"></span>
           <kbd>⌘K</kbd>
         </button>
-        <button id="help-btn" class="btn-ghost icon-only" type="button">?</button>
-        <button id="theme-btn" class="btn-ghost icon-only" type="button"></button>
       </div>
     </header>
-
-    <div class="summary-strip">
-      <div id="summary-text" class="summary-text"></div>
-      <div class="summary-right">
-        <span id="progress-inline" class="progress-inline tabular"></span>
-        <button id="reset-progress-btn" class="btn-ghost" type="button" style="height:22px;padding:0 6px;font-size:10.5px"></button>
-      </div>
-    </div>
 
     <div id="high-risk-strip" class="high-risk-strip"></div>
     <div id="risk-drawer" class="risk-drawer"></div>
 
     <div id="workbench" class="workbench">
       <div id="rail-backdrop" class="rail-backdrop"></div>
+      <!-- TIER 2: Left Outline Rail with Compact Overview Card -->
       <aside id="outline-rail" class="outline-rail">
+        <div id="rail-overview-card" class="rail-overview-card">
+          <div id="ov-stats-row" class="ov-stats-row tabular"></div>
+          <div id="ov-progress-row" class="ov-progress-row tabular"></div>
+          <div id="ov-tldr" class="ov-tldr"></div>
+          <div class="ov-actions-row">
+            <button id="high-risk-only-btn" class="btn-ghost" type="button" style="height:22px;font-size:11px;display:none"></button>
+            <button id="verdict-quick-btn" class="btn-ghost" type="button" style="height:22px;font-size:11px"></button>
+          </div>
+        </div>
         <div class="rail-head">
           <span id="rail-title"></span>
           <span id="rail-count" class="mono tabular"></span>
@@ -1442,6 +1664,7 @@
         <div id="rail-noise-slot"></div>
       </aside>
 
+      <!-- TIER 3A: Impact Graph Pane -->
       <section id="pane-map" class="pane-map">
         <div class="pane-toolbar">
           <span class="pane-heading">
@@ -1449,8 +1672,7 @@
             <span id="map-title"></span>
           </span>
           <div class="pane-actions">
-            <button id="export-svg-btn" class="btn-ghost" type="button"></button>
-            <button id="export-png-btn" class="btn-ghost" type="button"></button>
+            <button id="map-high-only-btn" class="btn-ghost" type="button" style="display:none"></button>
           </div>
         </div>
 
@@ -1477,12 +1699,14 @@
 
       <div id="split-resizer" class="resizer" title="Drag to resize"></div>
 
+      <!-- TIER 3B: Code Walkthrough Pane with Guided Stepper & Clean View Dropdown -->
       <section id="pane-code" class="pane-code">
         <div class="pane-toolbar">
-          <span class="pane-heading">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>
-            <span id="code-title"></span>
-          </span>
+          <div class="step-nav-cluster">
+            <button id="step-prev-btn" class="btn-ghost icon-only" type="button" title="k">←</button>
+            <span id="step-nav-pill" class="step-nav-pill tabular"></span>
+            <button id="step-next-btn" class="btn-ghost icon-only" type="button" title="j">→</button>
+          </div>
           <div class="pane-actions">
             <div class="diff-search-wrap">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--fg-muted);flex-shrink:0"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
@@ -1492,14 +1716,200 @@
               <button id="diff-search-next" class="diff-search-nav" type="button" title="Enter">↓</button>
               <button id="diff-search-clear" class="diff-search-clear" type="button">×</button>
             </div>
-            <button id="fold-all-btn" class="btn-ghost" type="button"></button>
-            <button id="wrap-btn" class="btn-ghost" type="button"></button>
-            <div id="scope-seg" class="seg-group"></div>
             <div id="diffmode-seg" class="seg-group"></div>
+            <div class="menu-anchor">
+              <button id="view-menu-btn" class="btn-ghost" type="button">
+                <span id="view-menu-lbl"></span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"></path></svg>
+              </button>
+              <div id="view-menu" class="dropdown-menu" role="menu">
+                <div id="vm-sec-scope" class="menu-section-lbl"></div>
+                <div class="menu-inline-row"><div id="scope-seg" class="seg-group" style="width:100%"></div></div>
+                <div class="menu-divider"></div>
+                <div id="vm-sec-code" class="menu-section-lbl"></div>
+                <button id="wrap-btn" class="menu-item" type="button"></button>
+                <button id="fold-all-btn" class="menu-item" type="button"></button>
+                <button id="reset-progress-btn" class="menu-item" type="button"></button>
+                <div class="menu-divider"></div>
+                <button id="theme-btn" class="menu-item" type="button"></button>
+                <button id="help-btn" class="menu-item" type="button"></button>
+              </div>
+            </div>
           </div>
         </div>
         <div id="code-scroll" class="code-scroll"></div>
       </section>
+    </div>
+  </div>
+
+  <!-- Live GUI Modal: Repository & Diff Source Switcher -->
+  <div id="source-backdrop" class="cmdk-backdrop" role="dialog" aria-modal="true">
+    <div class="cmdk-dialog" style="max-width:600px">
+      <div class="cmdk-input-row">
+        <strong id="source-modal-title" style="flex:1;font-size:13px"></strong>
+        <kbd>ESC</kbd>
+      </div>
+      <div class="modal-body">
+        <div class="form-field">
+          <label id="src-repo-lbl" class="form-label" for="src-repo-input"></label>
+          <div style="display:flex;gap:6px">
+            <input id="src-repo-input" class="form-input mono" type="text" />
+            <button id="src-browse-btn" class="btn-ghost" type="button" style="height:31px"></button>
+            <button id="src-load-repo-btn" class="btn-ghost" type="button" style="height:31px"></button>
+          </div>
+        </div>
+        <div id="src-recent-wrap" class="recent-chips"></div>
+        <div id="src-dir-browser" class="dir-browser"></div>
+
+        <div class="form-field">
+          <span id="src-mode-lbl" class="form-label"></span>
+          <div id="src-mode-seg" class="seg-group" style="flex-wrap:wrap"></div>
+        </div>
+
+        <div id="src-branch-row" class="form-grid" style="display:none">
+          <div class="form-field">
+            <label id="src-base-lbl" class="form-label" for="src-base-select"></label>
+            <select id="src-base-select" class="form-select mono"></select>
+          </div>
+          <div class="form-field">
+            <label id="src-head-lbl" class="form-label" for="src-head-select"></label>
+            <select id="src-head-select" class="form-select mono"></select>
+          </div>
+        </div>
+
+        <div id="src-commit-row" class="form-field" style="display:none">
+          <label id="src-commit-lbl" class="form-label" for="src-commit-select"></label>
+          <select id="src-commit-select" class="form-select mono"></select>
+        </div>
+
+        <div id="src-range-row" class="form-field" style="display:none">
+          <label id="src-range-lbl" class="form-label" for="src-range-input"></label>
+          <input id="src-range-input" class="form-input mono" type="text" placeholder="main..HEAD" />
+        </div>
+
+        <div id="src-pr-row" class="form-field" style="display:none">
+          <label id="src-pr-lbl" class="form-label" for="src-pr-input"></label>
+          <input id="src-pr-input" class="form-input mono" type="text" placeholder="42" />
+        </div>
+
+        <div id="src-status" class="form-status"></div>
+      </div>
+      <div class="cmdk-foot">
+        <span id="src-foot-hint"></span>
+        <div style="display:flex;gap:8px">
+          <button id="src-cancel-btn" class="btn-ghost" type="button"></button>
+          <button id="src-analyze-btn" class="btn-ghost primary" type="button"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unified Settings & Engine Configuration Modal -->
+  <div id="settings-backdrop" class="cmdk-backdrop" role="dialog" aria-modal="true">
+    <div class="cmdk-dialog" style="max-width:580px">
+      <div class="cmdk-input-row">
+        <strong id="settings-modal-title" style="flex:1;font-size:13px"></strong>
+        <kbd>ESC</kbd>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-field">
+            <label id="set-theme-lbl" class="form-label" for="set-theme-select"></label>
+            <select id="set-theme-select" class="form-select"></select>
+          </div>
+          <div class="form-field">
+            <label id="set-ide-lbl" class="form-label" for="set-ide-select"></label>
+            <select id="set-ide-select" class="form-select">
+              <option value="vscode">VS Code</option>
+              <option value="cursor">Cursor</option>
+              <option value="idea">IntelliJ IDEA</option>
+              <option value="zed">Zed</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="set-live-section" style="display:none;flex-direction:column;gap:12px">
+          <div class="menu-divider"></div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label id="set-lang-lbl" class="form-label" for="set-lang-select"></label>
+              <select id="set-lang-select" class="form-select">
+                <option value="zh">简体中文</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label id="set-provider-lbl" class="form-label" for="set-provider-select"></label>
+              <select id="set-provider-select" class="form-select">
+                <option value="none">Offline Static AST</option>
+                <option value="ollama">Ollama (Local)</option>
+                <option value="openai">OpenAI / Compatible</option>
+                <option value="anthropic">Anthropic</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label id="set-model-lbl" class="form-label" for="set-model-input"></label>
+              <input id="set-model-input" class="form-input mono" type="text" placeholder="qwen2.5-coder:7b" />
+            </div>
+            <div class="form-field">
+              <label id="set-baseurl-lbl" class="form-label" for="set-baseurl-input"></label>
+              <input id="set-baseurl-input" class="form-input mono" type="text" placeholder="http://127.0.0.1:11434" />
+            </div>
+            <div class="form-field full">
+              <label id="set-apikey-lbl" class="form-label" for="set-apikey-input"></label>
+              <input id="set-apikey-input" class="form-input mono" type="password" autocomplete="off" />
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px">
+            <label class="form-check-row"><input id="set-rule-untested" type="checkbox" checked /><span id="set-rule-untested-lbl"></span></label>
+            <label class="form-check-row"><input id="set-rule-sensitive" type="checkbox" checked /><span id="set-rule-sensitive-lbl"></span></label>
+          </div>
+
+          <div class="form-field">
+            <label id="set-ignore-lbl" class="form-label" for="set-ignore-input"></label>
+            <textarea id="set-ignore-input" class="form-textarea" placeholder="*.generated.ts"></textarea>
+          </div>
+        </div>
+
+        <div id="set-status" class="form-status"></div>
+      </div>
+      <div class="cmdk-foot">
+        <div style="display:flex;gap:6px">
+          <button id="set-test-llm-btn" class="btn-ghost" type="button" style="display:none"></button>
+          <button id="set-save-yml-btn" class="btn-ghost" type="button" style="display:none"></button>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button id="set-close-btn" class="btn-ghost" type="button"></button>
+          <button id="set-apply-btn" class="btn-ghost primary" type="button" style="display:none"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Review Verdict & PR Comment Modal -->
+  <div id="verdict-backdrop" class="cmdk-backdrop" role="dialog" aria-modal="true">
+    <div class="cmdk-dialog" style="max-width:600px">
+      <div class="cmdk-input-row">
+        <strong id="verdict-modal-title" style="flex:1;font-size:13px"></strong>
+        <kbd>ESC</kbd>
+      </div>
+      <div class="modal-body">
+        <div id="verdict-seg" class="seg-group" style="align-self:flex-start"></div>
+        <div id="verdict-pr-row" class="form-field" style="display:none">
+          <label id="verdict-pr-lbl" class="form-label" for="verdict-pr-input"></label>
+          <input id="verdict-pr-input" class="form-input mono" type="text" placeholder="42" />
+        </div>
+        <textarea id="verdict-textarea" class="form-textarea" style="min-height:190px"></textarea>
+        <div id="verdict-status" class="form-status"></div>
+      </div>
+      <div class="cmdk-foot">
+        <span id="verdict-foot-hint"></span>
+        <div style="display:flex;gap:8px">
+          <button id="verdict-copy-btn" class="btn-ghost" type="button"></button>
+          <button id="verdict-post-btn" class="btn-ghost primary" type="button" style="display:none"></button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1555,293 +1965,445 @@
     (function () {
       "use strict";
       const NS = "http://www.w3.org/2000/svg";
-      const story = JSON.parse(document.getElementById("diffstory-data").textContent || "{}");
-      const isZh = (story.lang || "en").toLowerCase().startsWith("zh");
+      let story = JSON.parse(document.getElementById("diffstory-data").textContent || "{}");
+      const liveGui = story.gui_context && story.gui_context.enabled ? story.gui_context : null;
+      let isZh = (story.lang || "en").toLowerCase().startsWith("zh");
 
       /* ==================== 100% Complete Bilingual i18n Dictionary ==================== */
-      const I18N = isZh
-        ? {
-            modeStatic: "静态 AST",
-            modeLlm: "LLM 校验",
-            filesUnit: "个文件",
-            breakingUnit: "处破坏性变更",
-            alertsUnit: "项风险",
-            zeroAlerts: "无风险告警",
-            layoutSplit: "分栏",
-            layoutCode: "代码",
-            layoutMap: "图谱",
-            copyPrMd: "复制 PR 摘要",
-            copiedPrMd: "已复制 Markdown",
-            searchBtn: "搜索",
-            summaryLabel: "摘要",
-            viewedLabel: "已审阅",
-            highRiskLead: "高危关注",
-            viewAllAlerts: "查看全部",
-            hideAlerts: "收起告警",
-            railTitle: "阅读大纲",
-            railAll: "全部",
-            railUnread: "未看",
-            railRisks: "风险",
-            mapTitle: "变更影响图",
-            codeTitle: "代码审查",
-            exportSvg: "导出 SVG",
-            exportPng: "导出 PNG",
-            fit: "自适应",
-            wrap: "换行",
-            scopeFocused: "当前步骤",
-            scopeAll: "全部步骤",
-            diffUnified: "合并",
-            diffSplit: "对比",
-            stepPrefix: "步骤",
-            markStepDone: "标记完成",
-            stepDone: "已完成",
-            copyPath: "复制路径",
-            copied: "已复制",
-            collapse: "折叠",
-            expand: "展开",
-            viewed: "已看",
-            showMoreLines: "展开其余",
-            linesUnit: "行 Diff",
-            noiseSummary: "已折叠噪音文件",
-            emptyCode: "当前筛选条件下暂无代码改动。",
-            emptyMap: "暂无可绘制的活跃文件节点。",
-            cmdkPlaceholder: "跳转文件、符号、风险告警或执行命令...",
-            cmdkHint: "↑↓ 选择 · Enter 跳转 · Esc 关闭",
-            cmdToggleTheme: "切换明暗主题",
-            cmdToggleDiff: "切换合并 / 左右对比 Diff",
-            cmdToggleWrap: "切换代码自动换行",
-            cmdToggleRisks: "展开 / 收起风险雷达",
-            cmdCopyMd: "复制 GitHub PR Markdown 摘要",
-            cmdExportSvg: "导出影响图为 SVG",
-            cmdExportPng: "导出影响图为高清 PNG",
-            cmdFitGraph: "重置影响图视角",
-            legBreaking: "破坏性 / 高危",
-            legWarn: "缺单测 / 警告",
-            legTest: "测试",
-            legExt: "未改动的受影响调用方",
-            tagBreaking: "破坏性",
-            tagWarn: "需检查",
-            tagTest: "测试",
-            tagConfig: "配置",
-            tagExt: "外部调用",
-            tagCore: "核心",
-            tagCaller: "调用方",
-            tagEntry: "入口",
-            untouchedSub: "未包含在本次 Diff 中",
-            inspJump: "定位 Diff",
-            inspClose: "关闭",
-            inspNoSig: "本文件无破坏性或公开签名变更。",
-            inspCallers: "受影响调用方",
-            inspUpdated: "已更新",
-            inspUntouched: "未修改",
-            layerPrefix: "层级",
-            layerCore: "核心与契约",
-            layerLeaf: "测试与外围影响",
-            ariaTheme: "切换明暗主题 (t)",
-            ariaHelp: "键盘快捷键速查 (?)",
-            ariaRail: "展开 / 收起左侧大纲 ([)",
-            diffSearchPlaceholder: "搜 Diff 内容...",
-            foldAll: "全部折叠",
-            expandAll: "全部展开",
-            budgetOmittedPrefix: "已达单文件渲染上限，后续 ",
-            budgetOmittedSuffix: " 行 Diff 已省略 — 建议在本地编辑器查看完整文件",
-            inspExtCallAt: "未包含在本次 Diff 中 — 建议复核以下调用点",
-            badgeAdded: "新增",
-            badgeDeleted: "删除",
-            badgeRenamed: "重命名",
-            pureRenameNote: "文件已重命名（内容无改动）：",
-            emptyHunkNote: "无行级代码改动（仅模式变更或空文件）。",
-            addNoteBtn: "+ 批注",
-            notesBtn: "批注",
-            noteLinePh: "行号",
-            noteTextPh: "输入审查批注，按 Enter 保存...",
-            noteSave: "保存",
-            noteDelete: "删除",
-            notesModalTitle: "本地审查批注",
-            notesEmpty: "暂无批注。点击任意文件头的「+ 批注」或直接点击 Diff 行号即可快速记录。",
-            copyNotesBtn: "复制 Review Markdown",
-            copiedNotesBtn: "已复制批注",
-            notesModalFoot: "批注保存在本地浏览器中，可一键粘贴为 GitHub PR Review 评论",
-            stepNextAction: "完成本步并进入下一步 →",
-            stepFinishLast: "标记全部步骤已完成 ✓",
-            stepFooterHint: "本步骤结束",
-            noteShortUnit: "条批注",
-            noteFileLoc: "整文件",
-            clearNotesBtn: "清空全部",
-            resetProgressBtn: "重置进度",
-            copyFailed: "复制失败",
-            resizerTip: "拖动调整左右分栏宽度",
-            cmdOpenNotes: "打开本地审查批注面板",
-            cmdToggleFoldAll: "全部折叠 / 展开所有文件",
-            cmdResetProgress: "重置本地审阅进度",
-            tagFile: "文件",
-            tagSymbol: "符号",
-            tagCmd: "命令",
-            sevLabels: { high: "高危", medium: "中危", low: "低危", info: "提示" },
-            catLabels: { breaking: "破坏性", core: "核心", caller: "调用方", test: "测试", config: "配置" },
-            noiseLabels: {
-              lockfile: "锁文件",
-              generated: "自动生成",
-              binary: "二进制",
-              formatting_only: "仅格式化",
-              ignored_pattern: "忽略规则",
-            },
-            helpTitle: "键盘快捷键",
-            helpFoot: "按 ? 或 Esc 关闭",
-            shortcuts: [
-              ["⌘K / /", "打开命令面板"],
-              ["Shift+F", "在 Diff 内容中搜索"],
-              ["[", "展开 / 收起左侧大纲"],
-              ["j / k", "下一步 / 上一步"],
-              ["s", "切换合并 / 左右对比"],
-              ["w", "切换代码自动换行"],
-              ["r", "展开 / 收起风险雷达"],
-              ["f", "自适应重置影响图"],
-              ["t", "切换明暗主题"],
-              ["Esc", "清除选中 / 关闭浮层"],
-            ],
-          }
-        : {
-            modeStatic: "Static AST",
-            modeLlm: "LLM Grounded",
-            filesUnit: "files",
-            breakingUnit: "breaking",
-            alertsUnit: "alerts",
-            zeroAlerts: "0 alerts",
-            layoutSplit: "Split",
-            layoutCode: "Code",
-            layoutMap: "Map",
-            copyPrMd: "Copy PR MD",
-            copiedPrMd: "Copied MD",
-            searchBtn: "Search",
-            summaryLabel: "Summary",
-            viewedLabel: "viewed",
-            highRiskLead: "High Priority",
-            viewAllAlerts: "All",
-            hideAlerts: "Hide",
-            railTitle: "Outline",
-            railAll: "All",
-            railUnread: "Unread",
-            railRisks: "Risks",
-            mapTitle: "Impact Graph",
-            codeTitle: "Code Review",
-            exportSvg: "SVG",
-            exportPng: "PNG",
-            fit: "Fit",
-            wrap: "Wrap",
-            scopeFocused: "Current Step",
-            scopeAll: "All Steps",
-            diffUnified: "Unified",
-            diffSplit: "Split",
-            stepPrefix: "Step",
-            markStepDone: "Mark Done",
-            stepDone: "Done",
-            copyPath: "Copy",
-            copied: "Copied",
-            collapse: "Fold",
-            expand: "Expand",
-            viewed: "Viewed",
-            showMoreLines: "Show remaining",
-            linesUnit: "diff lines",
-            noiseSummary: "Collapsed noise files",
-            emptyCode: "No file changes to display.",
-            emptyMap: "No active source nodes to map.",
-            cmdkPlaceholder: "Jump to file, symbol, risk alert, or run a command...",
-            cmdkHint: "↑↓ navigate · Enter select · Esc close",
-            cmdToggleTheme: "Toggle Light / Dark theme",
-            cmdToggleDiff: "Switch Unified / Split diff",
-            cmdToggleWrap: "Toggle code line wrap",
-            cmdToggleRisks: "Toggle Risk Radar drawer",
-            cmdCopyMd: "Copy GitHub PR Markdown summary",
-            cmdExportSvg: "Export Impact Graph as SVG",
-            cmdExportPng: "Export Impact Graph as 2x PNG",
-            cmdFitGraph: "Fit Impact Graph to viewport",
-            legBreaking: "Breaking / High",
-            legWarn: "Untested / Warn",
-            legTest: "Test",
-            legExt: "Untouched Caller",
-            tagBreaking: "BREAKING",
-            tagWarn: "CHECK",
-            tagTest: "TEST",
-            tagConfig: "CONFIG",
-            tagExt: "EXTERNAL",
-            tagCore: "CORE",
-            tagCaller: "CALLER",
-            tagEntry: "ENTRY",
-            untouchedSub: "Untouched outside diff",
-            inspJump: "Jump to Diff",
-            inspClose: "Close",
-            inspNoSig: "No signature changes detected in this file.",
-            inspCallers: "Callers",
-            inspUpdated: "updated",
-            inspUntouched: "untouched",
-            layerPrefix: "Layer",
-            layerCore: "Core & Contracts",
-            layerLeaf: "Tests & Impact",
-            ariaTheme: "Toggle Light / Dark theme (t)",
-            ariaHelp: "Keyboard shortcuts (?)",
-            ariaRail: "Toggle outline sidebar ([)",
-            diffSearchPlaceholder: "Filter diff...",
-            foldAll: "Fold All",
-            expandAll: "Expand All",
-            budgetOmittedPrefix: "Single-file render cap reached (",
-            budgetOmittedSuffix: " more lines omitted) — inspect full file locally",
-            inspExtCallAt: "Untouched outside diff — verify call site(s)",
-            badgeAdded: "ADDED",
-            badgeDeleted: "DELETED",
-            badgeRenamed: "RENAMED",
-            pureRenameNote: "File renamed with no content changes: ",
-            emptyHunkNote: "No line-level diff hunks (empty or mode-only change).",
-            addNoteBtn: "+ Note",
-            notesBtn: "Notes",
-            noteLinePh: "Line",
-            noteTextPh: "Write a review note, press Enter to save...",
-            noteSave: "Save",
-            noteDelete: "Delete",
-            notesModalTitle: "Review Notes",
-            notesEmpty: "No review notes yet. Click '+ Note' on any file or click a diff line number to add one.",
-            copyNotesBtn: "Copy Review MD",
-            copiedNotesBtn: "Copied Notes",
-            notesModalFoot: "Saved locally in your browser — copy & paste straight into a GitHub PR review",
-            stepNextAction: "Complete & Next Step →",
-            stepFinishLast: "Finish Final Step ✓",
-            stepFooterHint: "End of step",
-            noteShortUnit: "notes",
-            noteFileLoc: "FILE",
-            clearNotesBtn: "Clear All",
-            resetProgressBtn: "Reset",
-            copyFailed: "Copy failed",
-            resizerTip: "Drag to resize split panes",
-            cmdOpenNotes: "Open Review Notes modal",
-            cmdToggleFoldAll: "Fold or expand all files",
-            cmdResetProgress: "Reset local review progress",
-            tagFile: "FILE",
-            tagSymbol: "SYMBOL",
-            tagCmd: "CMD",
-            sevLabels: { high: "HIGH", medium: "MEDIUM", low: "LOW", info: "INFO" },
-            catLabels: { breaking: "BREAKING", core: "CORE", caller: "CALLER", test: "TEST", config: "CONFIG" },
-            noiseLabels: {
-              lockfile: "lockfile",
-              generated: "generated",
-              binary: "binary",
-              formatting_only: "formatting",
-              ignored_pattern: "ignored",
-            },
-            helpTitle: "Keyboard Shortcuts",
-            helpFoot: "Press ? or Esc to close",
-            shortcuts: [
-              ["⌘K / /", "Open command palette"],
-              ["Shift+F", "Search inside diff content"],
-              ["[", "Toggle outline sidebar"],
-              ["j / k", "Next / previous step"],
-              ["s", "Switch Unified / Split diff"],
-              ["w", "Toggle code line wrap"],
-              ["r", "Toggle Risk Radar drawer"],
-              ["f", "Fit impact graph"],
-              ["t", "Toggle Light / Dark theme"],
-              ["Esc", "Clear selection / close"],
-            ],
-          };
+      function getI18n(zh) {
+        return zh
+          ? {
+              modeStatic: "静态 AST",
+              modeLlm: "LLM 校验",
+              filesUnit: "个文件",
+              breakingUnit: "处破坏性",
+              alertsUnit: "项风险",
+              zeroAlerts: "无风险",
+              layoutSplit: "导览",
+              layoutCode: "纯代码",
+              layoutMap: "全景图",
+              copyPrMd: "复制 PR Markdown 摘要",
+              copiedPrMd: "已复制 Markdown",
+              searchBtn: "搜索",
+              summaryLabel: "摘要",
+              viewedLabel: "已审阅",
+              highRiskLead: "高危关注",
+              viewAllAlerts: "查看全部",
+              hideAlerts: "收起告警",
+              railTitle: "阅读大纲",
+              railAll: "全部",
+              railUnread: "未看",
+              railRisks: "风险",
+              mapTitle: "变更影响图",
+              codeTitle: "代码审查",
+              exportMenu: "导出 / 分享",
+              viewMenu: "视图",
+              settingsBtn: "设置",
+              expSecShare: "报告与审查结论",
+              expSecGraph: "影响图图片",
+              downloadHtml: "下载离线 HTML 报告",
+              verdictMenu: "生成审查结论 (LGTM / 修改)",
+              postPrMenu: "发布评论到 GitHub PR",
+              vmSecScope: "步骤显示范围",
+              vmSecCode: "代码阅读选项",
+              highRiskOnly: "仅看高危",
+              highRiskOnlyOn: "仅高危 · 开",
+              verdictQuick: "审查结论",
+              openInIde: "IDE",
+              openInIdeTip: "在编辑器中打开",
+              reanalyzeTip: "重新分析当前改动",
+              switchRepoTip: "点击切换本地仓库、分支、提交或 PR",
+              reviewCompleteTitle: "全部文件已审阅完成！",
+              reviewCompleteAction: "生成审查结论 →",
+              exportSvg: "导出 SVG 矢量图",
+              exportPng: "导出 2x 高清 PNG",
+              fit: "自适应",
+              wrap: "代码自动换行",
+              scopeFocused: "仅当前步",
+              scopeAll: "全部步骤",
+              diffUnified: "合并",
+              diffSplit: "对比",
+              stepPrefix: "步骤",
+              markStepDone: "标记完成",
+              stepDone: "已完成",
+              copyPath: "复制",
+              copied: "已复制",
+              collapse: "折叠",
+              expand: "展开",
+              viewed: "已看",
+              showMoreLines: "展开其余",
+              linesUnit: "行 Diff",
+              noiseSummary: "已折叠噪音文件",
+              emptyCode: "当前筛选条件下暂无代码改动。",
+              emptyMap: "暂无可绘制的活跃文件节点。",
+              cmdkPlaceholder: "跳转文件、符号、风险告警或执行命令...",
+              cmdkHint: "↑↓ 选择 · Enter 跳转 · Esc 关闭",
+              cmdToggleTheme: "切换明暗主题",
+              cmdToggleDiff: "切换合并 / 左右对比 Diff",
+              cmdToggleWrap: "切换代码自动换行",
+              cmdToggleRisks: "展开 / 收起风险雷达",
+              cmdCopyMd: "复制 GitHub PR Markdown 摘要",
+              cmdExportSvg: "导出影响图为 SVG",
+              cmdExportPng: "导出影响图为高清 PNG",
+              cmdFitGraph: "重置影响图视角",
+              cmdOpenSource: "切换仓库 / 分支 / 提交 / PR",
+              cmdOpenSettings: "打开设置与引擎配置",
+              cmdOpenVerdict: "生成审查结论与 PR 评论",
+              cmdToggleHighOnly: "切换「仅看高危」过滤",
+              legBreaking: "破坏性 / 高危",
+              legWarn: "缺单测 / 警告",
+              legTest: "测试",
+              legExt: "未改动的受影响调用方",
+              tagBreaking: "破坏性",
+              tagWarn: "需检查",
+              tagTest: "测试",
+              tagConfig: "配置",
+              tagExt: "外部调用",
+              tagCore: "核心",
+              tagCaller: "调用方",
+              tagEntry: "入口",
+              untouchedSub: "未包含在本次 Diff 中",
+              inspJump: "定位 Diff",
+              inspClose: "关闭",
+              inspNoSig: "本文件无破坏性或公开签名变更。",
+              inspCallers: "受影响调用方",
+              inspUpdated: "已更新",
+              inspUntouched: "未修改",
+              layerPrefix: "层级",
+              layerCore: "核心与契约",
+              layerLeaf: "测试与外围影响",
+              ariaTheme: "切换明暗主题",
+              themeToLight: "切换浅色主题",
+              themeToDark: "切换暗色主题",
+              ariaHelp: "键盘快捷键",
+              ariaRail: "展开 / 收起左侧大纲 ([)",
+              diffSearchPlaceholder: "搜 Diff...",
+              foldAll: "全部折叠",
+              expandAll: "全部展开",
+              budgetOmittedPrefix: "已达单文件渲染上限，后续 ",
+              budgetOmittedSuffix: " 行 Diff 已省略 — 建议在本地编辑器查看完整文件",
+              inspExtCallAt: "未包含在本次 Diff 中 — 建议复核以下调用点",
+              badgeAdded: "新增",
+              badgeDeleted: "删除",
+              badgeRenamed: "重命名",
+              pureRenameNote: "文件已重命名（内容无改动）：",
+              emptyHunkNote: "无行级代码改动（仅模式变更或空文件）。",
+              addNoteBtn: "+ 批注",
+              notesBtn: "本地审查批注",
+              noteLinePh: "行号",
+              noteTextPh: "输入审查批注，按 Enter 保存...",
+              noteSave: "保存",
+              noteDelete: "删除",
+              notesModalTitle: "本地审查批注",
+              notesEmpty: "暂无批注。点击任意文件头的「+ 批注」或直接点击 Diff 行号即可快速记录。",
+              copyNotesBtn: "复制 Review Markdown",
+              copiedNotesBtn: "已复制批注",
+              notesModalFoot: "批注保存在本地浏览器中，可一键粘贴为 GitHub PR Review 评论",
+              stepNextAction: "完成本步并进入下一步 →",
+              stepFinishLast: "标记全部步骤已完成 ✓",
+              stepFooterHint: "本步骤结束",
+              noteShortUnit: "条批注",
+              noteFileLoc: "整文件",
+              clearNotesBtn: "清空全部",
+              resetProgressBtn: "重置审阅进度",
+              copyFailed: "复制失败",
+              resizerTip: "拖动调整左右分栏宽度",
+              cmdOpenNotes: "打开本地审查批注面板",
+              cmdToggleFoldAll: "全部折叠 / 展开所有文件",
+              cmdResetProgress: "重置本地审阅进度",
+              tagFile: "文件",
+              tagSymbol: "符号",
+              tagCmd: "命令",
+              sevLabels: { high: "高危", medium: "中危", low: "低危", info: "提示" },
+              catLabels: { breaking: "破坏性", core: "核心", caller: "调用方", test: "测试", config: "配置" },
+              noiseLabels: {
+                lockfile: "锁文件",
+                generated: "自动生成",
+                binary: "二进制",
+                formatting_only: "仅格式化",
+                ignored_pattern: "忽略规则",
+              },
+              helpTitle: "键盘快捷键",
+              helpFoot: "按 ? 或 Esc 关闭",
+              sourceTitle: "切换仓库与 Diff 对比范围",
+              srcRepoLbl: "本地 Git 仓库路径",
+              srcBrowse: "浏览文件夹",
+              srcLoadRepo: "读取分支",
+              srcModeLbl: "对比模式",
+              srcBaseLbl: "基准分支 (Base)",
+              srcHeadLbl: "目标分支 (Head)",
+              srcCommitLbl: "选择单个提交",
+              srcRangeLbl: "自定义 Git Range",
+              srcPrLbl: "GitHub Pull Request 编号（需安装 gh CLI）",
+              srcFootHint: "完全在本地分析，无需敲任何命令行参数",
+              srcCancel: "取消",
+              srcAnalyze: "开始分析",
+              srcModes: [
+                ["auto", "自动检测"],
+                ["unstaged", "工作区未提交"],
+                ["staged", "暂存区 Staged"],
+                ["branch", "分支对比"],
+                ["commit", "单次提交"],
+                ["range", "自定义区间"],
+                ["pr", "GitHub PR"],
+              ],
+              settingsTitle: "工作台设置与分析引擎",
+              setThemeLbl: "界面主题",
+              setThemeDark: "暗色 (Obsidian)",
+              setThemeLight: "浅色 (Geist)",
+              setIdeLbl: "默认跳转 IDE",
+              setLangLbl: "分析报告语言",
+              setProviderLbl: "分析引擎 / LLM 提供商",
+              setModelLbl: "模型名称",
+              setBaseUrlLbl: "自定义 Endpoint URL（可选）",
+              setApiKeyLbl: "临时 API Key（仅本次会话生效，绝不写入配置文件）",
+              setRuleUntested: "检查缺少单测的公开逻辑变更",
+              setRuleSensitive: "扫描高危安全模式（eval/SQL/私钥/TLS）",
+              setIgnoreLbl: "自定义忽略规则（每行一条 glob）",
+              setTestLlm: "测试 LLM 连通性",
+              setSaveYml: "保存到 .diffstory.yml",
+              setClose: "关闭",
+              setApply: "应用并重新分析",
+              verdictTitle: "生成审查结论与 PR 评论",
+              verdictApprove: "✓ Approve (LGTM)",
+              verdictComment: "💬 Comment",
+              verdictChanges: "✗ Request Changes",
+              verdictPrLbl: "目标 GitHub PR 编号",
+              verdictFoot: "可直接复制粘贴到 GitHub Review，或在 GUI 模式下调用 gh 一键发布",
+              verdictCopy: "复制评论",
+              verdictCopied: "已复制评论",
+              verdictPost: "发布到 GitHub PR",
+              analyzingMsg: "正在分析 Git Diff 与 AST 影响图...",
+              shortcuts: [
+                ["⌘K / /", "打开命令面板"],
+                ["Shift+F", "在 Diff 内容中搜索"],
+                ["[", "展开 / 收起左侧大纲"],
+                ["j / k", "下一步 / 上一步"],
+                ["s", "切换合并 / 左右对比"],
+                ["w", "切换代码自动换行"],
+                ["r", "展开 / 收起风险雷达"],
+                ["f", "自适应重置影响图"],
+                ["t", "切换明暗主题"],
+                ["Esc", "清除选中 / 关闭浮层"],
+              ],
+            }
+          : {
+              modeStatic: "Static AST",
+              modeLlm: "LLM Grounded",
+              filesUnit: "files",
+              breakingUnit: "breaking",
+              alertsUnit: "alerts",
+              zeroAlerts: "0 alerts",
+              layoutSplit: "Tour",
+              layoutCode: "Code",
+              layoutMap: "Map",
+              copyPrMd: "Copy PR Markdown",
+              copiedPrMd: "Copied MD",
+              searchBtn: "Search",
+              summaryLabel: "Summary",
+              viewedLabel: "viewed",
+              highRiskLead: "High Priority",
+              viewAllAlerts: "All",
+              hideAlerts: "Hide",
+              railTitle: "Outline",
+              railAll: "All",
+              railUnread: "Unread",
+              railRisks: "Risks",
+              mapTitle: "Impact Graph",
+              codeTitle: "Code Review",
+              exportMenu: "Export",
+              viewMenu: "View",
+              settingsBtn: "Settings",
+              expSecShare: "Report & Review",
+              expSecGraph: "Graph Image",
+              downloadHtml: "Download Offline HTML",
+              verdictMenu: "Review Verdict (LGTM / Changes)",
+              postPrMenu: "Post Comment to GitHub PR",
+              vmSecScope: "Step Scope",
+              vmSecCode: "Code Display",
+              highRiskOnly: "High-Risk Only",
+              highRiskOnlyOn: "High-Risk · ON",
+              verdictQuick: "Verdict",
+              openInIde: "IDE",
+              openInIdeTip: "Open in editor",
+              reanalyzeTip: "Re-analyze current diff",
+              switchRepoTip: "Switch local repository, branch, commit, or PR",
+              reviewCompleteTitle: "All files reviewed!",
+              reviewCompleteAction: "Generate Verdict →",
+              exportSvg: "Export SVG Vector",
+              exportPng: "Export 2x PNG",
+              fit: "Fit",
+              wrap: "Wrap Code Lines",
+              scopeFocused: "Current Step",
+              scopeAll: "All Steps",
+              diffUnified: "Unified",
+              diffSplit: "Split",
+              stepPrefix: "Step",
+              markStepDone: "Mark Done",
+              stepDone: "Done",
+              copyPath: "Copy",
+              copied: "Copied",
+              collapse: "Fold",
+              expand: "Expand",
+              viewed: "Viewed",
+              showMoreLines: "Show remaining",
+              linesUnit: "diff lines",
+              noiseSummary: "Collapsed noise files",
+              emptyCode: "No file changes match the current filter.",
+              emptyMap: "No active source nodes to map.",
+              cmdkPlaceholder: "Jump to file, symbol, risk alert, or run a command...",
+              cmdkHint: "↑↓ navigate · Enter select · Esc close",
+              cmdToggleTheme: "Toggle Light / Dark theme",
+              cmdToggleDiff: "Switch Unified / Split diff",
+              cmdToggleWrap: "Toggle code line wrap",
+              cmdToggleRisks: "Toggle Risk Radar drawer",
+              cmdCopyMd: "Copy GitHub PR Markdown summary",
+              cmdExportSvg: "Export Impact Graph as SVG",
+              cmdExportPng: "Export Impact Graph as 2x PNG",
+              cmdFitGraph: "Fit Impact Graph to viewport",
+              cmdOpenSource: "Switch Repo / Branch / Commit / PR",
+              cmdOpenSettings: "Open Workbench Settings",
+              cmdOpenVerdict: "Generate Review Verdict & PR Comment",
+              cmdToggleHighOnly: "Toggle High-Risk Only filter",
+              legBreaking: "Breaking / High",
+              legWarn: "Untested / Warn",
+              legTest: "Test",
+              legExt: "Untouched Caller",
+              tagBreaking: "BREAKING",
+              tagWarn: "CHECK",
+              tagTest: "TEST",
+              tagConfig: "CONFIG",
+              tagExt: "EXTERNAL",
+              tagCore: "CORE",
+              tagCaller: "CALLER",
+              tagEntry: "ENTRY",
+              untouchedSub: "Untouched outside diff",
+              inspJump: "Jump to Diff",
+              inspClose: "Close",
+              inspNoSig: "No signature changes detected in this file.",
+              inspCallers: "Callers",
+              inspUpdated: "updated",
+              inspUntouched: "untouched",
+              layerPrefix: "Layer",
+              layerCore: "Core & Contracts",
+              layerLeaf: "Tests & Impact",
+              ariaTheme: "Toggle Light / Dark theme",
+              themeToLight: "Switch to Light Theme",
+              themeToDark: "Switch to Dark Theme",
+              ariaHelp: "Keyboard Shortcuts",
+              ariaRail: "Toggle outline sidebar ([)",
+              diffSearchPlaceholder: "Filter diff...",
+              foldAll: "Fold All Files",
+              expandAll: "Expand All Files",
+              budgetOmittedPrefix: "Single-file render cap reached (",
+              budgetOmittedSuffix: " more lines omitted) — inspect full file locally",
+              inspExtCallAt: "Untouched outside diff — verify call site(s)",
+              badgeAdded: "ADDED",
+              badgeDeleted: "DELETED",
+              badgeRenamed: "RENAMED",
+              pureRenameNote: "File renamed with no content changes: ",
+              emptyHunkNote: "No line-level diff hunks (empty or mode-only change).",
+              addNoteBtn: "+ Note",
+              notesBtn: "Review Notes",
+              noteLinePh: "Line",
+              noteTextPh: "Write a review note, press Enter to save...",
+              noteSave: "Save",
+              noteDelete: "Delete",
+              notesModalTitle: "Review Notes",
+              notesEmpty: "No review notes yet. Click '+ Note' on any file or click a diff line number to add one.",
+              copyNotesBtn: "Copy Review MD",
+              copiedNotesBtn: "Copied Notes",
+              notesModalFoot: "Saved locally in your browser — copy & paste straight into a GitHub PR review",
+              stepNextAction: "Complete & Next Step →",
+              stepFinishLast: "Finish Final Step ✓",
+              stepFooterHint: "End of step",
+              noteShortUnit: "notes",
+              noteFileLoc: "FILE",
+              clearNotesBtn: "Clear All",
+              resetProgressBtn: "Reset Review Progress",
+              copyFailed: "Copy failed",
+              resizerTip: "Drag to resize split panes",
+              cmdOpenNotes: "Open Review Notes modal",
+              cmdToggleFoldAll: "Fold or expand all files",
+              cmdResetProgress: "Reset local review progress",
+              tagFile: "FILE",
+              tagSymbol: "SYMBOL",
+              tagCmd: "CMD",
+              sevLabels: { high: "HIGH", medium: "MEDIUM", low: "LOW", info: "INFO" },
+              catLabels: { breaking: "BREAKING", core: "CORE", caller: "CALLER", test: "TEST", config: "CONFIG" },
+              noiseLabels: {
+                lockfile: "lockfile",
+                generated: "generated",
+                binary: "binary",
+                formatting_only: "formatting",
+                ignored_pattern: "ignored",
+              },
+              helpTitle: "Keyboard Shortcuts",
+              helpFoot: "Press ? or Esc to close",
+              sourceTitle: "Switch Repository & Diff Source",
+              srcRepoLbl: "Local Git Repository Path",
+              srcBrowse: "Browse",
+              srcLoadRepo: "Load Refs",
+              srcModeLbl: "Comparison Mode",
+              srcBaseLbl: "Base Branch",
+              srcHeadLbl: "Head Branch",
+              srcCommitLbl: "Select Single Commit",
+              srcRangeLbl: "Custom Git Range",
+              srcPrLbl: "GitHub Pull Request # (requires gh CLI)",
+              srcFootHint: "100% local GUI — zero CLI commands needed",
+              srcCancel: "Cancel",
+              srcAnalyze: "Analyze",
+              srcModes: [
+                ["auto", "Auto"],
+                ["unstaged", "Working Tree"],
+                ["staged", "Staged"],
+                ["branch", "Branches"],
+                ["commit", "Commit"],
+                ["range", "Range"],
+                ["pr", "GitHub PR"],
+              ],
+              settingsTitle: "Settings & Analysis Engine",
+              setThemeLbl: "Appearance",
+              setThemeDark: "Dark (Obsidian)",
+              setThemeLight: "Light (Geist)",
+              setIdeLbl: "Preferred IDE",
+              setLangLbl: "Report Language",
+              setProviderLbl: "Engine / LLM Provider",
+              setModelLbl: "Model Name",
+              setBaseUrlLbl: "Custom Endpoint URL (optional)",
+              setApiKeyLbl: "Session API Key (never saved to .diffstory.yml)",
+              setRuleUntested: "Warn on modified public logic without tests",
+              setRuleSensitive: "Scan sensitive patterns (eval/SQL/keys/TLS)",
+              setIgnoreLbl: "Custom Ignore Patterns (one glob per line)",
+              setTestLlm: "Test Connection",
+              setSaveYml: "Save .diffstory.yml",
+              setClose: "Close",
+              setApply: "Apply & Re-analyze",
+              verdictTitle: "Review Verdict & PR Comment",
+              verdictApprove: "✓ Approve (LGTM)",
+              verdictComment: "💬 Comment",
+              verdictChanges: "✗ Request Changes",
+              verdictPrLbl: "Target GitHub PR #",
+              verdictFoot: "Copy straight into GitHub Review, or post via gh CLI in live GUI mode",
+              verdictCopy: "Copy Review",
+              verdictCopied: "Copied Review",
+              verdictPost: "Post to GitHub PR",
+              analyzingMsg: "Analyzing Git diff & AST impact graph...",
+              shortcuts: [
+                ["⌘K / /", "Open command palette"],
+                ["Shift+F", "Search inside diff content"],
+                ["[", "Toggle outline sidebar"],
+                ["j / k", "Next / previous step"],
+                ["s", "Switch Unified / Split diff"],
+                ["w", "Toggle code line wrap"],
+                ["r", "Toggle Risk Radar drawer"],
+                ["f", "Fit impact graph"],
+                ["t", "Toggle Light / Dark theme"],
+                ["Esc", "Clear selection / close"],
+              ],
+            };
+      }
+      let I18N = getI18n(isZh);
 
       function localizeSeverity(sev) {
         return (I18N.sevLabels && I18N.sevLabels[sev]) || String(sev || "").toUpperCase();
@@ -1874,21 +2436,29 @@
         }
         return (h >>> 0).toString(16);
       }
-      const keyBase = "diffstory:v4:" + (story.repo_name || "") + ":" + computeStoryFingerprint();
+      let keyBase = "diffstory:v4:" + (story.repo_name || "") + ":" + computeStoryFingerprint();
       let viewedFiles = new Set();
       let doneSteps = new Set();
       let reviewNotes = [];
       let savedPrefs = {};
+      function loadProgressForCurrentStory() {
+        viewedFiles = new Set();
+        doneSteps = new Set();
+        reviewNotes = [];
+        try {
+          const vf = JSON.parse(localStorage.getItem(keyBase + ":files") || "[]");
+          const ds = JSON.parse(localStorage.getItem(keyBase + ":steps") || "[]");
+          const rn = JSON.parse(localStorage.getItem(keyBase + ":notes") || "[]");
+          if (Array.isArray(vf)) viewedFiles = new Set(vf);
+          if (Array.isArray(ds)) doneSteps = new Set(ds);
+          if (Array.isArray(rn)) reviewNotes = rn;
+        } catch (_) {}
+      }
       try {
-        const vf = JSON.parse(localStorage.getItem(keyBase + ":files") || "[]");
-        const ds = JSON.parse(localStorage.getItem(keyBase + ":steps") || "[]");
-        const rn = JSON.parse(localStorage.getItem(keyBase + ":notes") || "[]");
         const sp = JSON.parse(localStorage.getItem(prefsKey) || "{}");
-        if (Array.isArray(vf)) viewedFiles = new Set(vf);
-        if (Array.isArray(ds)) doneSteps = new Set(ds);
-        if (Array.isArray(rn)) reviewNotes = rn;
         if (sp && typeof sp === "object") savedPrefs = sp;
       } catch (_) {}
+      loadProgressForCurrentStory();
 
       function saveNotes() {
         try { localStorage.setItem(keyBase + ":notes", JSON.stringify(reviewNotes)); } catch (_) {}
@@ -1908,6 +2478,8 @@
       let layoutMode = savedPrefs.layoutMode || "split"; // split | code | map
       let diffMode = savedPrefs.diffMode || "unified"; // unified | split
       let wrapCode = Boolean(savedPrefs.wrapCode);
+      let preferredIde = savedPrefs.ide || "vscode"; // vscode | cursor | idea | zed
+      let highRiskOnly = false;
       let stepScope = "all"; // all | focused
       let railFilter = "all"; // all | unread | risks
       let activeStep = story.steps && story.steps.length ? story.steps[0].index : null;
@@ -1921,6 +2493,16 @@
       let scrollSpyLockUntil = 0;
       const collapsedFiles = new Set(Array.from(viewedFiles));
       const expandedDiffFiles = new Set();
+
+      // Live GUI session state
+      let sourceOpen = false;
+      let settingsOpen = false;
+      let verdictOpen = false;
+      let verdictChoice = "approve"; // approve | comment | changes
+      let selectedSourceMode = "auto";
+      let cachedRepoInfo = null;
+      let lastAnalyzePayload = null;
+      let sessionApiKey = "";
 
       function clampMapPaneWidth(preferredWidth) {
         const mp = document.getElementById("pane-map");
@@ -1949,6 +2531,7 @@
             layoutMode,
             diffMode,
             wrapCode,
+            ide: preferredIde,
             mapWidth: Number.isFinite(currentW) ? currentW : null,
           };
           localStorage.setItem(prefsKey, JSON.stringify(payload));
@@ -2173,15 +2756,13 @@
 
       function renderThemeIcon() {
         const btn = document.getElementById("theme-btn");
+        if (!btn) return;
         btn.setAttribute("aria-label", I18N.ariaTheme);
         btn.title = I18N.ariaTheme;
         while (btn.firstChild) btn.removeChild(btn.firstChild);
         const cur = document.documentElement.getAttribute("data-theme") || "dark";
-        if (cur === "dark") {
-          btn.appendChild(makeIcon(["M12 3v2", "M12 19v2", "M4.93 4.93l1.41 1.41", "M17.66 17.66l1.41 1.41", "M3 12h2", "M19 12h2", "M4.93 19.07l1.41-1.41", "M17.66 6.34l1.41-1.41", "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"], 14));
-        } else {
-          btn.appendChild(makeIcon(["M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"], 14));
-        }
+        btn.appendChild(el("span", "", cur === "dark" ? I18N.themeToLight : I18N.themeToDark));
+        btn.appendChild(el("kbd", "", "t"));
       }
 
       function toggleTheme() {
@@ -2189,6 +2770,42 @@
         document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
         savePrefs();
         renderThemeIcon();
+        const themeSel = document.getElementById("set-theme-select");
+        if (themeSel) themeSel.value = document.documentElement.getAttribute("data-theme") || "dark";
+      }
+
+      function openInIde(filePath, line) {
+        const root = (story.repo_root || (liveGui && liveGui.repo_root) || "").replace(/\/+$/, "");
+        if (!root || !filePath) return;
+        const abs = root + "/" + String(filePath).replace(/^\/+/, "");
+        const ln = Math.max(1, Number(line) || 1);
+        let uri = "vscode://file/" + encodeURI(abs) + ":" + ln;
+        if (preferredIde === "cursor") uri = "cursor://file/" + encodeURI(abs) + ":" + ln;
+        else if (preferredIde === "idea") uri = "idea://open?file=" + encodeURIComponent(abs) + "&line=" + ln;
+        else if (preferredIde === "zed") uri = "zed://file/" + encodeURI(abs) + ":" + ln;
+        const a = document.createElement("a");
+        a.href = uri;
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
+      function closeAllMenus(exceptId) {
+        ["export-menu", "view-menu"].forEach((id) => {
+          if (id !== exceptId) {
+            const m = document.getElementById(id);
+            if (m) m.classList.remove("open");
+          }
+        });
+      }
+
+      function toggleMenu(id) {
+        const m = document.getElementById(id);
+        if (!m) return;
+        const willOpen = !m.classList.contains("open");
+        closeAllMenus(willOpen ? id : null);
+        m.classList.toggle("open", willOpen);
       }
 
       function renderHelpModal() {
@@ -2207,6 +2824,7 @@
       }
 
       function closeAllModals(except) {
+        closeAllMenus();
         if (except !== "cmdk" && cmdkOpen) {
           cmdkOpen = false;
           document.getElementById("cmdk-backdrop").classList.remove("open");
@@ -2218,6 +2836,18 @@
         if (except !== "notes" && notesOpen) {
           notesOpen = false;
           document.getElementById("notes-backdrop").classList.remove("open");
+        }
+        if (except !== "source" && sourceOpen) {
+          sourceOpen = false;
+          document.getElementById("source-backdrop").classList.remove("open");
+        }
+        if (except !== "settings" && settingsOpen) {
+          settingsOpen = false;
+          document.getElementById("settings-backdrop").classList.remove("open");
+        }
+        if (except !== "verdict" && verdictOpen) {
+          verdictOpen = false;
+          document.getElementById("verdict-backdrop").classList.remove("open");
         }
       }
 
@@ -2233,35 +2863,78 @@
         }
       }
 
-      /* ==================== Topbar, Summary, High-Risk Strip & Risk Drawer ==================== */
+      /* ==================== Tier-1 Topbar, Tier-2 Overview Card, Tier-3 Toolbars ==================== */
+      function stepNavigate(delta) {
+        const steps = story.steps || [];
+        if (!steps.length) return;
+        const idx = steps.findIndex((s) => s.index === activeStep);
+        const curIdx = idx >= 0 ? idx : 0;
+        activeStep = steps[(curIdx + delta + steps.length) % steps.length].index;
+        selectedNodeId = null;
+        syncHashFromState();
+        renderAll();
+        scrollSpyLockUntil = performance.now() + 500;
+        const sec = document.querySelector('[data-step-section="' + activeStep + '"]');
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function toggleHighRiskOnly() {
+        highRiskOnly = !highRiskOnly;
+        renderAll();
+      }
+
       function renderChrome() {
+        // Tier-1 Topbar labels & menus
+        document.getElementById("export-menu-lbl").textContent = I18N.exportMenu;
+        document.getElementById("view-menu-lbl").textContent = I18N.viewMenu;
+        document.getElementById("settings-btn-lbl").textContent = I18N.settingsBtn;
+        document.getElementById("cmdk-btn-lbl").textContent = I18N.searchBtn;
+        document.getElementById("exp-sec-share").textContent = I18N.expSecShare;
+        document.getElementById("exp-sec-graph").textContent = I18N.expSecGraph;
+        document.getElementById("vm-sec-scope").textContent = I18N.vmSecScope;
+        document.getElementById("vm-sec-code").textContent = I18N.vmSecCode;
+        document.getElementById("download-html-btn").textContent = I18N.downloadHtml;
+        document.getElementById("verdict-menu-btn").textContent = I18N.verdictMenu;
+        const postPrMenuBtn = document.getElementById("post-pr-menu-btn");
+        postPrMenuBtn.textContent = I18N.postPrMenu;
+        postPrMenuBtn.style.display = liveGui ? "flex" : "none";
+
         const copyMdBtn = document.getElementById("copy-md-btn");
         if (copyMdBtn.dataset.copyFlash !== "1") copyMdBtn.textContent = I18N.copyPrMd;
-        document.getElementById("cmdk-btn-lbl").textContent = I18N.searchBtn;
         document.getElementById("rail-title").textContent = I18N.railTitle;
         document.getElementById("map-title").textContent = I18N.mapTitle;
-        document.getElementById("code-title").textContent = I18N.codeTitle;
         document.getElementById("export-svg-btn").textContent = I18N.exportSvg;
         document.getElementById("export-png-btn").textContent = I18N.exportPng;
         document.getElementById("zoom-fit").textContent = I18N.fit;
         document.getElementById("split-resizer").title = I18N.resizerTip;
+
         const resetBtn = document.getElementById("reset-progress-btn");
         resetBtn.textContent = I18N.resetProgressBtn;
-        resetBtn.style.display = viewedFiles.size > 0 || doneSteps.size > 0 ? "inline-flex" : "none";
+        resetBtn.style.display = viewedFiles.size > 0 || doneSteps.size > 0 ? "flex" : "none";
         document.getElementById("cmdk-input").placeholder = I18N.cmdkPlaceholder;
         document.getElementById("cmdk-hint-nav").textContent = I18N.cmdkHint;
+
         const wrapBtn = document.getElementById("wrap-btn");
-        wrapBtn.textContent = I18N.wrap;
-        wrapBtn.className = "btn-ghost" + (wrapCode ? " active" : "");
+        while (wrapBtn.firstChild) wrapBtn.removeChild(wrapBtn.firstChild);
+        wrapBtn.appendChild(el("span", "", I18N.wrap));
+        wrapBtn.appendChild(el("span", "menu-item-meta", wrapCode ? "ON" : "OFF"));
+        wrapBtn.className = "menu-item" + (wrapCode ? " active" : "");
+
         const helpBtn = document.getElementById("help-btn");
         helpBtn.setAttribute("aria-label", I18N.ariaHelp);
-        helpBtn.title = I18N.ariaHelp;
+        while (helpBtn.firstChild) helpBtn.removeChild(helpBtn.firstChild);
+        helpBtn.appendChild(el("span", "", I18N.ariaHelp));
+        helpBtn.appendChild(el("kbd", "", "?"));
+
         const railBtn = document.getElementById("rail-toggle-btn");
         railBtn.setAttribute("aria-label", I18N.ariaRail);
         railBtn.title = I18N.ariaRail;
+
         const notesBtn = document.getElementById("notes-btn");
-        notesBtn.textContent = I18N.notesBtn + (reviewNotes.length ? " (" + reviewNotes.length + ")" : "");
-        notesBtn.className = "btn-ghost" + (reviewNotes.length ? " active" : "");
+        while (notesBtn.firstChild) notesBtn.removeChild(notesBtn.firstChild);
+        notesBtn.appendChild(el("span", "", I18N.notesBtn));
+        if (reviewNotes.length) notesBtn.appendChild(el("span", "menu-item-meta", String(reviewNotes.length)));
+
         const dSearch = document.getElementById("diff-search-input");
         dSearch.placeholder = I18N.diffSearchPlaceholder;
         const allInDiffFiles = (story.steps || []).flatMap((st) => st.files || []);
@@ -2269,10 +2942,21 @@
         document.getElementById("fold-all-btn").textContent = allFolded ? I18N.expandAll : I18N.foldAll;
         renderThemeIcon();
 
+        // Repo & Diff Switcher Pill (interactive in Live GUI mode)
+        const switcher = document.getElementById("repo-switcher-btn");
+        switcher.classList.toggle("live", Boolean(liveGui));
+        switcher.title = liveGui ? I18N.switchRepoTip : (story.repo_name || "") + " · " + (story.diff_spec || "");
         const crumb = document.getElementById("repo-crumb");
         while (crumb.firstChild) crumb.removeChild(crumb.firstChild);
+        if (liveGui) crumb.appendChild(el("span", "live-dot"));
         crumb.appendChild(el("span", "", story.repo_name || "repo"));
         crumb.appendChild(el("span", "ref-tag", story.diff_spec || ""));
+        if (liveGui) crumb.appendChild(el("span", "", "▾"));
+
+        const reBtn = document.getElementById("reanalyze-btn");
+        reBtn.style.display = liveGui ? "inline-flex" : "none";
+        reBtn.title = I18N.reanalyzeTip;
+        reBtn.setAttribute("aria-label", I18N.reanalyzeTip);
 
         const g = story.grounding || {};
         const backends = (g.ast_backends || []).join(", ");
@@ -2282,47 +2966,7 @@
             : I18N.modeStatic + (backends ? " · " + backends : "");
         document.getElementById("mode-tag").textContent = modeTxt;
 
-        const s = story.stats || {};
-        const meta = document.getElementById("meta-strip");
-        while (meta.firstChild) meta.removeChild(meta.firstChild);
-
-        const mFiles = el("span", "meta-item");
-        mFiles.appendChild(el("strong", "", String(s.active_files || 0)));
-        mFiles.appendChild(document.createTextNode(" " + I18N.filesUnit));
-        meta.appendChild(mFiles);
-        meta.appendChild(el("span", "meta-dot"));
-
-        const mDiff = el("span", "meta-item");
-        mDiff.appendChild(el("span", "add", "+" + (s.additions || 0)));
-        mDiff.appendChild(el("span", "del", "-" + (s.deletions || 0)));
-        meta.appendChild(mDiff);
-
-        if ((s.breaking_changes || 0) > 0) {
-          meta.appendChild(el("span", "meta-dot"));
-          const mBrk = el("span", "meta-item");
-          mBrk.style.color = "var(--danger)";
-          mBrk.appendChild(el("strong", "", String(s.breaking_changes)));
-          mBrk.appendChild(document.createTextNode(" " + I18N.breakingUnit));
-          meta.appendChild(mBrk);
-        }
-
-        meta.appendChild(el("span", "meta-dot"));
-        const risks = story.risks || [];
-        const highCount = s.risks_high || 0;
-        const riskBtn = el(
-          "button",
-          "meta-risk-btn" + (highCount > 0 ? "" : risks.length > 0 ? " warn" : " clean"),
-          risks.length > 0 ? risks.length + " " + I18N.alertsUnit : I18N.zeroAlerts
-        );
-        riskBtn.type = "button";
-        riskBtn.addEventListener("click", () => {
-          if (!risks.length) return;
-          riskDrawerOpen = !riskDrawerOpen;
-          renderHighRiskStrip();
-          renderRiskDrawer();
-        });
-        meta.appendChild(riskBtn);
-
+        // Tier-1 Center: Primary View Switch + Single Risk Radar Pill
         const lSeg = document.getElementById("layout-seg");
         while (lSeg.firstChild) lSeg.removeChild(lSeg.firstChild);
         [
@@ -2340,22 +2984,73 @@
           lSeg.appendChild(b);
         });
 
-        const sumEl = document.getElementById("summary-text");
-        while (sumEl.firstChild) sumEl.removeChild(sumEl.firstChild);
-        sumEl.appendChild(el("strong", "", I18N.summaryLabel));
-        appendRichText(sumEl, story.tldr || "");
+        const s = story.stats || {};
+        const risks = story.risks || [];
+        const highCount = s.risks_high || 0;
+        const riskToggle = document.getElementById("risk-toggle-btn");
+        riskToggle.className = "meta-risk-btn" + (highCount > 0 ? "" : risks.length > 0 ? " warn" : " clean");
+        riskToggle.textContent = risks.length > 0 ? risks.length + " " + I18N.alertsUnit : I18N.zeroAlerts;
+
+        // Tier-2 Left Rail Overview Card (replaces old stacked Summary & High-Risk strips)
+        const ovStats = document.getElementById("ov-stats-row");
+        while (ovStats.firstChild) ovStats.removeChild(ovStats.firstChild);
+        const deltas = el("span", "ov-deltas");
+        deltas.appendChild(el("span", "add", "+" + (s.additions || 0)));
+        deltas.appendChild(el("span", "del", "-" + (s.deletions || 0)));
+        ovStats.appendChild(deltas);
+        const metaRight = el("span", "");
+        metaRight.appendChild(el("strong", "", String(s.active_files || 0)));
+        metaRight.appendChild(document.createTextNode(" " + I18N.filesUnit));
+        if ((s.breaking_changes || 0) > 0) {
+          metaRight.appendChild(document.createTextNode(" · "));
+          const brkSp = el("strong", "", s.breaking_changes + " " + I18N.breakingUnit);
+          brkSp.style.color = "var(--danger)";
+          metaRight.appendChild(brkSp);
+        }
+        ovStats.appendChild(metaRight);
 
         const totalActive = (story.graph && story.graph.reading_order ? story.graph.reading_order.length : 0) || (s.active_files || 0);
         const viewedCount = viewedFiles.size;
         const pct = totalActive ? Math.min(100, Math.round((viewedCount / totalActive) * 100)) : 100;
-        const prog = document.getElementById("progress-inline");
-        while (prog.firstChild) prog.removeChild(prog.firstChild);
-        prog.appendChild(document.createTextNode(viewedCount + "/" + totalActive + " " + I18N.viewedLabel));
+        const ovProg = document.getElementById("ov-progress-row");
+        while (ovProg.firstChild) ovProg.removeChild(ovProg.firstChild);
+        ovProg.appendChild(document.createTextNode(viewedCount + "/" + totalActive + " " + I18N.viewedLabel));
         const bar = el("span", "progress-bar-sm");
         const fill = el("span");
         fill.style.width = pct + "%";
         bar.appendChild(fill);
-        prog.appendChild(bar);
+        ovProg.appendChild(bar);
+
+        const ovTldr = document.getElementById("ov-tldr");
+        while (ovTldr.firstChild) ovTldr.removeChild(ovTldr.firstChild);
+        appendRichText(ovTldr, story.tldr || "");
+        ovTldr.title = stripInlineTicks(story.tldr || "");
+
+        const hrOnlyBtn = document.getElementById("high-risk-only-btn");
+        const mapHrBtn = document.getElementById("map-high-only-btn");
+        if (highCount > 0) {
+          hrOnlyBtn.style.display = "inline-flex";
+          hrOnlyBtn.textContent = highRiskOnly ? I18N.highRiskOnlyOn : I18N.highRiskOnly + " (" + highCount + ")";
+          hrOnlyBtn.className = "btn-ghost" + (highRiskOnly ? " danger-active" : "");
+          mapHrBtn.style.display = "inline-flex";
+          mapHrBtn.textContent = highRiskOnly ? I18N.highRiskOnlyOn : I18N.highRiskOnly;
+          mapHrBtn.className = "btn-ghost" + (highRiskOnly ? " danger-active" : "");
+        } else {
+          highRiskOnly = false;
+          hrOnlyBtn.style.display = "none";
+          mapHrBtn.style.display = "none";
+        }
+        document.getElementById("verdict-quick-btn").textContent = I18N.verdictQuick;
+
+        // Tier-3 Code Toolbar: Guided Step Navigator + Scope/Diff Segmented Controls
+        const steps = story.steps || [];
+        const curStepObj = steps.find((st) => st.index === activeStep) || steps[0] || null;
+        const stepPill = document.getElementById("step-nav-pill");
+        stepPill.textContent = curStepObj
+          ? I18N.stepPrefix + " " + curStepObj.index + "/" + steps.length + " · " + curStepObj.title
+          : I18N.codeTitle;
+        document.getElementById("step-prev-btn").disabled = steps.length <= 1;
+        document.getElementById("step-next-btn").disabled = steps.length <= 1;
 
         const scSeg = document.getElementById("scope-seg");
         while (scSeg.firstChild) scSeg.removeChild(scSeg.firstChild);
@@ -2365,8 +3060,11 @@
         ].forEach(([k, lbl]) => {
           const b = el("button", "seg-item" + (stepScope === k ? " active" : ""), lbl);
           b.type = "button";
+          b.style.flex = "1";
+          b.style.justifyContent = "center";
           b.addEventListener("click", () => {
             stepScope = k;
+            closeAllMenus();
             renderCodePane();
             renderChrome();
           });
@@ -2392,48 +3090,7 @@
       }
 
       function renderHighRiskStrip() {
-        const strip = document.getElementById("high-risk-strip");
-        while (strip.firstChild) strip.removeChild(strip.firstChild);
-        const allRisks = story.risks || [];
-        const highRisks = allRisks.filter((r) => r.severity === "high");
-        if (!highRisks.length) {
-          strip.classList.remove("visible");
-          return;
-        }
-        strip.classList.add("visible");
-
-        const left = el("div", "high-risk-left");
-        const lead = el("strong", "", I18N.highRiskLead);
-        lead.style.color = "var(--danger)";
-        lead.style.flexShrink = "0";
-        left.appendChild(lead);
-
-        highRisks.slice(0, 2).forEach((r) => {
-          const chip = el("button", "hr-chip");
-          chip.type = "button";
-          chip.appendChild(el("span", "hr-dot"));
-          const lbl = el("span");
-          appendRichText(lbl, r.title);
-          chip.appendChild(lbl);
-          chip.title = r.file_path + (r.line ? ":" + r.line : "") + " — " + stripInlineTicks(r.description);
-          chip.addEventListener("click", () => focusFile(r.file_path));
-          left.appendChild(chip);
-        });
-
-        const toggleBtn = el(
-          "button",
-          "btn-ghost",
-          riskDrawerOpen ? I18N.hideAlerts : I18N.viewAllAlerts + " (" + allRisks.length + ")"
-        );
-        toggleBtn.type = "button";
-        toggleBtn.addEventListener("click", () => {
-          riskDrawerOpen = !riskDrawerOpen;
-          renderHighRiskStrip();
-          renderRiskDrawer();
-        });
-
-        strip.appendChild(left);
-        strip.appendChild(toggleBtn);
+        // Consolidated into Tier-1 Risk pill + Tier-2 Rail Overview Card for clean 3-tier hierarchy
       }
 
       function renderRiskDrawer() {
@@ -2529,11 +3186,12 @@
         steps.forEach((step) => {
           const files = (step.files || []).filter((fpath) => {
             const node = nodesById.get(fpath);
+            if (highRiskOnly && !(node && node.risk_level === "high")) return false;
             if (railFilter === "unread") return !viewedFiles.has(fpath);
             if (railFilter === "risks") return Boolean(node && node.risk_level);
             return true;
           });
-          if (!files.length && railFilter !== "all") return;
+          if (!files.length && (railFilter !== "all" || highRiskOnly)) return;
 
           const grp = el("div", "rail-step-group");
           const isDone = doneSteps.has(step.index);
@@ -3025,6 +3683,18 @@
         if (curStep) curStep.files.forEach((f) => activeStepFiles.add(f));
 
         const connected = new Set();
+        const highImpactIds = new Set();
+        if (highRiskOnly) {
+          nodes.forEach((n) => {
+            if (n.risk_level === "high") highImpactIds.add(n.id);
+          });
+          edges.forEach((e) => {
+            if (highImpactIds.has(e.target) || highImpactIds.has(e.source)) {
+              highImpactIds.add(e.source);
+              highImpactIds.add(e.target);
+            }
+          });
+        }
         if (selectedNodeId) {
           connected.add(selectedNodeId);
           edges.forEach((e) => {
@@ -3083,9 +3753,11 @@
           }
 
           const isHi = selectedNodeId && (e.source === selectedNodeId || e.target === selectedNodeId);
+          const isHrEdge = highRiskOnly && highImpactIds.has(e.source) && highImpactIds.has(e.target);
+          const edgeDimmed = (selectedNodeId && !isHi) || (highRiskOnly && !isHrEdge);
           let stroke = "var(--fg-muted)";
           let marker = "url(#arr-muted)";
-          if (isHi) { stroke = "var(--fg)"; marker = "url(#arr-fg)"; }
+          if (isHi || isHrEdge) { stroke = isHrEdge && !isHi ? "var(--danger)" : "var(--fg)"; marker = "url(#arr-fg)"; }
           else if (e.kind === "impacts") { stroke = "var(--ext)"; marker = "url(#arr-ext)"; }
           else if (e.kind === "tests") { stroke = "var(--ok)"; marker = "url(#arr-ok)"; }
 
@@ -3093,10 +3765,10 @@
             d,
             fill: "none",
             stroke,
-            "stroke-width": isHi ? 1.7 : 1.15,
-            "stroke-opacity": isHi ? 0.95 : 0.48,
+            "stroke-width": isHi || isHrEdge ? 1.7 : 1.15,
+            "stroke-opacity": isHi || isHrEdge ? 0.95 : 0.48,
             "marker-end": marker,
-            class: "svg-edge" + (selectedNodeId && !isHi ? " dimmed" : ""),
+            class: "svg-edge" + (edgeDimmed ? " dimmed" : ""),
           });
           if (e.kind === "tests" || e.kind === "impacts") {
             path.setAttribute("stroke-dasharray", "3.5 3.5");
@@ -3151,8 +3823,9 @@
           cp.appendChild(svgEl("rect", { x: 10, y: 4, width: Math.max(60, nodeW - estTagW - 18), height: 24 }));
           defs.appendChild(cp);
 
+          const nodeDimmed = (selectedNodeId && !connected.has(n.id)) || (highRiskOnly && !highImpactIds.has(n.id));
           const g = svgEl("g", {
-            class: "svg-node" + (selectedNodeId && !connected.has(n.id) ? " dimmed" : ""),
+            class: "svg-node" + (nodeDimmed ? " dimmed" : ""),
             transform: "translate(" + pos.x + "," + pos.y + ")",
             "data-node-id": n.id,
           });
@@ -4145,13 +4818,17 @@
 
         visibleSteps.forEach((step) => {
           const stepSnippets = (step.snippets || []).filter((sn) => {
+            if (highRiskOnly) {
+              const nd = nodesById.get(sn.file_path);
+              if (!nd || nd.risk_level !== "high") return false;
+            }
             if (!queryLower) return true;
             return (
               (sn.file_path || "").toLowerCase().includes(queryLower) ||
               (sn.patch || "").toLowerCase().includes(queryLower)
             );
           });
-          if (queryLower && !stepSnippets.length) return;
+          if ((queryLower || highRiskOnly) && !stepSnippets.length) return;
 
           const sec = el("section", "step-section");
           sec.dataset.stepSection = String(step.index);
@@ -4252,6 +4929,13 @@
             if (node) fLeft.appendChild(buildDiffstatBlocks(node.additions || 0, node.deletions || 0));
 
             const fRight = el("div", "file-bar-right");
+            if (story.repo_root || (liveGui && liveGui.repo_root)) {
+              const ideBtn = el("button", "btn-ghost", "↗ " + I18N.openInIde);
+              ideBtn.type = "button";
+              ideBtn.title = I18N.openInIdeTip + " (" + preferredIde.toUpperCase() + " :L" + sn.start_line + ")";
+              ideBtn.addEventListener("click", () => openInIde(sn.file_path, sn.start_line));
+              fRight.appendChild(ideBtn);
+            }
             const noteBtn = el("button", "btn-ghost", I18N.addNoteBtn);
             noteBtn.type = "button";
             noteBtn.addEventListener("click", () => openInlineNoteComposer(sn.file_path, ""));
@@ -4394,7 +5078,18 @@
           container.appendChild(sec);
         });
 
-        if (queryLower && !container.firstChild) {
+        const totalActiveAll = (story.graph && story.graph.reading_order ? story.graph.reading_order.length : 0);
+        if (!queryLower && !highRiskOnly && totalActiveAll > 0 && viewedFiles.size >= totalActiveAll) {
+          const doneBanner = el("div", "complete-banner");
+          doneBanner.appendChild(el("strong", "", "✓ " + I18N.reviewCompleteTitle));
+          const vBtn = el("button", "btn-ghost primary", I18N.reviewCompleteAction);
+          vBtn.type = "button";
+          vBtn.addEventListener("click", () => openVerdictModal());
+          doneBanner.appendChild(vBtn);
+          container.appendChild(doneBanner);
+        }
+
+        if ((queryLower || highRiskOnly) && !container.firstChild) {
           const empty = el("div", "", I18N.emptyCode);
           empty.style.padding = "40px 20px";
           empty.style.color = "var(--fg-muted)";
@@ -4631,6 +5326,10 @@
         (story.risks || []).forEach((r) => {
           entries.push({ title: r.title, tag: localizeSeverity(r.severity), run: () => focusFile(r.file_path) });
         });
+        entries.push({ title: I18N.cmdOpenVerdict, tag: I18N.tagCmd, run: () => openVerdictModal() });
+        entries.push({ title: I18N.cmdOpenSettings, tag: I18N.tagCmd, run: () => openSettingsModal() });
+        if (liveGui) entries.push({ title: I18N.cmdOpenSource, tag: I18N.tagCmd, run: () => openSourceModal() });
+        entries.push({ title: I18N.cmdToggleHighOnly, tag: I18N.tagCmd, run: toggleHighRiskOnly });
         entries.push({ title: I18N.cmdOpenNotes, tag: I18N.tagCmd, run: () => toggleNotesModal(true) });
         entries.push({ title: I18N.cmdToggleFoldAll, tag: I18N.tagCmd, run: toggleFoldAllFiles });
         entries.push({ title: I18N.cmdResetProgress, tag: I18N.tagCmd, run: resetAllReviewProgress });
@@ -4645,7 +5344,421 @@
         return entries;
       }
 
-      const catalog = buildCommandCatalog();
+      let catalog = buildCommandCatalog();
+
+      /* ==================== Live GUI Modals, Hot-Swap Engine & Verdict Builder ==================== */
+      function setLoading(msg) {
+        const b = document.getElementById("loading-banner");
+        if (msg) {
+          b.textContent = msg;
+          b.classList.add("visible");
+        } else {
+          b.classList.remove("visible");
+        }
+      }
+
+      function setStatusBox(id, text, kind) {
+        const box = document.getElementById(id);
+        if (!box) return;
+        if (!text) {
+          box.className = "form-status";
+          box.textContent = "";
+          return;
+        }
+        box.className = "form-status visible" + (kind ? " " + kind : "");
+        box.textContent = text;
+      }
+
+      function apiHeaders() {
+        return {
+          "Content-Type": "application/json",
+          "X-DiffStory-Token": liveGui ? liveGui.token : "",
+        };
+      }
+
+      function applyNewStory(newStory) {
+        story = newStory;
+        isZh = (story.lang || "en").toLowerCase().startsWith("zh");
+        I18N = getI18n(isZh);
+        document.documentElement.setAttribute("lang", isZh ? "zh-CN" : "en");
+        document.title = "DiffStory — " + (story.repo_name || "") + " (" + (story.diff_spec || "") + ")";
+        keyBase = "diffstory:v4:" + (story.repo_name || "") + ":" + computeStoryFingerprint();
+        loadProgressForCurrentStory();
+        collapsedFiles.clear();
+        viewedFiles.forEach((f) => collapsedFiles.add(f));
+        expandedDiffFiles.clear();
+        activeStep = story.steps && story.steps.length ? story.steps[0].index : null;
+        selectedNodeId = null;
+        highRiskOnly = false;
+        diffSearchQuery = "";
+        const dsInp = document.getElementById("diff-search-input");
+        if (dsInp) dsInp.value = "";
+        hasFittedOnce = false;
+        catalog = buildCommandCatalog();
+        renderAll();
+        if (layoutMode !== "code") setTimeout(fitCanvas, 40);
+      }
+
+      async function downloadOfflineHtml() {
+        closeAllMenus();
+        if (liveGui) {
+          try {
+            const resp = await fetch("/api/export/html", {
+              method: "POST",
+              headers: apiHeaders(),
+              body: "{}",
+            });
+            if (!resp.ok) return;
+            const blob = await resp.blob();
+            downloadBlob(blob, safeFileStem(story.repo_name) + "-diffstory.html");
+          } catch (_) {}
+          return;
+        }
+        const cloneDoc = document.documentElement.cloneNode(true);
+        const rawHtml = "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
+        downloadBlob(new Blob([rawHtml], { type: "text/html;charset=utf-8" }), safeFileStem(story.repo_name) + "-diffstory.html");
+      }
+
+      function updateSourceModeVisibility() {
+        document.getElementById("src-branch-row").style.display = selectedSourceMode === "branch" ? "grid" : "none";
+        document.getElementById("src-commit-row").style.display = selectedSourceMode === "commit" ? "flex" : "none";
+        document.getElementById("src-range-row").style.display = selectedSourceMode === "range" ? "flex" : "none";
+        document.getElementById("src-pr-row").style.display = selectedSourceMode === "pr" ? "flex" : "none";
+      }
+
+      function renderSourceModeButtons() {
+        const seg = document.getElementById("src-mode-seg");
+        while (seg.firstChild) seg.removeChild(seg.firstChild);
+        (I18N.srcModes || []).forEach(([key, label]) => {
+          let suffix = "";
+          if (cachedRepoInfo) {
+            if (key === "unstaged" && cachedRepoInfo.has_unstaged) suffix = " •";
+            if (key === "staged" && cachedRepoInfo.has_staged) suffix = " •";
+          }
+          const b = el("button", "seg-item" + (selectedSourceMode === key ? " active" : ""), label + suffix);
+          b.type = "button";
+          b.addEventListener("click", () => {
+            selectedSourceMode = key;
+            renderSourceModeButtons();
+            updateSourceModeVisibility();
+          });
+          seg.appendChild(b);
+        });
+      }
+
+      function populateRepoInfoControls(info) {
+        cachedRepoInfo = info;
+        if (info.repo_root) document.getElementById("src-repo-input").value = info.repo_root;
+
+        const baseSel = document.getElementById("src-base-select");
+        const headSel = document.getElementById("src-head-select");
+        while (baseSel.firstChild) baseSel.removeChild(baseSel.firstChild);
+        while (headSel.firstChild) headSel.removeChild(headSel.firstChild);
+        const branches = info.branches || [];
+        branches.forEach((br) => {
+          const o1 = document.createElement("option");
+          o1.value = br;
+          o1.textContent = br;
+          baseSel.appendChild(o1);
+          const o2 = document.createElement("option");
+          o2.value = br;
+          o2.textContent = br;
+          headSel.appendChild(o2);
+        });
+        if (info.default_base && branches.includes(info.default_base)) baseSel.value = info.default_base;
+        if (info.current_branch && branches.includes(info.current_branch)) headSel.value = info.current_branch;
+
+        const cSel = document.getElementById("src-commit-select");
+        while (cSel.firstChild) cSel.removeChild(cSel.firstChild);
+        (info.recent_commits || []).forEach((c) => {
+          const opt = document.createElement("option");
+          opt.value = c.sha;
+          opt.textContent = c.short + "  " + c.subject;
+          cSel.appendChild(opt);
+        });
+
+        const recentWrap = document.getElementById("src-recent-wrap");
+        while (recentWrap.firstChild) recentWrap.removeChild(recentWrap.firstChild);
+        (info.recent_repos || []).forEach((rp) => {
+          const chip = el("button", "recent-chip", rp.split("/").pop() || rp);
+          chip.type = "button";
+          chip.title = rp;
+          chip.addEventListener("click", () => {
+            document.getElementById("src-repo-input").value = rp;
+            fetchRepoInfo(rp);
+          });
+          recentWrap.appendChild(chip);
+        });
+        renderSourceModeButtons();
+      }
+
+      async function fetchRepoInfo(repoPath) {
+        if (!liveGui) return;
+        setStatusBox("src-status", "", "");
+        try {
+          const qs = repoPath ? "?repo=" + encodeURIComponent(repoPath) : "";
+          const resp = await fetch("/api/repo-info" + qs, { headers: { "X-DiffStory-Token": liveGui.token } });
+          const data = await resp.json();
+          if (!resp.ok) {
+            if (data.recent_repos) populateRepoInfoControls({ recent_repos: data.recent_repos });
+            setStatusBox("src-status", data.error || "Invalid repository", "error");
+            return;
+          }
+          populateRepoInfoControls(data);
+        } catch (err) {
+          setStatusBox("src-status", String(err), "error");
+        }
+      }
+
+      async function loadDirBrowser(dirPath) {
+        if (!liveGui) return;
+        const box = document.getElementById("src-dir-browser");
+        box.classList.add("open");
+        try {
+          const qs = dirPath ? "?path=" + encodeURIComponent(dirPath) : "";
+          const resp = await fetch("/api/fs-dirs" + qs, { headers: { "X-DiffStory-Token": liveGui.token } });
+          const data = await resp.json();
+          while (box.firstChild) box.removeChild(box.firstChild);
+
+          const bmRow = el("div", "dir-row");
+          bmRow.style.cursor = "default";
+          const bmWrap = el("div", "recent-chips");
+          (data.bookmarks || []).forEach((bm) => {
+            const b = el("button", "recent-chip", bm.label);
+            b.type = "button";
+            b.addEventListener("click", () => loadDirBrowser(bm.path));
+            bmWrap.appendChild(b);
+          });
+          bmRow.appendChild(bmWrap);
+          box.appendChild(bmRow);
+
+          if (data.parent) {
+            const up = el("button", "dir-row", "← ..  (" + data.current + ")");
+            up.type = "button";
+            up.addEventListener("click", () => loadDirBrowser(data.parent));
+            box.appendChild(up);
+          }
+          if (data.is_git_repo) {
+            const pickCur = el("button", "dir-row");
+            pickCur.type = "button";
+            pickCur.appendChild(el("strong", "", "✓ " + data.current));
+            pickCur.appendChild(el("span", "git-pill", "GIT"));
+            pickCur.addEventListener("click", () => {
+              document.getElementById("src-repo-input").value = data.current;
+              box.classList.remove("open");
+              fetchRepoInfo(data.current);
+            });
+            box.appendChild(pickCur);
+          }
+          (data.entries || []).forEach((ent) => {
+            const row = el("button", "dir-row");
+            row.type = "button";
+            row.appendChild(el("span", "mono", ent.name + "/"));
+            if (ent.is_git_repo) row.appendChild(el("span", "git-pill", "GIT"));
+            row.addEventListener("click", () => {
+              if (ent.is_git_repo) {
+                document.getElementById("src-repo-input").value = ent.path;
+                box.classList.remove("open");
+                fetchRepoInfo(ent.path);
+              } else {
+                loadDirBrowser(ent.path);
+              }
+            });
+            box.appendChild(row);
+          });
+        } catch (err) {
+          setStatusBox("src-status", String(err), "error");
+        }
+      }
+
+      async function runLiveAnalyze(payload) {
+        if (!liveGui) return false;
+        setLoading(I18N.analyzingMsg);
+        setStatusBox("src-status", "", "");
+        setStatusBox("set-status", "", "");
+        try {
+          const resp = await fetch("/api/analyze", {
+            method: "POST",
+            headers: apiHeaders(),
+            body: JSON.stringify(payload),
+          });
+          const data = await resp.json();
+          setLoading("");
+          if (!resp.ok) {
+            setStatusBox("src-status", data.error || "Analysis failed", "error");
+            setStatusBox("set-status", data.error || "Analysis failed", "error");
+            return false;
+          }
+          lastAnalyzePayload = payload;
+          if (data.repo_info) cachedRepoInfo = data.repo_info;
+          if (data.story) applyNewStory(data.story);
+          closeAllModals();
+          return true;
+        } catch (err) {
+          setLoading("");
+          setStatusBox("src-status", String(err), "error");
+          setStatusBox("set-status", String(err), "error");
+          return false;
+        }
+      }
+
+      function openSourceModal() {
+        if (!liveGui) return;
+        closeAllModals("source");
+        sourceOpen = true;
+        document.getElementById("source-modal-title").textContent = I18N.sourceTitle;
+        document.getElementById("src-repo-lbl").textContent = I18N.srcRepoLbl;
+        document.getElementById("src-browse-btn").textContent = I18N.srcBrowse;
+        document.getElementById("src-load-repo-btn").textContent = I18N.srcLoadRepo;
+        document.getElementById("src-mode-lbl").textContent = I18N.srcModeLbl;
+        document.getElementById("src-base-lbl").textContent = I18N.srcBaseLbl;
+        document.getElementById("src-head-lbl").textContent = I18N.srcHeadLbl;
+        document.getElementById("src-commit-lbl").textContent = I18N.srcCommitLbl;
+        document.getElementById("src-range-lbl").textContent = I18N.srcRangeLbl;
+        document.getElementById("src-pr-lbl").textContent = I18N.srcPrLbl;
+        document.getElementById("src-foot-hint").textContent = I18N.srcFootHint;
+        document.getElementById("src-cancel-btn").textContent = I18N.srcCancel;
+        document.getElementById("src-analyze-btn").textContent = I18N.srcAnalyze;
+        document.getElementById("src-dir-browser").classList.remove("open");
+        renderSourceModeButtons();
+        updateSourceModeVisibility();
+        document.getElementById("source-backdrop").classList.add("open");
+        fetchRepoInfo(document.getElementById("src-repo-input").value || story.repo_root || liveGui.repo_root || "");
+      }
+
+      function openSettingsModal() {
+        closeAllModals("settings");
+        settingsOpen = true;
+        document.getElementById("settings-modal-title").textContent = I18N.settingsTitle;
+        document.getElementById("set-theme-lbl").textContent = I18N.setThemeLbl;
+        document.getElementById("set-ide-lbl").textContent = I18N.setIdeLbl;
+        document.getElementById("set-close-btn").textContent = I18N.setClose;
+        setStatusBox("set-status", "", "");
+
+        const tSel = document.getElementById("set-theme-select");
+        while (tSel.firstChild) tSel.removeChild(tSel.firstChild);
+        [["dark", I18N.setThemeDark], ["light", I18N.setThemeLight]].forEach(([val, lbl]) => {
+          const o = document.createElement("option");
+          o.value = val;
+          o.textContent = lbl;
+          tSel.appendChild(o);
+        });
+        tSel.value = document.documentElement.getAttribute("data-theme") || "dark";
+        document.getElementById("set-ide-select").value = preferredIde;
+
+        const liveSec = document.getElementById("set-live-section");
+        const testBtn = document.getElementById("set-test-llm-btn");
+        const saveYmlBtn = document.getElementById("set-save-yml-btn");
+        const applyBtn = document.getElementById("set-apply-btn");
+
+        if (liveGui) {
+          liveSec.style.display = "flex";
+          testBtn.style.display = "inline-flex";
+          saveYmlBtn.style.display = "inline-flex";
+          applyBtn.style.display = "inline-flex";
+          document.getElementById("set-lang-lbl").textContent = I18N.setLangLbl;
+          document.getElementById("set-provider-lbl").textContent = I18N.setProviderLbl;
+          document.getElementById("set-model-lbl").textContent = I18N.setModelLbl;
+          document.getElementById("set-baseurl-lbl").textContent = I18N.setBaseUrlLbl;
+          document.getElementById("set-apikey-lbl").textContent = I18N.setApiKeyLbl;
+          document.getElementById("set-rule-untested-lbl").textContent = I18N.setRuleUntested;
+          document.getElementById("set-rule-sensitive-lbl").textContent = I18N.setRuleSensitive;
+          document.getElementById("set-ignore-lbl").textContent = I18N.setIgnoreLbl;
+          testBtn.textContent = I18N.setTestLlm;
+          saveYmlBtn.textContent = I18N.setSaveYml;
+          applyBtn.textContent = I18N.setApply;
+
+          const cfg = cachedRepoInfo && cachedRepoInfo.config ? cachedRepoInfo.config : null;
+          document.getElementById("set-lang-select").value = (cfg && cfg.lang) || (isZh ? "zh" : "en");
+          const llm = (cfg && cfg.llm) || {};
+          document.getElementById("set-provider-select").value = llm.enabled ? (llm.provider || "openai") : "none";
+          document.getElementById("set-model-input").value = llm.model || "";
+          document.getElementById("set-baseurl-input").value = llm.base_url || "";
+          document.getElementById("set-apikey-input").value = sessionApiKey;
+          const rr = (cfg && cfg.risk_rules) || {};
+          document.getElementById("set-rule-untested").checked = rr.warn_untested_public_api !== false;
+          document.getElementById("set-rule-sensitive").checked = rr.warn_sensitive_patterns !== false;
+          document.getElementById("set-ignore-input").value = ((cfg && cfg.ignore_patterns) || []).join("\n");
+          if (!cachedRepoInfo) fetchRepoInfo(story.repo_root || liveGui.repo_root || "");
+        } else {
+          liveSec.style.display = "none";
+          testBtn.style.display = "none";
+          saveYmlBtn.style.display = "none";
+          applyBtn.style.display = "none";
+        }
+        document.getElementById("settings-backdrop").classList.add("open");
+      }
+
+      function buildVerdictMarkdown() {
+        const risks = story.risks || [];
+        const highs = risks.filter((r) => r.severity === "high");
+        const meds = risks.filter((r) => r.severity === "medium");
+        const header =
+          verdictChoice === "approve"
+            ? (isZh ? "### 审查结论：Approve (LGTM)" : "### Review Verdict: Approve (LGTM)")
+            : verdictChoice === "changes"
+              ? (isZh ? "### 审查结论：Request Changes（需修改）" : "### Review Verdict: Request Changes")
+              : (isZh ? "### 审查结论：Comment（补充意见）" : "### Review Verdict: Comment");
+        const lines = [header, "", "> " + (story.tldr || ""), ""];
+        if (highs.length || meds.length) {
+          lines.push(isZh ? "**关键风险核查：**" : "**Key Risk Findings:**");
+          highs.concat(meds).slice(0, 8).forEach((r) => {
+            lines.push("- **[" + localizeSeverity(r.severity) + "]** " + r.title + " (`" + r.file_path + (r.line ? ":" + r.line : "") + "`)");
+          });
+          lines.push("");
+        }
+        if (reviewNotes.length) {
+          lines.push(isZh ? "**逐行审查批注：**" : "**Inline Review Notes:**");
+          reviewNotes.forEach((rn) => {
+            const loc = rn.line ? "`" + rn.file + ":" + rn.line + "`" : "`" + rn.file + "`";
+            lines.push("- " + loc + ": " + rn.text);
+          });
+          lines.push("");
+        }
+        lines.push("<sub>Generated via DiffStory</sub>");
+        return lines.join("\n");
+      }
+
+      function renderVerdictSegment() {
+        const seg = document.getElementById("verdict-seg");
+        while (seg.firstChild) seg.removeChild(seg.firstChild);
+        [
+          ["approve", I18N.verdictApprove],
+          ["comment", I18N.verdictComment],
+          ["changes", I18N.verdictChanges],
+        ].forEach(([k, lbl]) => {
+          const b = el("button", "seg-item" + (verdictChoice === k ? " active" : ""), lbl);
+          b.type = "button";
+          b.addEventListener("click", () => {
+            verdictChoice = k;
+            renderVerdictSegment();
+            document.getElementById("verdict-textarea").value = buildVerdictMarkdown();
+          });
+          seg.appendChild(b);
+        });
+      }
+
+      function openVerdictModal() {
+        closeAllModals("verdict");
+        verdictOpen = true;
+        const highs = (story.risks || []).filter((r) => r.severity === "high").length;
+        verdictChoice = highs > 0 ? "changes" : "approve";
+        document.getElementById("verdict-modal-title").textContent = I18N.verdictTitle;
+        document.getElementById("verdict-pr-lbl").textContent = I18N.verdictPrLbl;
+        document.getElementById("verdict-foot-hint").textContent = I18N.verdictFoot;
+        document.getElementById("verdict-copy-btn").textContent = I18N.verdictCopy;
+        document.getElementById("verdict-post-btn").textContent = I18N.verdictPost;
+        document.getElementById("verdict-pr-row").style.display = liveGui ? "flex" : "none";
+        document.getElementById("verdict-post-btn").style.display = liveGui ? "inline-flex" : "none";
+        const mPr = /PR #(\d+)/i.exec(story.diff_spec || "");
+        if (mPr && !document.getElementById("verdict-pr-input").value) {
+          document.getElementById("verdict-pr-input").value = mPr[1];
+        }
+        setStatusBox("verdict-status", "", "");
+        renderVerdictSegment();
+        document.getElementById("verdict-textarea").value = buildVerdictMarkdown();
+        document.getElementById("verdict-backdrop").classList.add("open");
+      }
 
       function renderCmdkList() {
         const q = (document.getElementById("cmdk-input").value || "").trim().toLowerCase();
@@ -4781,17 +5894,187 @@
       document.getElementById("zoom-out").addEventListener("click", () => { scale = Math.max(0.4, scale / 1.15); applyCanvasTransform(); });
       document.getElementById("zoom-pct").addEventListener("click", () => { selectedNodeId = null; fitCanvas(); renderAll(); });
       document.getElementById("zoom-fit").addEventListener("click", () => { selectedNodeId = null; fitCanvas(); renderAll(); });
-      document.getElementById("export-svg-btn").addEventListener("click", exportSvg);
-      document.getElementById("export-png-btn").addEventListener("click", exportPng);
-      document.getElementById("copy-md-btn").addEventListener("click", copyPrMarkdown);
-      document.getElementById("wrap-btn").addEventListener("click", () => { wrapCode = !wrapCode; savePrefs(); renderAll(); });
+      document.getElementById("export-svg-btn").addEventListener("click", () => { closeAllMenus(); exportSvg(); });
+      document.getElementById("export-png-btn").addEventListener("click", () => { closeAllMenus(); exportPng(); });
+      document.getElementById("copy-md-btn").addEventListener("click", () => { copyPrMarkdown(); });
+      document.getElementById("download-html-btn").addEventListener("click", downloadOfflineHtml);
+      document.getElementById("verdict-menu-btn").addEventListener("click", () => { closeAllMenus(); openVerdictModal(); });
+      document.getElementById("post-pr-menu-btn").addEventListener("click", () => { closeAllMenus(); openVerdictModal(); });
+      document.getElementById("verdict-quick-btn").addEventListener("click", openVerdictModal);
+      document.getElementById("high-risk-only-btn").addEventListener("click", toggleHighRiskOnly);
+      document.getElementById("map-high-only-btn").addEventListener("click", toggleHighRiskOnly);
+      document.getElementById("step-prev-btn").addEventListener("click", () => stepNavigate(-1));
+      document.getElementById("step-next-btn").addEventListener("click", () => stepNavigate(1));
+      document.getElementById("ov-tldr").addEventListener("click", (e) => e.currentTarget.classList.toggle("expanded"));
+      document.getElementById("risk-toggle-btn").addEventListener("click", () => {
+        if (!(story.risks && story.risks.length)) return;
+        riskDrawerOpen = !riskDrawerOpen;
+        renderRiskDrawer();
+      });
+      document.getElementById("export-menu-btn").addEventListener("click", (e) => { e.stopPropagation(); toggleMenu("export-menu"); });
+      document.getElementById("view-menu-btn").addEventListener("click", (e) => { e.stopPropagation(); toggleMenu("view-menu"); });
+      document.addEventListener("click", (e) => {
+        if (!e.target || !e.target.closest || !e.target.closest(".menu-anchor")) closeAllMenus();
+      });
+      document.getElementById("repo-switcher-btn").addEventListener("click", () => { if (liveGui) openSourceModal(); });
+      document.getElementById("reanalyze-btn").addEventListener("click", () => {
+        if (!liveGui) return;
+        runLiveAnalyze(lastAnalyzePayload || { repo: story.repo_root || liveGui.repo_root || "", mode: "auto", lang: isZh ? "zh" : "en" });
+      });
+      document.getElementById("settings-btn").addEventListener("click", openSettingsModal);
+      document.getElementById("wrap-btn").addEventListener("click", () => { wrapCode = !wrapCode; savePrefs(); closeAllMenus(); renderAll(); });
       document.getElementById("rail-toggle-btn").addEventListener("click", toggleOutlineSidebar);
       document.getElementById("rail-backdrop").addEventListener("click", () => {
         outlineDrawerOpen = false;
         syncOutlineVisibility();
       });
-      document.getElementById("fold-all-btn").addEventListener("click", toggleFoldAllFiles);
-      document.getElementById("reset-progress-btn").addEventListener("click", resetAllReviewProgress);
+      document.getElementById("fold-all-btn").addEventListener("click", () => { closeAllMenus(); toggleFoldAllFiles(); });
+      document.getElementById("reset-progress-btn").addEventListener("click", () => { closeAllMenus(); resetAllReviewProgress(); });
+
+      // Source Switcher Modal actions
+      document.getElementById("source-backdrop").addEventListener("click", (e) => { if (e.target.id === "source-backdrop") closeAllModals(); });
+      document.getElementById("src-cancel-btn").addEventListener("click", () => closeAllModals());
+      document.getElementById("src-browse-btn").addEventListener("click", () => loadDirBrowser(document.getElementById("src-repo-input").value || ""));
+      document.getElementById("src-load-repo-btn").addEventListener("click", () => fetchRepoInfo(document.getElementById("src-repo-input").value || ""));
+      document.getElementById("src-analyze-btn").addEventListener("click", () => {
+        const repoVal = document.getElementById("src-repo-input").value.trim();
+        const payload = {
+          repo: repoVal,
+          mode: selectedSourceMode,
+          base_ref: document.getElementById("src-base-select").value,
+          head_ref: document.getElementById("src-head-select").value,
+          commit: document.getElementById("src-commit-select").value,
+          diff_spec: document.getElementById("src-range-input").value.trim(),
+          pr_number: document.getElementById("src-pr-input").value.trim(),
+          lang: isZh ? "zh" : "en",
+        };
+        if (sessionApiKey) payload.api_key = sessionApiKey;
+        runLiveAnalyze(payload);
+      });
+
+      // Unified Settings Modal actions
+      document.getElementById("settings-backdrop").addEventListener("click", (e) => { if (e.target.id === "settings-backdrop") closeAllModals(); });
+      document.getElementById("set-close-btn").addEventListener("click", () => closeAllModals());
+      document.getElementById("set-theme-select").addEventListener("change", (e) => {
+        document.documentElement.setAttribute("data-theme", e.target.value);
+        savePrefs();
+        renderThemeIcon();
+      });
+      document.getElementById("set-ide-select").addEventListener("change", (e) => {
+        preferredIde = e.target.value;
+        savePrefs();
+        renderCodePane();
+      });
+      document.getElementById("set-test-llm-btn").addEventListener("click", async () => {
+        if (!liveGui) return;
+        const prov = document.getElementById("set-provider-select").value;
+        if (prov === "none") {
+          setStatusBox("set-status", isZh ? "当前为 100% 离线静态 AST 模式，无需 LLM 连通性测试。" : "Offline Static AST mode active — no LLM needed.", "ok");
+          return;
+        }
+        setStatusBox("set-status", isZh ? "正在测试连接..." : "Testing connection...", "");
+        try {
+          const resp = await fetch("/api/test-llm", {
+            method: "POST",
+            headers: apiHeaders(),
+            body: JSON.stringify({
+              provider: prov,
+              model: document.getElementById("set-model-input").value.trim(),
+              base_url: document.getElementById("set-baseurl-input").value.trim(),
+              api_key: document.getElementById("set-apikey-input").value.trim(),
+            }),
+          });
+          const data = await resp.json();
+          if (data.ok) setStatusBox("set-status", (isZh ? "连接成功！" : "Connection succeeded!") + " (" + data.latency_ms + "ms)", "ok");
+          else setStatusBox("set-status", data.error || "Connection failed", "error");
+        } catch (err) {
+          setStatusBox("set-status", String(err), "error");
+        }
+      });
+      document.getElementById("set-save-yml-btn").addEventListener("click", async () => {
+        if (!liveGui) return;
+        const prov = document.getElementById("set-provider-select").value;
+        const ignores = (document.getElementById("set-ignore-input").value || "").split("\n").map((s) => s.trim()).filter(Boolean);
+        try {
+          const resp = await fetch("/api/save-config", {
+            method: "POST",
+            headers: apiHeaders(),
+            body: JSON.stringify({
+              repo: story.repo_root || liveGui.repo_root || "",
+              lang: document.getElementById("set-lang-select").value,
+              base_branch: (cachedRepoInfo && cachedRepoInfo.default_base) || "main",
+              ignore_patterns: ignores,
+              risk_rules: {
+                warn_untested_public_api: document.getElementById("set-rule-untested").checked,
+                warn_sensitive_patterns: document.getElementById("set-rule-sensitive").checked,
+              },
+              llm: {
+                enabled: prov !== "none",
+                provider: prov === "none" ? "openai" : prov,
+                model: document.getElementById("set-model-input").value.trim() || "gpt-4o-mini",
+                base_url: document.getElementById("set-baseurl-input").value.trim(),
+              },
+            }),
+          });
+          const data = await resp.json();
+          if (resp.ok) setStatusBox("set-status", (isZh ? "已保存至 " : "Saved to ") + data.path, "ok");
+          else setStatusBox("set-status", data.error || "Save failed", "error");
+        } catch (err) {
+          setStatusBox("set-status", String(err), "error");
+        }
+      });
+      document.getElementById("set-apply-btn").addEventListener("click", () => {
+        if (!liveGui) return;
+        const prov = document.getElementById("set-provider-select").value;
+        sessionApiKey = document.getElementById("set-apikey-input").value.trim();
+        const ignores = (document.getElementById("set-ignore-input").value || "").split("\n").map((s) => s.trim()).filter(Boolean);
+        const basePayload = Object.assign(
+          { repo: story.repo_root || liveGui.repo_root || "", mode: "auto" },
+          lastAnalyzePayload || {}
+        );
+        basePayload.lang = document.getElementById("set-lang-select").value;
+        basePayload.llm_enabled = prov !== "none";
+        if (prov !== "none") basePayload.provider = prov;
+        const mdl = document.getElementById("set-model-input").value.trim();
+        if (mdl) basePayload.model = mdl;
+        basePayload.base_url = document.getElementById("set-baseurl-input").value.trim();
+        if (sessionApiKey) basePayload.api_key = sessionApiKey;
+        basePayload.ignore_patterns = ignores;
+        basePayload.risk_rules = {
+          warn_untested_public_api: document.getElementById("set-rule-untested").checked,
+          warn_sensitive_patterns: document.getElementById("set-rule-sensitive").checked,
+        };
+        runLiveAnalyze(basePayload);
+      });
+
+      // Review Verdict & PR Comment Modal actions
+      document.getElementById("verdict-backdrop").addEventListener("click", (e) => { if (e.target.id === "verdict-backdrop") closeAllModals(); });
+      document.getElementById("verdict-copy-btn").addEventListener("click", () => {
+        const txt = document.getElementById("verdict-textarea").value || "";
+        copyToClipboard(txt, document.getElementById("verdict-copy-btn"), I18N.verdictCopied, I18N.verdictCopy);
+      });
+      document.getElementById("verdict-post-btn").addEventListener("click", async () => {
+        if (!liveGui) return;
+        const prNum = document.getElementById("verdict-pr-input").value.trim();
+        const bodyTxt = document.getElementById("verdict-textarea").value.trim();
+        setStatusBox("verdict-status", isZh ? "正在发布到 GitHub PR..." : "Posting to GitHub PR...", "");
+        try {
+          const resp = await fetch("/api/post-pr-comment", {
+            method: "POST",
+            headers: apiHeaders(),
+            body: JSON.stringify({
+              repo: story.repo_root || liveGui.repo_root || "",
+              pr_number: prNum,
+              body: bodyTxt,
+            }),
+          });
+          const data = await resp.json();
+          if (data.ok) setStatusBox("verdict-status", (isZh ? "发布成功：" : "Posted: ") + (data.url || "OK"), "ok");
+          else setStatusBox("verdict-status", data.error || "Failed to post comment", "error");
+        } catch (err) {
+          setStatusBox("verdict-status", String(err), "error");
+        }
+      });
       let diffSearchTimer = 0;
       const diffSearchEl = document.getElementById("diff-search-input");
       diffSearchEl.addEventListener("input", (e) => {
@@ -4871,8 +6154,8 @@
           else openCmdk();
           return;
         }
-        if (notesOpen) {
-          if (e.key === "Escape") { e.preventDefault(); toggleNotesModal(false); }
+        if (notesOpen || sourceOpen || settingsOpen || verdictOpen) {
+          if (e.key === "Escape") { e.preventDefault(); closeAllModals(); }
           return;
         }
         if (helpOpen) {

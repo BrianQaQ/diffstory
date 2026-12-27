@@ -16,11 +16,12 @@ from rich.table import Table
 
 from diffstory import __version__
 from diffstory.config import ConfigError
-from diffstory.git.runner import GitError
+from diffstory.git.runner import GitError, GitRunner
 from diffstory.models import ReviewStory, RiskSeverity
 from diffstory.pipeline import run_pipeline
 from diffstory.render.html_renderer import render_html
 from diffstory.render.markdown_renderer import render_markdown
+from diffstory.server import serve_workbench
 
 _RISK_RANK: dict[RiskSeverity, int] = {
     RiskSeverity.HIGH: 3,
@@ -202,9 +203,21 @@ def run(
         typer.Option("--also-json", help="Also write structured JSON output from the same analysis pass."),
     ] = None,
     open_browser: Annotated[
+        bool | None,
+        typer.Option("--open/--no-open", help="Automatically open generated HTML report or GUI in the browser."),
+    ] = None,
+    ui: Annotated[
         bool,
-        typer.Option("--open/--no-open", help="Automatically open generated HTML report in the browser."),
+        typer.Option("--ui", help="Launch the zero-CLI interactive local GUI workbench (`diffstory ui`)."),
     ] = False,
+    port: Annotated[
+        int,
+        typer.Option("--port", help="Local port for `diffstory ui` workbench server (default: 8765)."),
+    ] = 8765,
+    host: Annotated[
+        str,
+        typer.Option("--host", help="Bind host for `diffstory ui` workbench server (default: 127.0.0.1)."),
+    ] = "127.0.0.1",
     llm: Annotated[
         bool,
         typer.Option("--llm", help="Explicitly opt into LLM narrative generation (default is offline static AST)."),
@@ -239,6 +252,29 @@ def run(
     ] = False,
 ) -> None:
     """Analyze a Git diff and produce an interactive impact map and review story."""
+    # Support ergonomic `diffstory ui` (unless a literal Git ref named `ui` exists) as well as `diffstory --ui`
+    launch_ui = ui
+    if not launch_ui and diff_spec == "ui":
+        has_ui_ref = False
+        try:
+            has_ui_ref = GitRunner(repo).ref_exists("ui")
+        except GitError:
+            has_ui_ref = False
+        if not has_ui_ref:
+            launch_ui = True
+            diff_spec = None
+
+    if launch_ui:
+        should_open = True if open_browser is None else open_browser
+        serve_workbench(
+            repo,
+            host=host,
+            port=port,
+            lang=(lang or "en").strip().lower(),
+            open_browser=should_open,
+        )
+        return
+
     fmt = output_format.strip().lower()
     if fmt not in ("html", "markdown", "md", "json"):
         typer.echo(f"Error: Unsupported --format '{output_format}'. Choose html, markdown, or json.", err=True)
@@ -343,7 +379,7 @@ def run(
         out_path.write_text(rendered, encoding="utf-8")
         _print_summary(console, story, out_path)
 
-        if fmt == "html" and open_browser:
+        if fmt == "html" and bool(open_browser):
             webbrowser.open(out_path.resolve().as_uri())
 
     if fail_threshold is not None:
@@ -362,3 +398,8 @@ def run(
 def main() -> None:
     """Console script entry point."""
     app()
+
+
+def main_ui() -> None:
+    """Direct console script entry point for `diffstory-ui`."""
+    serve_workbench(".")

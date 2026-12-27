@@ -209,3 +209,46 @@ def test_cli_rejects_conflicting_flags(make_git_repo: Callable[[str], TempGitRep
     res_commit = runner.invoke(app, ["--repo", str(repo.root), "--commit", "HEAD", "HEAD~1..HEAD"])
     assert res_commit.exit_code == 2
     assert "Conflicting diff sources" in res_commit.output
+
+
+def test_cli_ui_subcommand_and_flag_dispatch(
+    make_git_repo: Callable[[str], TempGitRepo],
+    monkeypatch: object,
+) -> None:
+    """Verify `diffstory ui` and `diffstory --ui` dispatch to `serve_workbench` cleanly."""
+    import pytest
+
+    assert isinstance(monkeypatch, pytest.MonkeyPatch)
+    repo = make_git_repo("cli-ui-repo")
+    repo.write("a.py", "x = 1\n")
+    repo.commit_all("init")
+
+    calls: list[dict[str, object]] = []
+
+    def fake_serve(
+        repo_path: object,
+        *,
+        host: str = "127.0.0.1",
+        port: int = 8765,
+        lang: str = "en",
+        open_browser: bool = True,
+    ) -> None:
+        calls.append(
+            {"repo": str(repo_path), "host": host, "port": port, "lang": lang, "open_browser": open_browser}
+        )
+
+    monkeypatch.setattr("diffstory.cli.serve_workbench", fake_serve)
+
+    res1 = runner.invoke(app, ["ui", "--repo", str(repo.root), "--lang", "zh", "--port", "9123", "--no-open"])
+    assert res1.exit_code == 0, res1.output
+    assert calls[-1] == {
+        "repo": str(repo.root),
+        "host": "127.0.0.1",
+        "port": 9123,
+        "lang": "zh",
+        "open_browser": False,
+    }
+
+    res2 = runner.invoke(app, ["--ui", "--repo", str(repo.root)])
+    assert res2.exit_code == 0, res2.output
+    assert calls[-1]["open_browser"] is True

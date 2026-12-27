@@ -484,3 +484,50 @@ class GitRunner:
         if proc.returncode == 0:
             return [line.strip() for line in proc.stdout.splitlines() if line.strip()]
         return []
+
+    def list_branches(self, limit: int = 80) -> list[str]:
+        """List local and remote branches (current branch first) for GUI selectors."""
+        current = self.current_branch()
+        proc = self._run(
+            ["for-each-ref", "--sort=-committerdate", "--format=%(refname:short)", "refs/heads", "refs/remotes"],
+            check=False,
+        )
+        branches: list[str] = []
+        if current and current != "HEAD":
+            branches.append(current)
+        if proc.returncode == 0:
+            for raw in proc.stdout.splitlines():
+                name = raw.strip()
+                if not name or name.endswith("/HEAD"):
+                    continue
+                if name not in branches:
+                    branches.append(name)
+                if len(branches) >= limit:
+                    break
+        return branches
+
+    def list_recent_commits(self, limit: int = 20) -> list[dict[str, str]]:
+        """List recent commits for single-commit GUI selection."""
+        proc = self._run(
+            ["log", f"-n{limit}", "--format=%H%x1f%h%x1f%s"],
+            check=False,
+        )
+        if proc.returncode != 0:
+            return []
+        commits: list[dict[str, str]] = []
+        for raw in proc.stdout.splitlines():
+            parts = raw.split("\x1f", 2)
+            if len(parts) == 3:
+                commits.append({"sha": parts[0].strip(), "short": parts[1].strip(), "subject": parts[2].strip()})
+        return commits
+
+    def working_tree_status(self) -> dict[str, bool]:
+        """Detect whether staged or unstaged/untracked changes exist."""
+        staged_proc = self._run(["diff", "--cached", "--quiet"], check=False)
+        unstaged_proc = self._run(["diff", "--quiet"], check=False)
+        untracked_proc = self._run(["ls-files", "--others", "--exclude-standard"], check=False)
+        has_untracked = bool(untracked_proc.returncode == 0 and untracked_proc.stdout.strip())
+        return {
+            "has_staged": staged_proc.returncode == 1,
+            "has_unstaged": unstaged_proc.returncode == 1 or has_untracked,
+        }

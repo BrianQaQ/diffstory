@@ -357,6 +357,7 @@ def build_static_story(
 
     return ReviewStory(
         repo_name=bundle.repo_name,
+        repo_root=bundle.repo_root,
         diff_spec=bundle.diff_spec,
         lang=lang,
         tldr=tldr,

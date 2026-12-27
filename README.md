@@ -26,8 +26,9 @@ AI coding agents easily generate 20–50 file Pull Requests in minutes—yet Git
 
 1. **AST-First, Zero Hallucinations**: Every node, dependency edge, breaking API signature / decorator / schema-field change, exact line number, and untouched caller is computed deterministically via Git + AST (`python ast` / structural parsers / optional `tree-sitter`). When an LLM is enabled, a strict **Grounding Validator** strips hallucinated paths/symbols, deduplicates across steps, and guarantees 100% file coverage.
 2. **Privacy-First & 100% Offline by Default**: Zero API keys required, zero cloud uploads by default (even if `OPENAI_API_KEY` is in your shell environment—LLM mode is strictly opt-in via `--llm` / `--provider`), `< 1s` typical runtime via `git cat-file --batch` + `git grep`.
-3. **Dual Deliverable Outputs (Single-Pass)**:
-   - **Self-contained Offline HTML** (`diffstory-report.html`): Linear/Graphite-inspired monochrome workbench with interactive orthogonal SVG impact graph (SVG/2x PNG export), Unified/Split LCS word-level diff, `⌘K` Command Palette, `Shift+F` in-diff search with match jump, Scroll-Spy, inline Review Notes with one-click GitHub Review Markdown export, keyboard shortcuts (`?`), and PR-fingerprinted `localStorage` progress.
+3. **Zero-CLI Local GUI (`diffstory ui`) + Offline Single-File HTML + PR Markdown**:
+   - **Interactive Local GUI Workbench (`diffstory ui` / `diffstory-ui`)**: Clean 3-tier menu hierarchy (single unified topbar, collapsible outline + overview card, contextual step navigator & dropdown menus) with visual repository folder browser, branch/commit/staged/unstaged/PR switcher, one-click Re-analyze, visual Settings & Engine modal (with LLM connection test & `.diffstory.yml` save), Review Verdict builder (`Approve / Comment / Request Changes`), and one-click GitHub PR comment posting.
+   - **Self-contained Offline HTML** (`diffstory-report.html`): Download straight from the GUI or CLI—zero external CDNs, orthogonal SVG impact graph (SVG/2x PNG export), Unified/Split LCS word-level diff, `High-Risk Only` linked filter, one-click **Open in IDE** (VS Code / Cursor / IntelliJ IDEA / Zed at exact line), `⌘K` Command Palette, `Shift+F` in-diff search, Scroll-Spy, inline Review Notes, and PR-fingerprinted `localStorage` progress.
    - **GitHub PR Comment Markdown** (`--format markdown` / `--also-markdown`): Unified-direction Mermaid impact diagram, Risk Radar with exact call-site line numbers, reading-order table, and collapsible checkpoints ready for `gh pr comment` or GitHub Actions.
 
 ---
@@ -58,7 +59,10 @@ pip install -e ".[treesitter]"
 Run in any Git repository:
 
 ```bash
-# 1. Pure offline static AST mode (default, zero API key, opens interactive HTML)
+# 0. Launch the Zero-CLI Interactive Local GUI Workbench (switch repos, branches, PRs & settings visually)
+diffstory ui
+
+# 1. Pure offline static AST mode (default, zero API key, opens standalone interactive HTML)
 diffstory --open
 
 # 2. Inspect the latest commit or a specific commit/range
